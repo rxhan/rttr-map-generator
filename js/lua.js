@@ -98,7 +98,7 @@
 		// Im Spiel
 		barrier: true, barrierRadius: 10, hqTent: false,
 		blocked: [], unlockAfter: 0,
-		bonusFor: 'none', bonusPlayers: [], bonusBoards: 0, bonusStones: 0, bonusFood: 0, bonusPrivates: 0, bonusGenerals: 0, bonusCoins: 0,
+		bonusFor: 'none', bonusPlayers: [], bonusEach: [], bonusBoards: 0, bonusStones: 0, bonusFood: 0, bonusPrivates: 0, bonusGenerals: 0, bonusCoins: 0,
 		welcome: false, welcomeText: '',
 		endNotice: false, endMinutes: 120,
 	}
@@ -155,6 +155,19 @@
 	}
 
 	const PLAYERS = [1, 2, 3, 4, 5, 6, 7, 8]
+	const BONUS = ['bonusBoards', 'bonusStones', 'bonusFood', 'bonusCoins', 'bonusPrivates', 'bonusGenerals']
+	/** Werte je Spieler: eine Zeile je Platz, Spalten wie BONUS. Leere Zeilen am Ende entfallen. */
+	S2.luaBonusRows = (raw) => {
+		if (!Array.isArray(raw)) return []
+		const rows = PLAYERS.map((n) => BONUS.map((_, k) => (Number.isInteger(raw[n - 1]?.[k]) && raw[n - 1][k] > 0 ? Math.min(raw[n - 1][k], 9999) : 0)))
+		while (rows.length && !rows.at(-1).some(Boolean)) rows.pop()
+		return rows
+	}
+	/** Bekommt überhaupt jemand etwas? */
+	const hasBonus = (lc) => {
+		if (lc.bonusFor === 'each') return lc.bonusEach.length > 0
+		return lc.bonusFor !== 'none' && (lc.bonusFor !== 'players' || lc.bonusPlayers.length > 0) && BONUS.some((k) => lc[k] > 0)
+	}
 	/** Prüft und ergänzt gespeicherte Einstellungen. */
 	S2.luaClean = (raw) => {
 		const out = { ...S2.LUA_DEFAULTS }
@@ -162,6 +175,7 @@
 		for (const k in S2.LUA_DEFAULTS) if (typeof raw[k] === typeof S2.LUA_DEFAULTS[k]) out[k] = raw[k]
 		out.blocked = Array.isArray(raw.blocked) ? Object.keys(BUILDINGS).filter((b) => raw.blocked.includes(b)) : []
 		out.bonusPlayers = Array.isArray(raw.bonusPlayers) ? PLAYERS.filter((n) => raw.bonusPlayers.includes(n)) : []
+		out.bonusEach = S2.luaBonusRows(raw.bonusEach)
 		const known = new Map(ADDONS.flatMap(([, list]) => list.map((a) => [a[0], a])))
 		out.addons = {}
 		for (const [k, v] of Object.entries(raw.addons || {})) {
@@ -180,7 +194,9 @@
 	const pick = (key, label, options, hint) => ({ key, label, type: 'select', options, hint })
 	const tri = (key, label, hint) => pick(key, label, [[KEEP, 'nicht festlegen'], ['1', 'ja'], ['0', 'nein']], hint)
 	const check = (key, label, hint, when) => ({ key, label, type: 'check', hint, when })
-	const num = (key, label, min, max, step, hint, when) => ({ key, label, type: 'num', min, max, step, hint, when })
+	/** when: bedienbar, show: überhaupt sichtbar */
+	const num = (key, label, min, max, step, hint, when, show) => ({ key, label, type: 'num', min, max, step, hint, when, show })
+	const shared = (c) => c.bonusFor !== 'each'
 	S2.LUA_FORM = [
 		{
 			title: 'Spielmenü: Vorgaben', open: true,
@@ -229,14 +245,22 @@
 		{
 			title: 'Im Spiel: Zusätzliche Startausstattung',
 			fields: [
-				pick('bonusFor', 'Für', [['none', 'niemanden'], ['all', 'alle Spieler'], ['ai', 'nur KI'], ['human', 'nur Menschen'], ['players', 'bestimmte Spieler']]),
-				{ key: 'bonusPlayers', label: 'Spieler', type: 'multi', groups: [['', PLAYERS.map((n) => [n, String(n)])]], hint: 'Nummer des Platzes im Spielmenü. Plätze, die es auf der Karte nicht gibt, überspringt das Skript.', when: (c) => c.bonusFor === 'players' },
-				num('bonusBoards', 'Bretter', 0, 200, 5, '', (c) => c.bonusFor !== 'none'),
-				num('bonusStones', 'Steine', 0, 200, 5, '', (c) => c.bonusFor !== 'none'),
-				num('bonusFood', 'Fisch, Fleisch und Brot je', 0, 100, 5, '', (c) => c.bonusFor !== 'none'),
-				num('bonusCoins', 'Münzen', 0, 100, 5, '', (c) => c.bonusFor !== 'none'),
-				num('bonusPrivates', 'Soldaten', 0, 100, 1, '', (c) => c.bonusFor !== 'none'),
-				num('bonusGenerals', 'Generäle', 0, 50, 1, '', (c) => c.bonusFor !== 'none'),
+				{
+					...pick('bonusFor', 'Für', [['none', 'niemanden'], ['all', 'alle Spieler'], ['ai', 'nur KI'], ['human', 'nur Menschen'], ['players', 'bestimmte Spieler'], ['each', 'jeden Spieler einzeln']]),
+					// Die bisherigen gemeinsamen Werte sind der Ausgangspunkt für die einzelnen
+					change: (c, before, count) => {
+						if (c.bonusFor !== 'each' || c.bonusEach.length) return
+						c.bonusEach = S2.luaBonusRows(PLAYERS.map((n) => (n <= count && (before !== 'players' || c.bonusPlayers.includes(n)) ? BONUS.map((k) => c[k]) : [])))
+					},
+				},
+				{ key: 'bonusPlayers', label: 'Spieler', type: 'multi', groups: [['', PLAYERS.map((n) => [n, String(n)])]], hint: 'Nummer des Platzes im Spielmenü. Plätze, die es auf der Karte nicht gibt, überspringt das Skript.', show: (c) => c.bonusFor === 'players' },
+				{ key: 'bonusEach', label: 'Ausstattung je Spieler', type: 'rows', columns: ['Bretter', 'Steine', 'Essen', 'Münzen', 'Soldaten', 'Generäle'], count: PLAYERS.length, hint: 'Zeile = Nummer des Platzes im Spielmenü. Essen heißt: je so viel Fisch, Fleisch und Brot. Plätze, die es auf der Karte nicht gibt, überspringt das Skript.', show: (c) => c.bonusFor === 'each' },
+				num('bonusBoards', 'Bretter', 0, 200, 5, '', (c) => c.bonusFor !== 'none', shared),
+				num('bonusStones', 'Steine', 0, 200, 5, '', (c) => c.bonusFor !== 'none', shared),
+				num('bonusFood', 'Fisch, Fleisch und Brot je', 0, 100, 5, '', (c) => c.bonusFor !== 'none', shared),
+				num('bonusCoins', 'Münzen', 0, 100, 5, '', (c) => c.bonusFor !== 'none', shared),
+				num('bonusPrivates', 'Soldaten', 0, 100, 1, '', (c) => c.bonusFor !== 'none', shared),
+				num('bonusGenerals', 'Generäle', 0, 50, 1, '', (c) => c.bonusFor !== 'none', shared),
 			],
 		},
 		{
@@ -262,7 +286,6 @@
 	const note = (indent, s) => `${indent}-- ${ascii(tr(s))}`
 	/** Kommentarzeile mit allen Einstellungen, damit sich das Skript zum Bearbeiten wieder laden lässt. */
 	const MARK = '-- S2-Einstellungen: '
-	const BONUS = ['bonusBoards', 'bonusStones', 'bonusFood', 'bonusCoins', 'bonusPrivates', 'bonusGenerals']
 	const str = (s) => '"' + ascii(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"'
 
 	/** Teams aus der Lage der Startplätze: Spieler im Kreis um die Kartenmitte. */
@@ -297,9 +320,18 @@
 		if (lc.resetAddons) addons.unshift(tr(addons.length ? 'sonst alle auf Standard' : 'alle auf Standard'))
 		if (addons.length) items.push(['Addons', addons.join('; ')])
 		if (lc.blocked.length) items.push([unlock ? `Gesperrt bis Minute ${lc.unlockAfter}` : 'Gesperrte Gebäude', lc.blocked.map((b) => tr(BUILDINGS[b])).join(', ')])
-		if (bonus) {
+		const goods = (value) => BONUS.map((k, c) => [k, value(k, c)]).filter(([, v]) => v > 0).map(([k, v]) => `${tr(fields.get(k).label)} ${v}`).join(', ')
+		if (bonus && lc.bonusFor === 'each') {
+			// Spieler mit gleicher Ausstattung zusammenfassen
+			const same = new Map()
+			lc.bonusEach.forEach((row, p) => {
+				const text = goods((_, c) => row[c])
+				if (text) same.set(text, [...(same.get(text) || []), p + 1])
+			})
+			for (const [text, list] of same) items.push([`${tr('Startausstattung')} (${tr('Spieler Nr.')} ${list.join(', ')})`, text])
+		} else if (bonus) {
 			const who = lc.bonusFor === 'players' ? `${tr('Spieler Nr.')} ${lc.bonusPlayers.join(', ')}` : tr(fields.get('bonusFor').options.find(([v]) => v === lc.bonusFor)[1])
-			items.push([`${tr('Startausstattung')} (${who})`, `${BONUS.filter((k) => lc[k] > 0).map((k) => `${tr(fields.get(k).label)} ${lc[k]}`).join(', ')}`])
+			items.push([`${tr('Startausstattung')} (${who})`, goods((k) => lc[k])])
 		}
 		const extra = []
 		if (lc.barrier && map.harbors.length) extra.push(`${tr('KI baut keine Militärgebäude auf Hafenplätzen')} (${tr('Sperrradius')} ${lc.barrierRadius})`)
@@ -335,7 +367,7 @@
 		].filter(([k]) => lc[k]).map(([k, p]) => `${k} = ${p}${lc[k]}`)
 		for (const [k, name] of [['lockedTeams', 'lockedTeams'], ['teamView', 'teamView'], ['randomStart', 'randomStartPosition']])
 			if (lc[k]) settings.push(`${name} = ${lc[k] === '1'}`)
-		const bonus = lc.bonusFor !== 'none' && (lc.bonusFor !== 'players' || lc.bonusPlayers.length > 0) && BONUS.some((k) => lc[k] > 0)
+		const bonus = hasBonus(lc)
 		const unlock = lc.blocked.length > 0 && lc.unlockAfter > 0
 		const notice = lc.endNotice && lc.endMinutes > 0
 		const timed = unlock || notice
@@ -425,14 +457,25 @@
 				'end',
 				'')
 		}
-		if (bonus) {
-			const wares = [['GD_BOARDS', lc.bonusBoards], ['GD_STONES', lc.bonusStones], ['GD_FISH', lc.bonusFood], ['GD_MEAT', lc.bonusFood], ['GD_BREAD', lc.bonusFood], ['GD_COINS', lc.bonusCoins]].filter(([, v]) => v > 0)
-			const people = [['JOB_PRIVATE', lc.bonusPrivates], ['JOB_GENERAL', lc.bonusGenerals]].filter(([, v]) => v > 0)
+		const list = (entries) => entries.filter(([, v]) => v > 0).map(([k, v]) => `[${k}] = ${v}`).join(', ')
+		const waresOf = ([boards, stones, food, coins]) => list([['GD_BOARDS', boards], ['GD_STONES', stones], ['GD_FISH', food], ['GD_MEAT', food], ['GD_BREAD', food], ['GD_COINS', coins]])
+		const peopleOf = (row) => list([['JOB_PRIVATE', row[4]], ['JOB_GENERAL', row[5]]])
+		if (bonus && lc.bonusFor === 'each') {
+			add(note('', 'Startausstattung je Platz im Spielmenü, beginnend mit 1'), 'local startBonus = {')
+			lc.bonusEach.forEach((row, p) => {
+				const parts = [['wares', waresOf(row)], ['people', peopleOf(row)]].filter(([, v]) => v).map(([k, v]) => `${k} = { ${v} }`)
+				if (parts.length) add(`    [${p + 1}] = { ${parts.join(', ')} },`)
+			})
+			add('}', '')
+		} else if (bonus) {
+			const row = BONUS.map((k) => lc[k])
+			const wares = waresOf(row)
+			const people = peopleOf(row)
 			const who = { all: 'true', ai: 'player:IsAI()', human: 'player:IsHuman()', players: 'true' }[lc.bonusFor]
 			add('local function giveBonus(player)',
 				`    if not (${who}) then return end`)
-			if (wares.length) add(`    player:AddWares({ ${wares.map(([k, v]) => `[${k}] = ${v}`).join(', ')} })`)
-			if (people.length) add(`    player:AddPeople({ ${people.map(([k, v]) => `[${k}] = ${v}`).join(', ')} })`)
+			if (wares) add(`    player:AddWares({ ${wares} })`)
+			if (people) add(`    player:AddPeople({ ${people} })`)
 			add('end', '')
 		}
 		if (lc.welcome) {
@@ -468,6 +511,12 @@
 				add(note('    ', 'Nummern der Plätze im Spielmenü, beginnend mit 1'),
 					`    for _, number in ipairs({ ${lc.bonusPlayers.join(', ')} }) do`,
 					'        if number <= rttr:GetNumPlayers() then giveBonus(rttr:GetPlayer(number - 1)) end',
+					'    end')
+			else if (bonus && lc.bonusFor === 'each')
+				add('    for i = 0, rttr:GetNumPlayers() - 1 do',
+					'        local bonus = startBonus[i + 1]',
+					'        if bonus and bonus.wares then rttr:GetPlayer(i):AddWares(bonus.wares) end',
+					'        if bonus and bonus.people then rttr:GetPlayer(i):AddPeople(bonus.people) end',
 					'    end')
 			else if (bonus) add('    for i = 0, rttr:GetNumPlayers() - 1 do giveBonus(rttr:GetPlayer(i)) end')
 			if (lc.welcome) add(`    rttr:MissionStatement(-1, ${str(tr(cfg.name || map.name || 'Karte'))}, welcome, IM_READER, false)`)
@@ -554,8 +603,15 @@
 		if (out.endNotice) out.endMinutes = +end
 
 		const bonus = one(/function\s+giveBonus\s*\(\s*player\s*\)([\s\S]*?)\n\s*end\s*(?:\n|$)/)
+		const IDS = ['GD_BOARDS', 'GD_STONES', 'GD_FISH', 'GD_COINS', 'JOB_PRIVATE', 'JOB_GENERAL'] // Reihenfolge wie BONUS
+		const amount = (s, id) => +(new RegExp(`\\[\\s*${id}\\s*\\]\\s*=\\s*(\\d+)`).exec(s)?.[1] ?? 0)
 		out.bonusFor = 'none'
-		if (bonus !== undefined) {
+		const each = one(/\blocal\s+startBonus\s*=\s*\{([\s\S]*?)\n\}/)
+		if (each !== undefined) {
+			out.bonusFor = 'each'
+			out.bonusEach = []
+			for (const [, n, row] of each.matchAll(/\[\s*(\d+)\s*\]\s*=([\s\S]*?)(?=\[\s*\d+\s*\]\s*=|$)/g)) if (n >= 1 && n <= 8) out.bonusEach[n - 1] = IDS.map((id) => amount(row, id))
+		} else if (bonus !== undefined) {
 			const who = /if\s+not\s*\((.*)\)\s*then/.exec(bonus)?.[1]
 			out.bonusFor = { true: 'all', 'player:IsAI()': 'ai', 'player:IsHuman()': 'human' }[who] ?? 'all'
 			const numbers = one(/for\s+_\s*,\s*number\s+in\s+ipairs\s*\(\s*\{([\d,\s]*)\}/)
@@ -563,8 +619,7 @@
 				out.bonusFor = 'players'
 				out.bonusPlayers = (numbers.match(/\d+/g) || []).map(Number)
 			}
-			for (const [k, id] of [['bonusBoards', 'GD_BOARDS'], ['bonusStones', 'GD_STONES'], ['bonusFood', 'GD_FISH'], ['bonusCoins', 'GD_COINS'], ['bonusPrivates', 'JOB_PRIVATE'], ['bonusGenerals', 'JOB_GENERAL']])
-				out[k] = +(new RegExp(`\\[\\s*${id}\\s*\\]\\s*=\\s*(\\d+)`).exec(bonus)?.[1] ?? 0)
+			BONUS.forEach((k, c) => (out[k] = amount(bonus, IDS[c])))
 		}
 
 		const hello = one(/\blocal\s+welcome\s*=\s*("(?:\\[\s\S]|[^"\\])*")/)
@@ -602,7 +657,7 @@
 			if (out.teams !== KEEP && saved.teams !== KEEP) out.teams = saved.teams
 			if (!out.barrier && !/\blocal\s+harbors\b/.test(code)) out.barrier = saved.barrier && harborless
 			if (out.welcomeText !== undefined && ascii(saved.welcomeText.trim()) === out.welcomeText) out.welcomeText = saved.welcomeText
-			if (out.bonusFor === 'none' && (!BONUS.some((k) => saved[k] > 0) || (saved.bonusFor === 'players' && !saved.bonusPlayers.length))) out.bonusFor = saved.bonusFor
+			if (out.bonusFor === 'none' && !hasBonus(saved)) out.bonusFor = saved.bonusFor
 			if (!out.blocked.length && !saved.blocked.length) out.unlockAfter = saved.unlockAfter
 		}
 		const lostTeams = out.teams === null

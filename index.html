@@ -32,7 +32,6 @@
         <button type="button" id="zoomIn" aria-label="Vergrößern">+</button>
       </div>
     </div>
-    <div id="posts" class="tabs" role="group" aria-label="Militärgebäude" hidden></div>
     <div id="scroller"><canvas id="map" aria-label="Kartenvorschau"></canvas></div>
     <div id="analysis" hidden></div>
     <div id="luaPane" hidden>
@@ -44,10 +43,15 @@
       </div>
     </div>
     <p id="legend"></p>
-    <div id="spread" class="tablewrap" hidden></div>
     <p id="info" role="status"></p>
   </section>
   <aside aria-label="Ergebnis">
+    <div id="land" hidden>
+      <h2>Ausbreitung</h2>
+      <div id="posts" class="tabs" role="group" aria-label="Militärgebäude"></div>
+      <p id="spreadNote" class="note" role="status"></p>
+      <div id="spread" class="tablewrap"></div>
+    </div>
     <div class="export">
       <button id="save" type="button" class="primary">Karte speichern (.swd)</button>
       <button id="saveScript" type="button">Begleitskript</button>

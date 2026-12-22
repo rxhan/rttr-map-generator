@@ -743,7 +743,7 @@
 	function showSpread(s) {
 		const box = $('spread')
 		box.replaceChildren()
-		$('legend').textContent = !s
+		$('spreadNote').textContent = !s
 			? 'Ausbreitung wird berechnet …'
 			: `${s.players.reduce((a, p) => a + p.count, 0)} Militärgebäude besetzen ${Math.round(s.cover * 100)} % des ${s.limited ? 'in der geplanten Zeit ' : ''}erreichbaren Landes.${s.type === 'mixed' ? ' Gemischt heißt: jeweils das größte Gebäude, das auf den Bauplatz passt.' : ''}`
 		if (!s || !s.players.length) return
@@ -754,14 +754,18 @@
 			...(ports ? [['Häfen auf Inseln', (p) => p.ports]] : []),
 			['bis Gegnerkontakt', (p) => p.contact ?? '–'], ['Land', (p) => p.area], ['Bretter', (p) => p.boards], ['Steine', (p) => p.stones], ['Soldaten voll', (p) => p.men],
 		]
-		box.append(el('table', {},
-			el('thead', {}, el('tr', {}, el('th', { textContent: 'Spieler' }), ...cols.map((c) => el('th', { textContent: c[0] })))),
-			el('tbody', {}, ...s.players.map((p, k) => {
-				const dot = el('span', { className: 'dot' })
-				dot.style.background = S2.STYLES[style].players[k]
-				return el('tr', {}, el('td', {}, dot, String(k + 1)), ...cols.map((c) => el('td', { textContent: c[1](p).toLocaleString('de-DE') })))
-			}))
-		))
+		// Spieler nebeneinander, höchstens vier, damit die Tabelle in die schmale Spalte passt
+		for (let from = 0; from < s.players.length; from += 4) {
+			const part = s.players.slice(from, from + 4)
+			box.append(el('table', {},
+				el('thead', {}, el('tr', {}, el('th', { textContent: 'Spieler' }), ...part.map((_, k) => {
+					const dot = el('span', { className: 'dot' })
+					dot.style.background = S2.STYLES[style].players[from + k]
+					return el('th', {}, dot, String(from + k + 1))
+				}))),
+				el('tbody', {}, ...cols.map(([name, value]) => el('tr', {}, el('td', { textContent: name }), ...part.map((p) => el('td', { textContent: value(p).toLocaleString('de-DE') })))))
+			))
+		}
 	}
 
 	/* ---------- Lua-Skript: eigener Bereich ---------- */
@@ -791,7 +795,9 @@
 			input = el('select', { id }, ...f.options.map(([v, t]) => el('option', { value: v, textContent: t })))
 			box.append(el('label', { htmlFor: id }, f.label), input, small)
 			input.onchange = () => {
+				const before = lua[f.key]
 				lua[f.key] = input.value
+				f.change?.(lua, before, result?.map.hq.length ?? 8)
 				luaChanged()
 			}
 			luaUpdaters.push(() => (input.value = lua[f.key]))
@@ -854,7 +860,31 @@
 				}
 				box.append(chips)
 			}
+		} else if (f.type === 'rows') {
+			// Tabelle: eine Zeile je Spieler
+			const body = el('tbody')
+			for (let p = 0; p < f.count; p++) {
+				const tr = el('tr', {}, el('th', { scope: 'row', textContent: p + 1 }))
+				f.columns.forEach((name, c) => {
+					const field = el('input', { type: 'number', min: 0, max: 999, step: 1, ariaLabel: `Spieler ${p + 1}: ${name}` })
+					field.oninput = () => {
+						const rows = Array.from({ length: f.count }, (_, k) => [...(lua[f.key][k] || [])])
+						rows[p][c] = S2.clamp(Math.floor(+field.value) || 0, 0, 999)
+						lua[f.key] = S2.luaBonusRows(rows)
+						luaChanged()
+					}
+					const show = () => (field.value = lua[f.key][p]?.[c] || 0)
+					field.onblur = show
+					field.onfocus = () => field.select()
+					luaUpdaters.push(() => document.activeElement !== field && show())
+					tr.append(el('td', {}, field))
+				})
+				body.append(tr)
+			}
+			box.append(el('span', { className: 'cap', textContent: f.label }),
+				el('div', { className: 'tablewrap' }, el('table', { className: 'rows' }, el('thead', {}, el('tr', {}, el('th', { textContent: 'Nr.' }), ...f.columns.map((t) => el('th', { textContent: t })))), body)), small)
 		}
+		if (f.show) luaUpdaters.push(() => (box.hidden = !f.show(lua)))
 		if (f.when)
 			luaUpdaters.push(() => {
 				box.classList.toggle('off', !f.when(lua))
@@ -980,11 +1010,11 @@
 		const script = view === 'lua'
 		const analysis = view === 'report'
 		const land = view === 'land' && !!result
-		$('posts').hidden = $('spread').hidden = !land
+		$('land').hidden = !land
 		for (const b of $('posts').children) b.setAttribute('aria-pressed', b.dataset.v === postType)
 		const posts = land && spread?.key === spreadKey() ? spread.data : null
 		if (land) {
-			showSpread(posts) // vor dem Zeichnen, weil die Tabelle den Platz für die Karte bestimmt
+			showSpread(posts)
 			if (!posts) loadSpread()
 		}
 		$('scroller').hidden = analysis || script
@@ -1005,15 +1035,42 @@
 		canvas.hidden = !result
 		canvas.classList.toggle('place', cfg.layout === 'custom' && !opened)
 		if (!result) return
-		S2.render(canvas, result, { scale: curScale(), view, style, colors: opened ? undefined : activeSet()?.colors, report: posts && { sim: posts } })
-		if (!land) $('legend').replaceChildren(
+		// Legende vor dem Zeichnen, weil ihre Höhe den Platz für die Karte bestimmt
+		$('legend').replaceChildren(
 			...VIEWS[view][1](S2.STYLES[style]).map(([c, t]) => {
-						const i = el('i')
-						i.style.background = c
-						return el('b', {}, i, t)
-					})
+				const i = el('i')
+				i.style.background = c
+				return el('b', {}, i, t)
+			})
 		)
+		S2.render(canvas, result, { scale: curScale(), view, style, colors: opened ? undefined : activeSet()?.colors, report: posts && { sim: posts } })
+		markPan()
 	}
+
+	/* Vergrößerte Karte mit gedrückter Maustaste verschieben. Auf dem Touchscreen schiebt der Browser selbst. */
+	const markPan = () => {
+		const s = $('scroller')
+		$('map').classList.toggle('pan', s.scrollWidth > s.clientWidth || s.scrollHeight > s.clientHeight)
+	}
+	let grab = null // { x, y, left, top, moved }
+	$('map').onpointerdown = (e) => {
+		grab = null
+		if (e.button !== 0 || e.pointerType === 'touch' || !$('map').classList.contains('pan')) return
+		grab = { x: e.clientX, y: e.clientY, left: $('scroller').scrollLeft, top: $('scroller').scrollTop, moved: false }
+	}
+	$('map').onpointermove = (e) => {
+		if (!grab || !(e.buttons & 1)) return
+		const dx = e.clientX - grab.x
+		const dy = e.clientY - grab.y
+		if (!grab.moved) {
+			if (Math.hypot(dx, dy) < 5) return // noch ein Klick
+			grab.moved = true
+			$('map').setPointerCapture(e.pointerId)
+			$('map').classList.add('grabbing')
+		}
+		$('scroller').scrollTo(grab.left - dx, grab.top - dy)
+	}
+	$('map').onpointerup = $('map').onpointercancel = () => $('map').classList.remove('grabbing')
 
 	const zoom = (f) => {
 		if (!result) return
@@ -1026,9 +1083,10 @@
 		scale = 0
 		if (result) draw()
 	}
-	addEventListener('resize', () => !scale && result && draw())
+	addEventListener('resize', () => result && (scale ? markPan() : draw()))
 
 	$('map').onclick = (e) => {
+		if (grab?.moved) return // war ein Verschieben
 		if (cfg.layout !== 'custom' || !result || opened) return
 		const { g } = result.map
 		const i = S2.nodeAt(g, e.offsetX, e.offsetY, curScale())
@@ -1038,7 +1096,7 @@
 		changed()
 	}
 	$('map').onmousemove = (e) => {
-		if (!result) return
+		if (!result || (grab?.moved && e.buttons & 1)) return
 		const { map } = result
 		const i = S2.nodeAt(map.g, e.offsetX, e.offsetY, curScale())
 		const t = S2.TEX[map.t2[i] & 63]

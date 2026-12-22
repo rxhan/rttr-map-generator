@@ -32,13 +32,16 @@ On island maps, contact by ship counts. For pros it is possible after a little o
 earliest; for shorter games the generator connects the players by land.
 
 **Military buildings needed:** The “Expansion” view shows for barracks, guardhouse, watchtower,
-fortress or mixed how many buildings, materials and soldiers the land needs.
+fortress or mixed how many buildings, materials and soldiers the land needs. The table is in the
+right column.
+
+**Moving the map:** When zoomed in, drag the map with the mouse button held down.
 
 **Lua script:** The “Lua script” tab builds the companion script for RTTR: ready-made sets
 (harbour protection from the AI, classic, against the AI, tournament, island map, quick game,
 build-up phase, peaceful economy) and single switches for presets and locks in the game menu, teams,
 AI slots, addons, disabled buildings (all but the headquarters) with later release, starting bonus for
-everyone, AI, humans or specific players, and messages. A short summary of the settings is at the top
+everyone, AI, humans or specific players, or different for each player, and messages. A short summary of the settings is at the top
 of the script as a comment. The settings
 are stored in the browser and apply to every map. The script skips addons that an older RTTR
 version does not know. In English mode, the script’s comments and in-game messages are English.

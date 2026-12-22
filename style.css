@@ -51,13 +51,17 @@ details[open] { padding-bottom: 12px; }
 .tabs button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 #scroller { flex: 1; min-height: 240px; overflow: auto; background: var(--well); border: 1px solid var(--line); border-radius: 8px; display: flex; }
 #map { margin: auto; display: block; flex: none; }
+#map.pan { cursor: grab; user-select: none; }
 #map.place { cursor: crosshair; }
+#map.grabbing { cursor: grabbing; }
 #scroller.dark { background: #141418; }
 body.busy #map { opacity: .6; transition-delay: .7s; }
 body.stale #report { opacity: .45; }
-#legend, #info { margin: 8px 0 0; font-size: 13px; color: var(--soft); min-height: 1.4em; }
-#posts { margin-bottom: 8px; }
-#spread { flex: none; max-height: 32vh; overflow: auto; }
+#legend, #info { margin: 8px 0 0; font-size: 13px; color: var(--soft); min-height: 20px; }
+#land { margin-bottom: 16px; }
+#land h2 { margin-top: 0; }
+#posts button { padding: 4px 9px; font-size: 13px; }
+#spread table + table { margin-top: 12px; }
 #legend b { font-weight: 400; margin-right: 12px; white-space: nowrap; }
 #legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.25); }
 .export { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -117,6 +121,11 @@ body.drop .stage { outline: 3px dashed var(--accent); outline-offset: -6px; }
 @media (max-width: 720px) { main { display: flex; flex-direction: column; } form { max-height: none; border: 0; order: 2; } .stage { height: 75vh; order: 1; } aside { order: 3; } }
 @media (prefers-reduced-motion: no-preference) { #map { transition: opacity .12s; } #report { transition: opacity .2s; } }
 #luaForm .chip { padding: 3px 9px; }
+.rows { margin: 4px 0; }
+.rows th, .rows td { padding: 2px 1px; border: 0; text-align: center; }
+.rows thead th { font-size: 11px; }
+.rows input { width: 100%; min-width: 38px; padding: 3px 2px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; appearance: textfield; }
+.rows input::-webkit-inner-spin-button { display: none; }
 .chipHead { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; font-size: 13px; color: var(--soft); }
 .chipHead .all { padding: 1px 8px; font-size: 12px; }
 .chipHead .all[aria-pressed=true] { border-color: var(--accent); font-weight: 600; }

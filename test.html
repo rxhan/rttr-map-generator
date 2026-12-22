@@ -44,8 +44,9 @@ S2.selfTest = async function (count, log = () => {}) {
 			for (const w of res.warnings) { const t = w.level + ': ' + w.text.replace(/\d+/g, '#'); notes[t] = (notes[t] || 0) + 1 }
 			if (sym.order === 8 && sym.img.some((im) => new Set(im).size !== g.n)) bad('Abbildung nicht umkehrbar')
 			S2.analyze(res)
-			for (const p of Object.keys(S2.LUA_PRESETS)) {
-				const text = S2.luaScript(res, S2.luaPreset(p, cfg))
+			const own = { bonusFor: 'each', bonusEach: Array.from({ length: 8 }, () => Array.from({ length: 6 }, () => (r() < 0.5 ? 0 : Math.floor(r() * 200)))) }
+			for (const p of [...Object.keys(S2.LUA_PRESETS), 'je Spieler']) {
+				const text = S2.luaScript(res, p === 'je Spieler' ? S2.luaClean({ ...S2.LUA_DEFAULTS, ...own }) : S2.luaPreset(p, cfg))
 				const again = S2.luaRead(text, res)
 				if (again.foreign.length || again.otherMap || S2.luaScript(res, again.config) !== text) bad('Lua-Skript lädt nicht gleich ' + p + ' ' + JSON.stringify(again.foreign))
 				if (!text.includes('function getRequiredLuaVersion()') || /[^\x00-\x7e]/.test(text)) bad('Lua-Skript ' + p)
