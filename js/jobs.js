@@ -26,7 +26,7 @@
 		return {
 			map(cfg) {
 				const r = build(cfg)
-				const { g, paths, ways, zone, arable, walk, river, rockNode, ...map } = r.map
+				const { g, paths, ways, zone, arable, walk, river, rockNode, given, ...map } = r.map
 				return { cfg: { ...r.cfg, photo: null }, map, messages: r.opened ? r.warnings : [...r.warnings, ...S2.validate(r)] }
 			},
 			report: (cfg) => S2.analyze(build(cfg)),

@@ -198,7 +198,7 @@
 		['Alle Spieler über Land verbinden', 'Connect all players by land'],
 		['Aus: Startplätze dürfen auf eigenen Inseln liegen.', 'Off: start positions may lie on their own islands.'],
 		['Garantierte Startrohstoffe', 'Guaranteed starting resources'],
-		['Jeder Spieler erhält einen Berg mit allen Erzen, Wald, Granit und einen Fischteich.', 'Every player gets a mountain with all ores, forest, granite and a fishing pond.'],
+		['Jeder Spieler erhält einen Berg mit Kohle, Eisen und Gold, dazu Wald, Steine und einen Fischteich.', 'Every player gets a mountain with coal, iron and gold, plus forest, stones and a fishing pond.'],
 		['Rohstoffe ausgleichen', 'Balance resources'],
 		['Gleicht Holz, Granit und Erze im Umkreis jedes Startplatzes an.', 'Evens out wood, granite and ores around every start position.'],
 		['Symmetrie', 'Symmetry'],

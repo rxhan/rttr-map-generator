@@ -657,7 +657,8 @@ S2_PARTS.push(function () {
 				mountain(best.f, 7, (j) => {
 					const [u, v] = g.delta(best.f, j)
 					const s = mod6((Math.atan2(v, u / 2) / (2 * Math.PI)) * 10 + (X0 & 1))
-					return s < 4 ? MIN.coal : s < 7 ? MIN.iron : s < 8 ? MIN.gold : MIN.granite
+					// Kein Granit: Steine liefert das Steinfeld neben dem Startplatz
+					return s < 5 ? MIN.coal : s < 9 ? MIN.iron : MIN.gold
 				})
 				const w = g.polar(q, best.a + 2.1, 12)
 				g.disk(w, 5, (j, d) => {
@@ -1203,6 +1204,7 @@ S2_PARTS.push(function () {
 		for (const q of sites.map((i) => placed.get(i))) g.disk(q, 7, (j, d) => (keep[j] = Math.max(keep[j], d <= 3 ? 2 : 1)))
 		for (const q of map.harbors) g.disk(q, 3, (j, d) => (keep[j] = Math.max(keep[j], d <= 2 ? 2 : 1)))
 		const isRock = (map.rockNode = new Uint8Array(n))
+		map.given = mineral
 		const arable = (map.arable = new Uint8Array(n))
 		const isSea = new Uint8Array(n)
 		for (let i = 0; i < n; i++) {
@@ -1576,8 +1578,10 @@ S2_PARTS.push(function () {
 			}
 			for (const i of l) {
 				if (!map.res[i]) {
-					const k = diff.indexOf(Math.max(...diff))
-					if (diff[k] <= 0) continue
+					// Vorgegebene Vorkommen wie der Startberg bekommen keinen Granit
+					const lack = diff.map((v, k) => (map.given[i] && kinds[k] === MIN.granite ? 0 : v))
+					const k = lack.indexOf(Math.max(...lack))
+					if (lack[k] <= 0) continue
 					const q = Math.min(7, diff[k])
 					setRes(i, kinds[k] + q)
 					diff[k] -= q
@@ -1589,6 +1593,17 @@ S2_PARTS.push(function () {
 				const q = Math.min(7 - (map.res[i] & 7), diff[k])
 				setRes(i, map.res[i] + q)
 				diff[k] -= q
+			}
+		})
+		// Nicht jeder hat Fels außerhalb des Startbergs, daher Granit auf den kleinsten Vorrat senken
+		const granite = amt(MIN.granite)
+		const low = Math.min(...rocks.map((l) => count(l, granite)))
+		rocks.forEach((l) => {
+			let more = count(l, granite) - low
+			for (const i of l) {
+				const q = Math.min(granite(i), more)
+				if (q > 0) setRes(i, granite(i) === q ? 0 : map.res[i] - q)
+				more -= q
 			}
 		})
 	}

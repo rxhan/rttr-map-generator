@@ -40,6 +40,7 @@ S2.selfTest = async function (count, log = () => {}) {
 			}
 			if (Object.values(off).some(Boolean)) bad('Symmetrie verletzt ' + JSON.stringify(off))
 			for (let i = 0; i < g.n; i++) for (let d = 0; d < 6; d++) if (Math.abs(map.h[i] - map.h[g.nb[i * 6 + d]]) > 5) { bad('Höhensprung'); i = g.n; break }
+			if (map.given.some((v, i) => v && (map.res[i] & 0xf8) === S2.MINERALS.granite)) bad('Granit im Startberg')
 			for (const i of map.harbors) if (!S2.isCastle(map.bq[i])) bad('Hafen nicht bebaubar')
 			for (const w of res.warnings) { const t = w.level + ': ' + w.text.replace(/\d+/g, '#'); notes[t] = (notes[t] || 0) + 1 }
 			if (sym.order === 8 && sym.img.some((im) => new Set(im).size !== g.n)) bad('Abbildung nicht umkehrbar')

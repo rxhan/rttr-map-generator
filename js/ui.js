@@ -101,7 +101,7 @@
 			},
 			{ ...pct('distance', 'Abstand zur Mitte', 95, '', () => !['auto', 'custom'].includes(cfg.layout) && cfg.symmetry === 'none'), min: 25 },
 			check('oneLand', 'Alle Spieler über Land verbinden', 'Aus: Startplätze dürfen auf eigenen Inseln liegen.'),
-			check('startKit', 'Garantierte Startrohstoffe', 'Jeder Spieler erhält einen Berg mit allen Erzen, Wald, Granit und einen Fischteich.'),
+			check('startKit', 'Garantierte Startrohstoffe', 'Jeder Spieler erhält einen Berg mit Kohle, Eisen und Gold, dazu Wald, Steine und einen Fischteich.'),
 			check('balance', 'Rohstoffe ausgleichen', 'Gleicht Holz, Granit und Erze im Umkreis jedes Startplatzes an.'),
 		]],
 		['Gelände', false, [
