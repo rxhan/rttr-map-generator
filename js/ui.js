@@ -873,6 +873,35 @@
 			summary.textContent = count ? `${title} (${count} festgelegt)` : title
 		})
 	}
+	/** Lädt ein gespeichertes Skript in die Bedienfelder. */
+	async function openScript(f) {
+		if (!f) return
+		await settled() // Teams und Hafenplätze werden mit der angezeigten Karte verglichen
+		view = 'lua'
+		draw()
+		const box = $('luaNote')
+		const say = (bad, ...content) => {
+			box.className = bad ? 'bad' : ''
+			box.replaceChildren(...content)
+			box.hidden = false
+		}
+		const p = (text) => el('p', { textContent: text })
+		try {
+			if (!result) throw new Error('Noch keine Karte berechnet.')
+			if (f.size > 1e6) throw new Error('Die Datei ist zu groß für ein Lua-Skript.')
+			const { config, foreign, otherMap } = S2.luaRead(await f.text(), result)
+			lua = config
+			luaChanged(false)
+			const content = [p(`Geladen: ${f.name}`)]
+			if (otherMap) content.push(p('Das Skript gehört zu einer anderen Karte. Hafenplätze und Teams gelten jetzt für die angezeigte Karte.'))
+			if (foreign.length)
+				content.push(p('Diese Zeilen kennt der Generator nicht. Sie fehlen im neuen Skript und müssen bei Bedarf von Hand wieder hinein:'),
+					el('pre', { translate: false, textContent: foreign.map((x) => `${x.line}: ${x.text}`).join('\n') }))
+			say(false, ...content)
+		} catch (e) {
+			say(true, p(`${f.name}: ${e.message}`))
+		}
+	}
 	function buildLua() {
 		const form = $('luaForm')
 		const sel = el('select', { id: 'lua-preset' },
@@ -882,6 +911,7 @@
 		sel.onchange = () => {
 			if (!sel.value) return
 			lua = S2.luaPreset(sel.value, cfg)
+			$('luaNote').hidden = true
 			luaChanged(false)
 		}
 		luaUpdaters.push(() => {
@@ -908,6 +938,11 @@
 			setTimeout(() => ($('luaCopy').textContent = 'Kopieren'), 1500)
 		}
 		$('luaSave').onclick = () => $('saveScript').click()
+		$('luaOpen').onclick = () => $('luaFile').click()
+		$('luaFile').onchange = () => {
+			openScript($('luaFile').files[0])
+			$('luaFile').value = ''
+		}
 		luaChanged(false)
 	}
 	buildLua()
@@ -1210,6 +1245,7 @@
 	let files = 0
 	async function openFile(f) {
 		if (!f) return
+		if (/\.lua$/i.test(f.name)) return openScript(f)
 		if (/^image\//.test(f.type)) return loadPhoto(f)
 		try {
 			if (f.size > 2e7) throw new Error('Die Datei ist zu groß für eine Siedler-II-Karte.')
@@ -1239,7 +1275,11 @@
 		document.body.classList.remove('drop')
 		if (!e.dataTransfer.files.length) return
 		e.preventDefault()
-		openFile(e.dataTransfer.files[0])
+		// Karte und Skript zusammen: erst die Karte, dann das Skript dazu
+		const list = [...e.dataTransfer.files]
+		const script = list.find((f) => /\.lua$/i.test(f.name))
+		const other = list.find((f) => f !== script)
+		openFile(other || script).then(() => other && openFile(script))
 	})
 
 	$('dice').onclick = () => {

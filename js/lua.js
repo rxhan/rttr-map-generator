@@ -152,6 +152,10 @@
 			const a = known.get(k)
 			if (a && Number.isInteger(v) && v >= 0 && v < (a[2] ? a[2].length : 2)) out.addons[k] = v
 		}
+		for (const f of S2.LUA_FORM.flatMap((sec) => sec.fields)) {
+			if (f.type === 'select' && !f.options.some(([v]) => v === out[f.key])) out[f.key] = S2.LUA_DEFAULTS[f.key]
+			if (f.type === 'num' && !(out[f.key] >= 0 && out[f.key] < 1e5)) out[f.key] = S2.LUA_DEFAULTS[f.key]
+		}
 		if (typeof raw.preset === 'string') out.preset = raw.preset
 		return out
 	}
@@ -239,6 +243,9 @@
 	/** Übersetzt Texte des Skripts, wenn die Oberfläche auf Englisch steht. */
 	const tr = (s) => (S2.t ? S2.t(s) : s)
 	const note = (indent, s) => `${indent}-- ${ascii(tr(s))}`
+	/** Kommentarzeile mit allen Einstellungen, damit sich das Skript zum Bearbeiten wieder laden lässt. */
+	const MARK = '-- S2-Einstellungen: '
+	const BONUS = ['bonusBoards', 'bonusStones', 'bonusFood', 'bonusCoins', 'bonusPrivates', 'bonusGenerals']
 	const str = (s) => '"' + ascii(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"'
 
 	/** Teams aus der Lage der Startplätze: Spieler im Kreis um die Kartenmitte. */
@@ -268,7 +275,7 @@
 		].filter(([k]) => lc[k]).map(([k, p]) => `${k} = ${p}${lc[k]}`)
 		for (const [k, name] of [['lockedTeams', 'lockedTeams'], ['teamView', 'teamView'], ['randomStart', 'randomStartPosition']])
 			if (lc[k]) settings.push(`${name} = ${lc[k] === '1'}`)
-		const bonus = lc.bonusFor !== 'none' && [lc.bonusBoards, lc.bonusStones, lc.bonusFood, lc.bonusCoins, lc.bonusPrivates, lc.bonusGenerals].some((v) => v > 0)
+		const bonus = lc.bonusFor !== 'none' && BONUS.some((k) => lc[k] > 0)
 		const unlock = lc.blocked.length > 0 && lc.unlockAfter > 0
 		const notice = lc.endNotice && lc.endMinutes > 0
 		const timed = unlock || notice
@@ -277,6 +284,8 @@
 		add(`-- ${ascii(tr(cfg.name || map.name || 'Karte'))}${cfg.seed !== undefined ? ` (Seed ${cfg.seed})` : ''}`,
 			note('', 'Begleitskript für Return to the Roots, erzeugt mit dem S2-Kartengenerator.'),
 			note('', 'Die Datei muss genauso heißen wie die Karte und im selben Ordner liegen.'),
+			note('', 'Die nächste Zeile braucht der Generator, um das Skript wieder zu laden.'),
+			MARK + JSON.stringify({ ...lc, addons: Object.fromEntries(addonList.map(([id]) => [id, lc.addons[id]])), harborless: !map.harbors.length }).replace(/[\x7f-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')),
 			'',
 			'function getRequiredLuaVersion()',
 			'    return 1',
@@ -422,5 +431,135 @@
 			add('end', '')
 		}
 		return L.join('\n')
+	}
+
+	/* ---------- Skript wieder einlesen ---------- */
+
+	/** Entfernt Kommentare. Zeichenketten und Zeilenumbrüche bleiben stehen. */
+	const uncomment = (s) =>
+		s.replace(/"(?:\\[\s\S]|[^"\\\n])*"|'(?:\\[\s\S]|[^'\\\n])*'|--\[(=*)\[[\s\S]*?\]\1\]|--[^\n]*|\[(=*)\[[\s\S]*?\]\2\]/g, (m) =>
+			m.startsWith('--') ? m.replace(/[^\n]/g, '') : m)
+	const unquote = (s) => s.slice(1, -1).replace(/\\([\s\S])/g, (_, c) => (c === 'n' ? '\n' : c))
+
+	/** Zeilen der Begrüßung, die der Generator selbst schreibt (deutsch und englisch, ohne Umlaute). */
+	const OWN_LINES = [/ - \d+ (Spieler|players?), \d+ x \d+ /, /^(Geplante Spieldauer|Planned game length): /, /^\d+ (Hafenplaetze|harbou?r sites?)\.$/, /^(Gesperrt|Disabled)\b.*: /, /^(Geplantes Ende|Planned end) /]
+
+	/** Werte, die im Code stehen. Was fehlt, ist aus. */
+	function readCode(code, map) {
+		const one = (re) => re.exec(code)?.[1]
+		const out = {}
+		const settings = [...code.matchAll(/SetGameSettings\s*\(\s*\{([^}]*)\}/g)].map((m) => m[1]).join(',')
+		for (const [k, p] of [['speed', 'GS_'], ['objective', 'GO_'], ['startWares', 'SWR_'], ['fow', 'EXP_']])
+			out[k] = new RegExp(`\\b${k}\\s*=\\s*${p}(\\w+)`).exec(settings)?.[1] ?? KEEP
+		for (const [k, name] of [['lockedTeams', 'lockedTeams'], ['teamView', 'teamView'], ['randomStart', 'randomStartPosition']])
+			out[k] = { true: '1', false: '0' }[new RegExp(`\\b${name}\\s*=\\s*(true|false)`).exec(settings)?.[1]] ?? KEEP
+		out.nation = one(/:SetNation\s*\(\s*NAT_(\w+)/) ?? KEEP
+		out.ai = one(/:SetAI\s*\(\s*(\d)\s*\)/) ?? KEEP
+		out.resetAddons = /:ResetAddons\s*\(/.test(code)
+		out.addons = {}
+		for (const [, id, v] of code.matchAll(/\bsetAddon\s*\(\s*ADDON_(\w+)\s*,\s*(true|false|\d+)\s*\)/gi)) out.addons[id] = v === 'true' ? 1 : v === 'false' ? 0 : +v
+
+		const allowed = one(/function\s+getAllowedChanges\s*\(\s*\)([\s\S]*?)\}/)
+		if (allowed !== undefined) {
+			const may = (...names) => names.every((n) => new RegExp(`\\b${n}\\s*=\\s*true\\b`).test(allowed))
+			Object.assign(out, {
+				allowGeneral: may('general'), allowAddons: may('addonsAll'), allowSwap: may('swapping'), allowSlots: may('playerState'),
+				allowOwn: may('ownNation', 'ownColor', 'ownTeam'), allowAi: may('aiNation', 'aiColor', 'aiTeam'),
+			})
+		}
+
+		const team = one(/\blocal\s+teams\s*=\s*\{([^}]*)\}/)?.match(/TM_\w+/g)
+		if (team) {
+			const same = (mode) => String(teamsOf(map, mode)) === String(team)
+			out.teams = team.every((t) => t === 'TM_NONE') ? 'ffa' : (['two', 'cross', 'pairs', 'oneVsAll'].find(same) ?? null)
+		} else out.teams = KEEP
+
+		// Frühere Skripte des Generators hatten den Radius in einer Variablen
+		const radius = one(/:SetComputerBarrier\s*\(\s*(\d+)/) ?? (/:SetComputerBarrier\s*\(\s*radius\b/.test(code) ? one(/\blocal\s+radius\s*=\s*(\d+)/) : undefined)
+		out.barrier = radius !== undefined
+		if (out.barrier) out.barrierRadius = +radius
+		out.hqTent = /:ModifyHQ\s*\(\s*(true|1)\b/.test(code)
+		out.blocked = [...new Set((one(/\blocal\s+blocked\s*=\s*\{([^}]*)\}/) ?? [...code.matchAll(/:DisableBuilding\s*\(([^)]*)\)/g)].map((m) => m[1]).join()).match(/BLD_\w+/g) || [])].map((b) => b.slice(4))
+		out.unlockAfter = +(one(/not\s+done\.unlocked\s+and\s+now\s*>=\s*([\d.]+)/) ?? 0)
+		const end = one(/not\s+done\.ended\s+and\s+now\s*>=\s*([\d.]+)/)
+		out.endNotice = end !== undefined
+		if (out.endNotice) out.endMinutes = +end
+
+		const bonus = one(/function\s+giveBonus\s*\(\s*player\s*\)([\s\S]*?)\n\s*end\s*(?:\n|$)/)
+		out.bonusFor = 'none'
+		if (bonus !== undefined) {
+			const who = /if\s+not\s*\((.*)\)\s*then/.exec(bonus)?.[1]
+			out.bonusFor = { true: 'all', 'player:IsAI()': 'ai', 'player:IsHuman()': 'human' }[who] ?? 'all'
+			for (const [k, id] of [['bonusBoards', 'GD_BOARDS'], ['bonusStones', 'GD_STONES'], ['bonusFood', 'GD_FISH'], ['bonusCoins', 'GD_COINS'], ['bonusPrivates', 'JOB_PRIVATE'], ['bonusGenerals', 'JOB_GENERAL']])
+				out[k] = +(new RegExp(`\\[\\s*${id}\\s*\\]\\s*=\\s*(\\d+)`).exec(bonus)?.[1] ?? 0)
+		}
+
+		const hello = one(/\blocal\s+welcome\s*=\s*("(?:\\[\s\S]|[^"\\])*")/)
+		out.welcome = hello !== undefined
+		let ownHello = true
+		if (out.welcome) {
+			const all = unquote(hello)
+			const at = all.indexOf('\n\n')
+			out.welcomeText = at < 0 ? '' : all.slice(at + 2)
+			ownHello = (at < 0 ? all : all.slice(0, at)).split('\n').every((l) => OWN_LINES.some((re) => re.test(l)))
+		}
+		return { out, ownHello }
+	}
+
+	/**
+	 * Liest die Einstellungen aus einem Skript. Es gilt, was im Code steht, auch nach Änderungen von Hand.
+	 * Die Kommentarzeile mit den Einstellungen ergänzt nur, was sich aus dem Code nicht ablesen lässt.
+	 * Ergebnis: { config, foreign: Zeilen, die beim Speichern verloren gingen, otherMap: Skript einer anderen Karte }
+	 */
+	S2.luaRead = function (text, { map, cfg }) {
+		const source = String(text).replace(/^\ufeff/, '').replace(/\r\n?/g, '\n')
+		const code = uncomment(source)
+		if (!/\bfunction\s+(getRequiredLuaVersion|getAllowedChanges|on[A-Z]\w+)\s*\(|\brttr\s*:/.test(code)) throw new Error('Das ist kein Lua-Skript für Return to the Roots.')
+		let saved = null
+		let harborless = false
+		try {
+			const data = JSON.parse(new RegExp(`^${MARK}(\\{.*\\})\\s*$`, 'm').exec(source)[1])
+			saved = S2.luaClean(data)
+			harborless = data.harborless === true
+		} catch {}
+		const { out, ownHello } = readCode(code, map)
+		const base = saved || { ...S2.LUA_DEFAULTS, endMinutes: cfg?.duration || S2.LUA_DEFAULTS.endMinutes }
+		if (saved) {
+			// Im Code nicht oder nur ungenau enthalten
+			if (out.teams !== KEEP && saved.teams !== KEEP) out.teams = saved.teams
+			if (!out.barrier && !/\blocal\s+harbors\b/.test(code)) out.barrier = saved.barrier && harborless
+			if (out.welcomeText !== undefined && ascii(saved.welcomeText.trim()) === out.welcomeText) out.welcomeText = saved.welcomeText
+			if (out.bonusFor === 'none' && !BONUS.some((k) => saved[k] > 0)) out.bonusFor = saved.bonusFor
+			if (!out.blocked.length && !saved.blocked.length) out.unlockAfter = saved.unlockAfter
+		}
+		const lostTeams = out.teams === null
+		if (lostTeams) out.teams = KEEP
+		const config = S2.luaClean({ ...base, ...out })
+		delete config.preset
+		const key = (c) => JSON.stringify(Object.keys(S2.LUA_DEFAULTS).filter((k) => k !== 'endMinutes' || c.endNotice).map((k) => (k === 'addons' ? Object.entries(c[k]).sort() : c[k])))
+		const preset = [saved?.preset, ...Object.keys(S2.LUA_PRESETS)].find((k) => S2.LUA_PRESETS[k] && key(S2.luaPreset(k, { duration: config.endMinutes })) === key(config))
+		if (preset) config.preset = preset
+
+		// Was der Generator aus diesen Einstellungen wieder schreiben würde, ist bekannt. Alles andere ist fremd.
+		const plain = (l) =>
+			l.trim().replace(/\s+/g, ' ').replace(/^(local welcome = |rttr:MissionStatement\(-1, )"(?:\\.|[^"\\])*"/, '$1""').replace(/^(local teams = \{).*\}$/, lostTeams ? '$&' : '$1}')
+		const known = new Set(['local harbors = {', '}', 'world:SetComputerBarrier(radius, pos[1], pos[2])', `local radius = ${config.barrierRadius}`])
+		const lang = S2.lang
+		for (const l of ['de', 'en']) {
+			S2.lang = l
+			const again = S2.luaScript({ map: { g: map.g, hq: map.hq, harbors: [0], name: map.name }, cfg: cfg || {} }, config)
+			for (const line of uncomment(again).split('\n')) known.add(plain(line))
+		}
+		S2.lang = lang
+		const raw = source.split('\n')
+		const foreign = []
+		code.split('\n').forEach((line, i) => {
+			const p = plain(line)
+			if (!p || /^\{ ?\d+, ?\d+ ?\},?$/.test(p)) return
+			if (!known.has(p) || (!ownHello && p.startsWith('local welcome ='))) foreign.push({ line: i + 1, text: raw[i].trim() })
+		})
+		const spots = /\blocal\s+harbors\s*=\s*\{([\s\S]*?\})\s*\}/.exec(code)?.[1]
+		const places = spots === undefined ? null : [...spots.matchAll(/\{\s*(\d+)\s*,\s*(\d+)\s*\}/g)].map((m) => m[2] * map.g.w + +m[1])
+		return { config, foreign, otherMap: !!places && String(places.sort((a, b) => a - b)) !== String([...map.harbors].sort((a, b) => a - b)) }
 	}
 })()

@@ -102,6 +102,10 @@ body.drop .stage { outline: 3px dashed var(--accent); outline-offset: -6px; }
 #luaForm textarea { width: 100%; box-sizing: border-box; margin-top: 3px; background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: inherit; resize: vertical; }
 .luaOut { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 .luaOut .btns { margin-top: 0; }
+#luaNote { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; font-size: 13px; }
+#luaNote p { margin: 0 0 4px; }
+#luaNote.bad { border-color: #b3261e; }
+#luaNote pre { margin: 4px 0 0; max-height: 9em; overflow: auto; font: 12px/1.4 ui-monospace, Consolas, monospace; }
 #luaCode { flex: 1; margin: 0; overflow: auto; background: var(--well); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: 12.5px/1.45 ui-monospace, Consolas, monospace; white-space: pre; }
 @media (max-width: 900px) { #luaPane { grid-template-columns: 1fr; } #luaCode { min-height: 50vh; } }
 #analysis h3 { font-size: 14px; margin: 16px 0 4px; }

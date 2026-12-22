@@ -30,7 +30,9 @@ Friedliche Wirtschaft) und einzelne Schalter für Vorgaben und Sperren im Spielm
 Addons, gesperrte Gebäude mit späterer Freigabe, Startbonus und Nachrichten. Die Einstellungen
 bleiben im Browser gespeichert und gelten für jede Karte. Addons, die eine ältere RTTR-Version
 nicht kennt, überspringt das Skript. Auf Englisch sind auch Kommentare und Spielnachrichten im
-Skript englisch.
+Skript englisch. „Skript laden …“ öffnet ein gespeichertes Skript wieder zum Bearbeiten, auch wenn
+Werte darin von Hand geändert wurden. Eigene Zeilen, die der Generator nicht kennt, zeigt er an, sie
+gehen beim neuen Speichern sonst verloren.
 
 **Karte nach einem Bild:** Unter „Bild als Vorlage“ ein Bild wählen oder ins Fenster ziehen.
 „Umriss“ macht das Motiv zum Land, „Farben“ liest es wie eine Landkarte, „Helligkeit“ passt

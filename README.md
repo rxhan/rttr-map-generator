@@ -40,6 +40,8 @@ build-up phase, peaceful economy) and single switches for presets and locks in t
 AI slots, addons, disabled buildings with later release, starting bonus and messages. The settings
 are stored in the browser and apply to every map. The script skips addons that an older RTTR
 version does not know. In English mode, the script’s comments and in-game messages are English.
+“Load script …” opens a saved script for editing again, even if values in it were changed by hand. Own
+lines the generator does not know are listed, because the newly saved script does not contain them.
 
 **Map from a picture:** Choose a picture under “Picture as template” or drag it into the window.
 “Outline” turns the subject into land, “Colours” reads it like a map, “Brightness” suits other

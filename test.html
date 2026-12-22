@@ -46,6 +46,8 @@ S2.selfTest = async function (count, log = () => {}) {
 			S2.analyze(res)
 			for (const p of Object.keys(S2.LUA_PRESETS)) {
 				const text = S2.luaScript(res, S2.luaPreset(p, cfg))
+				const again = S2.luaRead(text, res)
+				if (again.foreign.length || again.otherMap || S2.luaScript(res, again.config) !== text) bad('Lua-Skript lädt nicht gleich ' + p + ' ' + JSON.stringify(again.foreign))
 				if (!text.includes('function getRequiredLuaVersion()') || /[^\x00-\x7e]/.test(text)) bad('Lua-Skript ' + p)
 				if ((text.match(/^(local )?function\b(?!.*\bend$).*$/gm) || []).length > (text.match(/^end$/gm) || []).length) bad('Lua-Skript unvollständig ' + p)
 			}

@@ -38,7 +38,8 @@
     <div id="luaPane" hidden>
       <div id="luaForm" aria-label="Lua-Skript einstellen"><p id="luaTarget" class="note">Lua-Skripte gibt es nur in Return to the Roots. Für das Original erzeugt der Generator stattdessen ein Missionsskript.</p></div>
       <div class="luaOut">
-        <div class="btns"><button id="luaSave" type="button" class="primary">Skript speichern (.lua)</button><button id="luaCopy" type="button">Kopieren</button></div>
+        <div class="btns"><button id="luaSave" type="button" class="primary">Skript speichern (.lua)</button><button id="luaCopy" type="button">Kopieren</button><button id="luaOpen" type="button" title="Gespeichertes Skript zum Bearbeiten laden, auch per Ziehen ins Fenster">Skript laden …</button><input id="luaFile" type="file" accept=".lua,.LUA" hidden></div>
+        <div id="luaNote" role="status" hidden></div>
         <pre id="luaCode" tabindex="0" aria-label="Erzeugtes Skript"></pre>
       </div>
     </div>
