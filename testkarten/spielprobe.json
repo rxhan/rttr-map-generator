@@ -1,0 +1,82 @@
+{
+	"abstimmung/baustoffarm.swd": {
+		"partien": 24,
+		"platz1vorn": 17,
+		"landanteil1": 0.57
+	},
+	"abstimmung/engpass.swd": {
+		"partien": 24,
+		"platz1vorn": 9,
+		"landanteil1": 0.5
+	},
+	"abstimmung/erzarm.swd": {
+		"partien": 24,
+		"platz1vorn": 14,
+		"landanteil1": 0.54
+	},
+	"abstimmung/erzreich.swd": {
+		"partien": 24,
+		"platz1vorn": 17,
+		"landanteil1": 0.54
+	},
+	"abstimmung/huegelig.swd": {
+		"partien": 24,
+		"platz1vorn": 16,
+		"landanteil1": 0.56
+	},
+	"abstimmung/nah.swd": {
+		"partien": 24,
+		"platz1vorn": 14,
+		"landanteil1": 0.56
+	},
+	"abstimmung/referenz.swd": {
+		"partien": 24,
+		"platz1vorn": 9,
+		"landanteil1": 0.46
+	},
+	"abstimmung/weit.swd": {
+		"partien": 24,
+		"platz1vorn": 15,
+		"landanteil1": 0.51
+	},
+	"kontrolle/baustoffarm.swd": {
+		"partien": 24,
+		"platz1vorn": 13,
+		"landanteil1": 0.56
+	},
+	"kontrolle/engpass.swd": {
+		"partien": 24,
+		"platz1vorn": 17,
+		"landanteil1": 0.59
+	},
+	"kontrolle/erzarm.swd": {
+		"partien": 24,
+		"platz1vorn": 9,
+		"landanteil1": 0.44
+	},
+	"kontrolle/erzreich.swd": {
+		"partien": 24,
+		"platz1vorn": 18,
+		"landanteil1": 0.55
+	},
+	"kontrolle/huegelig.swd": {
+		"partien": 24,
+		"platz1vorn": 14,
+		"landanteil1": 0.51
+	},
+	"kontrolle/nah.swd": {
+		"partien": 24,
+		"platz1vorn": 10,
+		"landanteil1": 0.47
+	},
+	"kontrolle/referenz.swd": {
+		"partien": 24,
+		"platz1vorn": 12,
+		"landanteil1": 0.51
+	},
+	"kontrolle/weit.swd": {
+		"partien": 24,
+		"platz1vorn": 17,
+		"landanteil1": 0.53
+	}
+}

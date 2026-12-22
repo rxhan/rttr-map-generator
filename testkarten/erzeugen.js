@@ -5,7 +5,7 @@
  *   node testkarten/erzeugen.js --pruefen   nur vergleichen, ob dieselben Dateien entstehen
  *   node testkarten/erzeugen.js --suchen    für jeden Kartentyp die ersten passenden Seeds suchen
  *
- * Seeds werden allein nach den Grenzen in TYPES gewählt, nie nach Spielergebnissen.
+ * Die endgültigen Seeds stammen aus spielprobe.js --waehlen: Grenzen aus TYPES, dazu ausgeglichene Partien gleicher KIs.
  */
 'use strict'
 const fs = require('fs')
@@ -23,28 +23,28 @@ const BASE = { symmetry: 'r2', layout: 'auto', harbors: false, author: 'rttr-nge
 
 /*
  * cfg: Abweichungen von BASE. want: erlaubte Bereiche der Messwerte aus measure().
- * seeds: [Abstimmung, Kontrolle], das Ergebnis von --suchen.
+ * seeds: [Abstimmung, Kontrolle], das Ergebnis von spielprobe.js --waehlen.
  */
 const TYPES = {
 	referenz: {
 		about: 'Mittlere Größe, mittlerer Abstand, übliche Rohstoffe. Vergleichspunkt für alle anderen.',
-		cfg: {}, want: { sites: [1800, 2600], ore: [2500, 4500], stone: [300, 700], trees: [350, 700] }, seeds: [1, 18],
+		cfg: {}, want: { sites: [1800, 2600], ore: [2500, 4500], stone: [300, 700], trees: [350, 700] }, seeds: [18, 28],
 	},
 	nah: {
 		about: 'Kleine Karte, Gegner nah. Früher Druck und frühe Verteidigung.',
-		cfg: { width: 96, height: 96, enemy: 44 }, want: { ore: [1200, 3000] }, seeds: [1, 2],
+		cfg: { width: 96, height: 96, enemy: 44 }, want: { ore: [1200, 3000] }, seeds: [15, 22],
 	},
 	weit: {
 		about: 'Große Karte, Gegner weit weg. Land nehmen und Wirtschaft aufbauen.',
-		cfg: { width: 192, height: 192, enemy: 112 }, want: { ore: [5000, 9500] }, seeds: [8, 9],
+		cfg: { width: 192, height: 192, enemy: 112 }, want: { ore: [5000, 9500] }, seeds: [9, 10],
 	},
 	erzarm: {
 		about: 'Wenig Kohle, Eisen und Gold. Wenige Soldaten, jeder Bergbauplatz zählt.',
-		cfg: { mountain: 9, richness: 35, gold: 5 }, want: { ore: [500, 1250], sites: [1800, 3200] }, seeds: [1, 9],
+		cfg: { mountain: 9, richness: 35, gold: 5 }, want: { ore: [500, 1250], sites: [1800, 3200] }, seeds: [9, 40],
 	},
 	erzreich: {
 		about: 'Viel Erz und Gold. Waffenproduktion und Beförderung lohnen sich.',
-		cfg: { mountain: 30, richness: 95, gold: 22 }, want: { ore: [5000, 9000], gold: [800, 2000] }, seeds: [1, 2],
+		cfg: { mountain: 30, richness: 95, gold: 22 }, want: { ore: [5000, 9000], gold: [800, 2000] }, seeds: [1, 6],
 	},
 	baustoffarm: {
 		about: 'Wenig Bäume und Steine. Förster und sparsames Bauen sind nötig.',
@@ -52,7 +52,7 @@ const TYPES = {
 	},
 	engpass: {
 		about: 'Gebirge zwischen den Spielern, nur schmale Durchgänge. Wenige Stellen sind zu halten oder zu brechen.',
-		cfg: { mode: 'players', border: 'passes', contested: 'none', mountain: 24, edge: 'mountain' }, want: { gap: [4, 30] }, seeds: [10, 12],
+		cfg: { mode: 'players', border: 'passes', contested: 'none', mountain: 24, edge: 'mountain' }, want: { gap: [4, 30] }, seeds: [10, 17],
 	},
 	huegelig: {
 		about: 'Unebenes Gelände mit wenigen großen Bauplätzen. Platz ist knapp, die Wahl des Bauplatzes zählt.',
@@ -184,7 +184,8 @@ function table(list) {
 }
 
 const mode = process.argv[2]
-if (mode === '--suchen') {
+if (require.main !== module) module.exports = { TYPES, PARTS, make }
+else if (mode === '--suchen') {
 	const only = process.argv.slice(3)
 	for (const type of only.length ? only : Object.keys(TYPES)) {
 		const hit = []

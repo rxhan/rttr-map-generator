@@ -5,49 +5,9 @@
 		"teil": "abstimmung",
 		"spieler": 2,
 		"groesse": "128x128",
-		"seed": 1,
-		"code": "CAAAxTDvFoXMZEcLxSPsL0OjqtqZcCXmBrPJ767S2aOCx",
-		"sha256": "a2c22cbad25cfbdf193a180dbad5929dddcbfce76764efb1ad04769a61b145a3",
-		"start": [
-			[
-				87,
-				42
-			],
-			[
-				41,
-				86
-			]
-		],
-		"werte": {
-			"way": 68,
-			"spread": 0,
-			"land": 5493,
-			"sites": 2103,
-			"farms": 1910,
-			"trees": 428,
-			"stone": 468,
-			"coal": 2061,
-			"iron": 1371,
-			"gold": 401,
-			"granite": 902,
-			"ore": 3833,
-			"coalWay": 14,
-			"ironWay": 19,
-			"startSites": 127,
-			"startDiff": 1,
-			"gap": 42
-		},
-		"zusatz": false
-	},
-	{
-		"datei": "kontrolle/referenz.swd",
-		"typ": "referenz",
-		"teil": "kontrolle",
-		"spieler": 2,
-		"groesse": "128x128",
 		"seed": 18,
-		"code": "kAAAR2bji_0bjyrBMv30eP5drtqZcCXmBrPJ767S2aOCx",
-		"sha256": "3384be758ef2356337e70ad34c622a4cf053637418dc2100403823ff188a0838",
+		"code": "kAAAxTDvFoXMZEcLxSPsL0OjqtqZcCXmBrPJ767S2aOCQ",
+		"sha256": "4ac19947fe201ecf9315ac2345c5ef3ac024d05164bbf54981b4a49d9171c6b6",
 		"start": [
 			[
 				26,
@@ -80,42 +40,82 @@
 		"zusatz": false
 	},
 	{
+		"datei": "kontrolle/referenz.swd",
+		"typ": "referenz",
+		"teil": "kontrolle",
+		"spieler": 2,
+		"groesse": "128x128",
+		"seed": 28,
+		"code": "4AAAR2bji_0bjyrBMv30eP5drtqZcCXmBrPJ767S2aOC1",
+		"sha256": "d3d2d00680f0214b8caadccbb2b2b7d9f1dfbe8524ab2aec11ce268a025c58ff",
+		"start": [
+			[
+				97,
+				6
+			],
+			[
+				31,
+				122
+			]
+		],
+		"werte": {
+			"way": 68,
+			"spread": 0,
+			"land": 5551,
+			"sites": 2312,
+			"farms": 2163,
+			"trees": 386,
+			"stone": 371,
+			"coal": 1822,
+			"iron": 1317,
+			"gold": 614,
+			"granite": 916,
+			"ore": 3753,
+			"coalWay": 15,
+			"ironWay": 16,
+			"startSites": 170,
+			"startDiff": 4,
+			"gap": 60
+		},
+		"zusatz": false
+	},
+	{
 		"datei": "abstimmung/nah.swd",
 		"typ": "nah",
 		"teil": "abstimmung",
 		"spieler": 2,
 		"groesse": "96x96",
-		"seed": 1,
-		"code": "CAAAJuInrZxOduSxl7eKMZd6kWmnJm6zSlyOHHE",
-		"sha256": "d96ef5a62480623dcbf268a910d78643d5937da3ebdcbbd211488369c2498a89",
+		"seed": 15,
+		"code": "eAAAJuInrZxOduSxl7eKMZd6kWmnJm6zSlyOHHx",
+		"sha256": "c2538198a12e68107cf587da6f07eb81b4c943a92fc031c526f89b90394acdb7",
 		"start": [
 			[
-				28,
-				5
+				83,
+				29
 			],
 			[
-				67,
-				91
+				12,
+				67
 			]
 		],
 		"werte": {
 			"way": 44,
-			"spread": 4,
-			"land": 3238,
-			"sites": 1197,
-			"farms": 1080,
-			"trees": 382,
-			"stone": 264,
-			"coal": 1272,
-			"iron": 806,
-			"gold": 195,
-			"granite": 401,
-			"ore": 2273,
-			"coalWay": 20,
-			"ironWay": 13,
-			"startSites": 180,
-			"startDiff": 1,
-			"gap": 53
+			"spread": 0,
+			"land": 3251,
+			"sites": 1342,
+			"farms": 1188,
+			"trees": 384,
+			"stone": 226,
+			"coal": 1388,
+			"iron": 641,
+			"gold": 228,
+			"granite": 338,
+			"ore": 2257,
+			"coalWay": 16,
+			"ironWay": 19,
+			"startSites": 185,
+			"startDiff": 3,
+			"gap": 60
 		},
 		"zusatz": false
 	},
@@ -125,37 +125,37 @@
 		"teil": "kontrolle",
 		"spieler": 2,
 		"groesse": "96x96",
-		"seed": 2,
-		"code": "EAAApNAyWtC93MP-AbjKMZd6kWmnJm6zSlyOHH_",
-		"sha256": "177feddedda4c10e0d11f16d3463730c09bed98aa658a37284bbca7ac6c213ea",
+		"seed": 22,
+		"code": "sAAApNAyWtC93MP-AbjKMZd6kWmnJm6zSlyOHHO",
+		"sha256": "b97d04157df4fce4849dbffa7e009e77c5dc96727fa6ef67201898473816f875",
 		"start": [
 			[
-				12,
-				29
+				81,
+				33
 			],
 			[
-				83,
-				67
+				14,
+				63
 			]
 		],
 		"werte": {
 			"way": 44,
-			"spread": 0,
-			"land": 3159,
-			"sites": 1149,
-			"farms": 1036,
-			"trees": 307,
-			"stone": 198,
-			"coal": 780,
-			"iron": 416,
-			"gold": 295,
-			"granite": 403,
-			"ore": 1491,
-			"coalWay": 14,
-			"ironWay": 16,
-			"startSites": 174,
-			"startDiff": 1,
-			"gap": 57
+			"spread": 2,
+			"land": 2969,
+			"sites": 1217,
+			"farms": 1088,
+			"trees": 305,
+			"stone": 241,
+			"coal": 776,
+			"iron": 361,
+			"gold": 98,
+			"granite": 383,
+			"ore": 1235,
+			"coalWay": 15,
+			"ironWay": 20,
+			"startSites": 168,
+			"startDiff": 3,
+			"gap": 50
 		},
 		"zusatz": false
 	},
@@ -165,49 +165,9 @@
 		"teil": "abstimmung",
 		"spieler": 2,
 		"groesse": "192x192",
-		"seed": 8,
-		"code": "QAAARX52hCKp8WBmLp95HqffnV7HTBQdMe_xI2d_",
-		"sha256": "e3b6c3b1cecbee3f94014889c360e8787b441e32356be0624f2e6d6d88c7caeb",
-		"start": [
-			[
-				150,
-				28
-			],
-			[
-				42,
-				164
-			]
-		],
-		"werte": {
-			"way": 112,
-			"spread": 0,
-			"land": 12501,
-			"sites": 5978,
-			"farms": 5706,
-			"trees": 828,
-			"stone": 820,
-			"coal": 3658,
-			"iron": 2550,
-			"gold": 1265,
-			"granite": 1786,
-			"ore": 7473,
-			"coalWay": 12,
-			"ironWay": 17,
-			"startSites": 183,
-			"startDiff": 2,
-			"gap": 60
-		},
-		"zusatz": false
-	},
-	{
-		"datei": "kontrolle/weit.swd",
-		"typ": "weit",
-		"teil": "kontrolle",
-		"spieler": 2,
-		"groesse": "192x192",
 		"seed": 9,
-		"code": "SAAAxBrBt7FAoNIPqLeBIqffnV7HTBQdMe_xI2dn",
-		"sha256": "7cc079c1d661c5a66dcd189628d9132d55dabca9d4fde68696467555c9cba7db",
+		"code": "SAAARX52hCKp8WBmLp95HqffnV7HTBQdMe_xI2dF",
+		"sha256": "bf367a140a365da59d44ab82145b95253187695e2abac0af1037d4354aa1011d",
 		"start": [
 			[
 				33,
@@ -240,54 +200,54 @@
 		"zusatz": false
 	},
 	{
-		"datei": "abstimmung/erzarm.swd",
-		"typ": "erzarm",
-		"teil": "abstimmung",
+		"datei": "kontrolle/weit.swd",
+		"typ": "weit",
+		"teil": "kontrolle",
 		"spieler": 2,
-		"groesse": "128x128",
-		"seed": 1,
-		"code": "CAAAUGd126xsapRwZLihfQlGwhcoYwkkrBO_8iblP62IZM3",
-		"sha256": "c18faf44a8b595cf2dabed1053d0e16659933239ae34a7160438445fbb42ea30",
+		"groesse": "192x192",
+		"seed": 10,
+		"code": "UAAAxBrBt7FAoNIPqLeBIqffnV7HTBQdMe_xI2df",
+		"sha256": "a4a7086f71963d07c0ee9319d56552cbe0798b14d240a181a1e57d8681295887",
 		"start": [
 			[
-				40,
-				21
+				148,
+				24
 			],
 			[
-				87,
-				107
+				44,
+				168
 			]
 		],
 		"werte": {
-			"way": 68,
+			"way": 112,
 			"spread": 0,
-			"land": 5468,
-			"sites": 2794,
-			"farms": 2579,
-			"trees": 525,
-			"stone": 620,
-			"coal": 478,
-			"iron": 279,
-			"gold": 64,
-			"granite": 152,
-			"ore": 821,
-			"coalWay": 20,
-			"ironWay": 15,
-			"startSites": 173,
-			"startDiff": 1,
+			"land": 12521,
+			"sites": 4664,
+			"farms": 4526,
+			"trees": 1888,
+			"stone": 911,
+			"coal": 2700,
+			"iron": 2541,
+			"gold": 1024,
+			"granite": 1626,
+			"ore": 6265,
+			"coalWay": 16,
+			"ironWay": 17,
+			"startSites": 152,
+			"startDiff": 2,
 			"gap": 60
 		},
 		"zusatz": false
 	},
 	{
-		"datei": "kontrolle/erzarm.swd",
+		"datei": "abstimmung/erzarm.swd",
 		"typ": "erzarm",
-		"teil": "kontrolle",
+		"teil": "abstimmung",
 		"spieler": 2,
 		"groesse": "128x128",
 		"seed": 9,
-		"code": "SAAAEBaA7HadAmbGcoR-jCpHwhcoYwkkrBO_8iblP62IZMM",
-		"sha256": "cf3a03f6b905d8ca79af230f4b0ab04caa4107f25bf7b618bd0a27c798ad3fcc",
+		"code": "SAAAUGd126xsapRwZLihfQlGwhcoYwkkrBO_8iblP62IZMw",
+		"sha256": "9702d27e73771920e3812722c6271e986da4d86616d1d767b404da372d4fe008",
 		"start": [
 			[
 				88,
@@ -315,6 +275,46 @@
 			"ironWay": 22,
 			"startSites": 162,
 			"startDiff": 2,
+			"gap": 60
+		},
+		"zusatz": false
+	},
+	{
+		"datei": "kontrolle/erzarm.swd",
+		"typ": "erzarm",
+		"teil": "kontrolle",
+		"spieler": 2,
+		"groesse": "128x128",
+		"seed": 40,
+		"code": "QBAAEBaA7HadAmbGcoR-jCpHwhcoYwkkrBO_8iblP62IZMR",
+		"sha256": "ad3f53ece5c642e7b87ab5f4baf01821e966af16f58e08893928a91926d88b38",
+		"start": [
+			[
+				36,
+				51
+			],
+			[
+				91,
+				77
+			]
+		],
+		"werte": {
+			"way": 68,
+			"spread": 0,
+			"land": 5591,
+			"sites": 2453,
+			"farms": 2280,
+			"trees": 656,
+			"stone": 510,
+			"coal": 605,
+			"iron": 489,
+			"gold": 126,
+			"granite": 259,
+			"ore": 1220,
+			"coalWay": 18,
+			"ironWay": 15,
+			"startSites": 148,
+			"startDiff": 3,
 			"gap": 60
 		},
 		"zusatz": false
@@ -365,37 +365,37 @@
 		"teil": "kontrolle",
 		"spieler": 2,
 		"groesse": "128x128",
-		"seed": 2,
-		"code": "EAAAMF5Ht67vTzlkJ6AnNpEHDmSPYcI2rNb9nJirB94-UwGeBY",
-		"sha256": "edaa8dbe993f40ab37a53fa4f8112b3880107ab794ac8f21f6c8018096a7dbe0",
+		"seed": 6,
+		"code": "MAAAMF5Ht67vTzlkJ6AnNpEHDmSPYcI2rNb9nJirB94-UwGeBm",
+		"sha256": "fa6a3bd3073943c206186267f3fcdeda1c113571acb825de6b2d6f61eaf34680",
 		"start": [
 			[
-				86,
-				23
+				92,
+				12
 			],
 			[
-				41,
-				105
+				36,
+				116
 			]
 		],
 		"werte": {
 			"way": 68,
 			"spread": 0,
-			"land": 5388,
-			"sites": 1685,
-			"farms": 1536,
-			"trees": 506,
-			"stone": 566,
-			"coal": 2256,
-			"iron": 1715,
-			"gold": 1242,
-			"granite": 1287,
-			"ore": 5213,
-			"coalWay": 15,
-			"ironWay": 15,
-			"startSites": 163,
-			"startDiff": 1,
-			"gap": 52
+			"land": 5497,
+			"sites": 1654,
+			"farms": 1543,
+			"trees": 368,
+			"stone": 479,
+			"coal": 3280,
+			"iron": 2481,
+			"gold": 1652,
+			"granite": 1649,
+			"ore": 7413,
+			"coalWay": 20,
+			"ironWay": 16,
+			"startSites": 159,
+			"startDiff": 4,
+			"gap": 60
 		},
 		"zusatz": false
 	},
@@ -525,37 +525,37 @@
 		"teil": "kontrolle",
 		"spieler": 2,
 		"groesse": "128x128",
-		"seed": 12,
-		"code": "YAAALksiCrwsn_IE90jvOgV991ivssmt9kh_Y8Sa-JgfjCi",
-		"sha256": "4b71ec4faa540f16a495dda5955ca13a80af57528aa5cdbc66b082ca458bea74",
+		"seed": 17,
+		"code": "iAAALksiCrwsn_IE90jvOgV991ivssmt9kh_Y8Sa-JgfjCt",
+		"sha256": "2ec53cf11a8db449ff982598af4b7a52b256a6e9d8fb78722490db94edc9021d",
 		"start": [
 			[
-				35,
-				53
+				32,
+				60
 			],
 			[
-				92,
-				75
+				96,
+				68
 			]
 		],
 		"werte": {
 			"way": 68,
 			"spread": 0,
-			"land": 5174,
-			"sites": 1386,
-			"farms": 1195,
-			"trees": 536,
-			"stone": 277,
-			"coal": 3188,
-			"iron": 2208,
-			"gold": 954,
-			"granite": 1328,
-			"ore": 6350,
-			"coalWay": 20,
-			"ironWay": 14,
-			"startSites": 150,
-			"startDiff": 4,
-			"gap": 25
+			"land": 5482,
+			"sites": 1066,
+			"farms": 929,
+			"trees": 533,
+			"stone": 464,
+			"coal": 3079,
+			"iron": 2309,
+			"gold": 1003,
+			"granite": 1432,
+			"ore": 6391,
+			"coalWay": 16,
+			"ironWay": 18,
+			"startSites": 120,
+			"startDiff": 1,
+			"gap": 11
 		},
 		"zusatz": false
 	},

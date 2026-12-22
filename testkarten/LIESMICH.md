@@ -9,21 +9,22 @@ Messwerte und Beschreibung jedes Typs stehen in `KARTEN.md`, maschinenlesbar in 
 | `abstimmung/`, `abstimmung.txt` | Karten zum Entwickeln und Abstimmen der KI |
 | `kontrolle/`, `kontrolle.txt` | Gleiche Typen, andere Karten: nur zum Nachprüfen, ob eine Verbesserung auch auf fremden Karten hält |
 | `vier-spieler.txt` | Zusatzkarten, jeder gegen jeden |
-| `erzeugen.js` | erzeugt und prüft alles, braucht nur Node.js |
+| `erzeugen.js` | erzeugt und prüft die Karten, braucht nur Node.js |
+| `spielprobe.js`, `spielprobe.json` | lässt gleiche KIs gegeneinander spielen und zählt, welcher Startplatz vorn liegt; braucht `ai-battle` aus s25client |
 
 Die Pfade in den Listen gelten ab diesem Ordner.
 
 ```bash
 node testkarten/erzeugen.js             # neu schreiben
 node testkarten/erzeugen.js --pruefen   # entstehen dieselben Dateien?
-node testkarten/erzeugen.js --suchen    # passende Seeds suchen
+node testkarten/erzeugen.js --suchen    # Seeds suchen, die die Grenzen einhalten
+node testkarten/spielprobe.js <ai-battle> --waehlen   # Seeds suchen, die auch die Spielprobe bestehen
+node testkarten/spielprobe.js <ai-battle>             # fertigen Satz mit anderen Zufallszahlen nachprüfen
 ```
 
 ![Alle Zweispielerkarten, rot die Startplätze](uebersicht.jpg)
 
-Bei der Abstimmung haben Referenz, Erzarm, Erzreich, Baustoffarm und Hügelig dieselbe Grundform, weil sie denselben Seed
-nutzen. Unterschiede gehen dort eher auf die geänderte Eigenschaft zurück als auf die Landschaft. Die Startplätze liegen aber
-nicht immer gleich. Außer beim Typ Engpass geht das Land über den Kartenrand weiter.
+Außer beim Typ Engpass geht das Land über den Kartenrand weiter.
 
 ## Was „fair“ hier heißt
 
@@ -32,7 +33,15 @@ nicht immer gleich. Außer beim Typ Engpass geht das Land über den Kartenrand w
 - Bauplätze können sich trotzdem um einzelne Plätze unterscheiden, weil RTTR die Flagge immer unten rechts vom
   Gebäude setzt. Am Start sind höchstens 4 Plätze Unterschied erlaubt. **Deshalb jede Paarung zweimal spielen, mit
   getauschten Startplätzen.**
-- Seeds werden nur nach den Grenzen in `erzeugen.js` gewählt, es gilt der erste passende. Spielergebnisse zählen nicht.
+- Gleiches Gelände reicht nicht: In der Probe JH gegen JH lag auf manchen symmetrischen Karten fast immer derselbe
+  Startplatz vorn, vermutlich weil die KI Bauplätze in fester Richtung sucht. Solche Karten sind aussortiert. In 24 Partien
+  über 120.000 Spielschritte muss jeder Platz mindestens 7-mal mehr Land haben.
+- Genommen werden je Typ die ersten Seeds, die die Grenzen in `erzeugen.js` und diese Probe bestehen. Ergebnisse der
+  AdvancedAI spielen für die Auswahl keine Rolle.
+- Ganz ausgeglichen ist der Satz nicht. In der Nachprüfung mit anderen Zufallszahlen lag Startplatz 1 in 221 von 384
+  Partien vorn (58 %). `kontrolle/erzreich` verfehlt die Grenze dabei knapp mit 18 von 24, sein Landanteil ist 55 %.
+  Der Seitentausch gleicht das aus.
+- Die Probe gilt für JH. Eine andere KI kann auf derselben Karte trotzdem einen Platz bevorzugen.
 
 Alle Zweispielerkarten sind über Land verbunden und haben keine Hafenplätze. Startwaren stehen nicht in der Karte,
 sie kommen aus den Spieleinstellungen.
