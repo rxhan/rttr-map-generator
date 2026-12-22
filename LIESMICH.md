@@ -27,7 +27,9 @@ Wachburg oder gemischt, wie viele Gebäude, Baustoffe und Soldaten das Land brau
 **Lua-Skript:** Der Bereich „Lua-Skript“ stellt das Begleitskript für RTTR zusammen: fertige Sets
 (Hafenschutz für die KI, Klassisch, Gegen die KI, Turnier, Inselkarte, Schnelle Partie, Aufbauphase,
 Friedliche Wirtschaft) und einzelne Schalter für Vorgaben und Sperren im Spielmenü, Teams, KI-Plätze,
-Addons, gesperrte Gebäude mit späterer Freigabe, Startbonus und Nachrichten. Die Einstellungen
+Addons, gesperrte Gebäude (alle außer dem Hauptquartier) mit späterer Freigabe, Startbonus für alle,
+KI, Menschen oder bestimmte Spieler und Nachrichten. Eine Kurzfassung der Einstellungen steht als
+Kommentar am Anfang des Skripts. Die Einstellungen
 bleiben im Browser gespeichert und gelten für jede Karte. Addons, die eine ältere RTTR-Version
 nicht kennt, überspringt das Skript. Auf Englisch sind auch Kommentare und Spielnachrichten im
 Skript englisch. „Skript laden …“ öffnet ein gespeichertes Skript wieder zum Bearbeiten, auch wenn

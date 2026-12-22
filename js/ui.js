@@ -826,17 +826,34 @@
 			}
 			luaUpdaters.push(() => document.activeElement !== input && (input.value = lua[f.key]))
 		} else if (f.type === 'multi') {
-			const chips = el('div', { className: 'chips' })
-			for (const [v, t] of f.options) {
-				const b = el('button', { type: 'button', className: 'chip', textContent: t })
-				b.onclick = () => {
-					lua[f.key] = lua[f.key].includes(v) ? lua[f.key].filter((x) => x !== v) : [...lua[f.key], v]
-					luaChanged()
-				}
-				luaUpdaters.push(() => b.setAttribute('aria-pressed', lua[f.key].includes(v)))
-				chips.append(b)
+			// Immer in fester Reihenfolge, unabhängig davon, was zuerst angeklickt wurde
+			const order = f.groups.flatMap(([, options]) => options.map(([v]) => v))
+			const choose = (test) => {
+				lua[f.key] = order.filter(test)
+				luaChanged()
 			}
-			box.append(el('span', { className: 'cap', textContent: f.label }), chips, small)
+			const has = (v) => lua[f.key].includes(v)
+			box.append(el('span', { className: 'cap', textContent: f.label }), small)
+			for (const [title, options] of f.groups) {
+				const chips = el('div', { className: 'chips' })
+				if (title) {
+					const mine = options.map(([v]) => v)
+					const all = el('button', { type: 'button', className: 'all', textContent: 'alle' })
+					all.onclick = () => {
+						const on = !mine.every(has)
+						choose((v) => (mine.includes(v) ? on : has(v)))
+					}
+					luaUpdaters.push(() => all.setAttribute('aria-pressed', mine.every(has)))
+					box.append(el('div', { className: 'chipHead' }, el('span', { textContent: title }), all))
+				}
+				for (const [v, t] of options) {
+					const b = el('button', { type: 'button', className: 'chip', textContent: t })
+					b.onclick = () => choose((x) => (x === v ? !has(v) : has(x)))
+					luaUpdaters.push(() => b.setAttribute('aria-pressed', has(v)))
+					chips.append(b)
+				}
+				box.append(chips)
+			}
 		}
 		if (f.when)
 			luaUpdaters.push(() => {

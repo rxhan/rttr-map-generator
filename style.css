@@ -117,3 +117,6 @@ body.drop .stage { outline: 3px dashed var(--accent); outline-offset: -6px; }
 @media (max-width: 720px) { main { display: flex; flex-direction: column; } form { max-height: none; border: 0; order: 2; } .stage { height: 75vh; order: 1; } aside { order: 3; } }
 @media (prefers-reduced-motion: no-preference) { #map { transition: opacity .12s; } #report { transition: opacity .2s; } }
 #luaForm .chip { padding: 3px 9px; }
+.chipHead { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; font-size: 13px; color: var(--soft); }
+.chipHead .all { padding: 1px 8px; font-size: 12px; }
+.chipHead .all[aria-pressed=true] { border-color: var(--accent); font-weight: 600; }

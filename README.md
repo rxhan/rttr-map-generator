@@ -37,7 +37,9 @@ fortress or mixed how many buildings, materials and soldiers the land needs.
 **Lua script:** The “Lua script” tab builds the companion script for RTTR: ready-made sets
 (harbour protection from the AI, classic, against the AI, tournament, island map, quick game,
 build-up phase, peaceful economy) and single switches for presets and locks in the game menu, teams,
-AI slots, addons, disabled buildings with later release, starting bonus and messages. The settings
+AI slots, addons, disabled buildings (all but the headquarters) with later release, starting bonus for
+everyone, AI, humans or specific players, and messages. A short summary of the settings is at the top
+of the script as a comment. The settings
 are stored in the browser and apply to every map. The script skips addons that an older RTTR
 version does not know. In English mode, the script’s comments and in-game messages are English.
 “Load script …” opens a saved script for editing again, even if values in it were changed by hand. Own

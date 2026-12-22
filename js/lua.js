@@ -67,11 +67,25 @@
 	]
 	S2.LUA_ADDONS = ADDONS
 
-	/** Gebäude, die sich sperren lassen. */
-	const BUILDINGS = {
-		CATAPULT: 'Katapult', FORTRESS: 'Wachburg', WATCHTOWER: 'Wachturm', GUARDHOUSE: 'Wachstube',
-		HARBORBUILDING: 'Hafen', SHIPYARD: 'Werft', LOOKOUTTOWER: 'Aussichtsturm', GOLDMINE: 'Goldbergwerk', MINT: 'Münzprägerei',
-	}
+	/**
+	 * Gebäude, die sich sperren lassen: alle außer dem Hauptquartier.
+	 * Wein und Leder stehen am Ende: Ältere Spielversionen kennen sie nicht, ihr Wert ist dort nil und beendet die Liste im Skript.
+	 */
+	const BUILDING_GROUPS = [
+		['Militär', { BARRACKS: 'Baracke', GUARDHOUSE: 'Wachstube', WATCHTOWER: 'Wachturm', FORTRESS: 'Wachburg', CATAPULT: 'Katapult', LOOKOUTTOWER: 'Aussichtsturm' }],
+		['Holz und Stein', { WOODCUTTER: 'Holzfäller', FORESTER: 'Forsthaus', SAWMILL: 'Sägewerk', QUARRY: 'Steinbruch' }],
+		['Nahrung', {
+			WELL: 'Brunnen', FISHERY: 'Fischerhütte', HUNTER: 'Jagdhaus', FARM: 'Bauernhof', MILL: 'Mühle', BAKERY: 'Bäckerei',
+			PIGFARM: 'Schweinezucht', SLAUGHTERHOUSE: 'Fleischerei', BREWERY: 'Brauerei',
+		}],
+		['Bergbau', { GRANITEMINE: 'Granitbergwerk', COALMINE: 'Kohlebergwerk', IRONMINE: 'Eisenbergwerk', GOLDMINE: 'Goldbergwerk' }],
+		['Verarbeitung', { CHARBURNER: 'Köhler', IRONSMELTER: 'Eisenschmelze', METALWORKS: 'Schlosserei', ARMORY: 'Schmiede', MINT: 'Münzprägerei' }],
+		['Transport und Seefahrt', { STOREHOUSE: 'Lagerhaus', DONKEYBREEDER: 'Eselzüchter', HARBORBUILDING: 'Hafen', SHIPYARD: 'Werft' }],
+		['Wein und Leder', { VINEYARD: 'Weingut', WINERY: 'Kellerei', TEMPLE: 'Tempel', SKINNER: 'Abdecker', TANNERY: 'Gerberei', LEATHERWORKS: 'Lederwerkstatt' }],
+	]
+	const BUILDINGS = Object.assign({}, ...BUILDING_GROUPS.map(([, list]) => list))
+	/** Kurze Aufzählung, damit Nachrichten bei vielen gesperrten Gebäuden lesbar bleiben. */
+	const buildingList = (keys) => (keys.length > 9 ? `${keys.length} Gebäude` : keys.map((b) => BUILDINGS[b]).join(', '))
 
 	/** Alle Felder; Werte als Zeichenketten oder Zahlen, '' heißt jeweils „nicht festlegen“. */
 	S2.LUA_DEFAULTS = {
@@ -84,7 +98,7 @@
 		// Im Spiel
 		barrier: true, barrierRadius: 10, hqTent: false,
 		blocked: [], unlockAfter: 0,
-		bonusFor: 'none', bonusBoards: 0, bonusStones: 0, bonusFood: 0, bonusPrivates: 0, bonusGenerals: 0, bonusCoins: 0,
+		bonusFor: 'none', bonusPlayers: [], bonusBoards: 0, bonusStones: 0, bonusFood: 0, bonusPrivates: 0, bonusGenerals: 0, bonusCoins: 0,
 		welcome: false, welcomeText: '',
 		endNotice: false, endMinutes: 120,
 	}
@@ -140,12 +154,14 @@
 		return out
 	}
 
+	const PLAYERS = [1, 2, 3, 4, 5, 6, 7, 8]
 	/** Prüft und ergänzt gespeicherte Einstellungen. */
 	S2.luaClean = (raw) => {
 		const out = { ...S2.LUA_DEFAULTS }
 		if (!raw || typeof raw !== 'object') return out
 		for (const k in S2.LUA_DEFAULTS) if (typeof raw[k] === typeof S2.LUA_DEFAULTS[k]) out[k] = raw[k]
-		out.blocked = Array.isArray(raw.blocked) ? raw.blocked.filter((b) => Object.hasOwn(BUILDINGS, b)) : []
+		out.blocked = Array.isArray(raw.blocked) ? Object.keys(BUILDINGS).filter((b) => raw.blocked.includes(b)) : []
+		out.bonusPlayers = Array.isArray(raw.bonusPlayers) ? PLAYERS.filter((n) => raw.bonusPlayers.includes(n)) : []
 		const known = new Map(ADDONS.flatMap(([, list]) => list.map((a) => [a[0], a])))
 		out.addons = {}
 		for (const [k, v] of Object.entries(raw.addons || {})) {
@@ -203,7 +219,7 @@
 		{
 			title: 'Im Spiel: Gebäude',
 			fields: [
-				{ key: 'blocked', label: 'Gesperrte Gebäude', type: 'multi', options: Object.entries(BUILDINGS) },
+				{ key: 'blocked', label: 'Gesperrte Gebäude', type: 'multi', groups: BUILDING_GROUPS.map(([title, list]) => [title, Object.entries(list)]), hint: 'Ein Klick auf „alle“ sperrt die ganze Gruppe oder gibt sie frei. Wein und Leder gibt es nur mit dem passenden Addon.' },
 				num('unlockAfter', 'Freischalten nach Minuten', 0, 240, 5, '0 = bleiben gesperrt', (c) => c.blocked.length > 0),
 				check('hqTent', 'Hauptquartier als Zelt darstellen'),
 				check('barrier', 'KI baut keine Militärgebäude auf Hafenplätzen', 'Hält Hafenplätze für Häfen frei.'),
@@ -213,7 +229,8 @@
 		{
 			title: 'Im Spiel: Zusätzliche Startausstattung',
 			fields: [
-				pick('bonusFor', 'Für', [['none', 'niemanden'], ['all', 'alle Spieler'], ['ai', 'nur KI'], ['human', 'nur Menschen']]),
+				pick('bonusFor', 'Für', [['none', 'niemanden'], ['all', 'alle Spieler'], ['ai', 'nur KI'], ['human', 'nur Menschen'], ['players', 'bestimmte Spieler']]),
+				{ key: 'bonusPlayers', label: 'Spieler', type: 'multi', groups: [['', PLAYERS.map((n) => [n, String(n)])]], hint: 'Nummer des Platzes im Spielmenü. Plätze, die es auf der Karte nicht gibt, überspringt das Skript.', when: (c) => c.bonusFor === 'players' },
 				num('bonusBoards', 'Bretter', 0, 200, 5, '', (c) => c.bonusFor !== 'none'),
 				num('bonusStones', 'Steine', 0, 200, 5, '', (c) => c.bonusFor !== 'none'),
 				num('bonusFood', 'Fisch, Fleisch und Brot je', 0, 100, 5, '', (c) => c.bonusFor !== 'none'),
@@ -264,6 +281,49 @@
 		return team.map((t) => (t ? `TM_TEAM${t}` : 'TM_NONE'))
 	}
 
+	/** Kurzfassung der Einstellungen für den Kopf des Skripts. Nur was gesetzt ist, steht darin. */
+	function summary(map, lc, { bonus, unlock, notice }) {
+		const fields = new Map(S2.LUA_FORM.flatMap((sec) => sec.fields).map((f) => [f.key, f]))
+		const all = (keys) => keys.map((k) => tr(fields.get(k).label)).join('; ')
+		const items = []
+		const menu = ['objective', 'speed', 'startWares', 'fow', 'teams', 'lockedTeams', 'teamView', 'randomStart', 'nation', 'ai']
+			.filter((k) => lc[k] !== KEEP)
+			.map((k) => `${tr(fields.get(k).label)}: ${tr(fields.get(k).options.find(([v]) => v === lc[k])[1])}`)
+		if (menu.length) items.push(['Spielmenü', menu.join('; ')])
+		const locked = ['allowGeneral', 'allowAddons', 'allowSwap', 'allowSlots', 'allowOwn', 'allowAi'].filter((k) => !lc[k])
+		if (locked.length) items.push(['Im Spielmenü gesperrt', all(locked)])
+		const addons = ADDONS.flatMap(([, list]) => list).filter(([id]) => lc.addons[id] !== undefined)
+			.map(([id, label, options]) => `${tr(label)}: ${tr(options ? options[lc.addons[id]] : lc.addons[id] ? 'an' : 'aus')}`)
+		if (lc.resetAddons) addons.unshift(tr(addons.length ? 'sonst alle auf Standard' : 'alle auf Standard'))
+		if (addons.length) items.push(['Addons', addons.join('; ')])
+		if (lc.blocked.length) items.push([unlock ? `Gesperrt bis Minute ${lc.unlockAfter}` : 'Gesperrte Gebäude', lc.blocked.map((b) => tr(BUILDINGS[b])).join(', ')])
+		if (bonus) {
+			const who = lc.bonusFor === 'players' ? `${tr('Spieler Nr.')} ${lc.bonusPlayers.join(', ')}` : tr(fields.get('bonusFor').options.find(([v]) => v === lc.bonusFor)[1])
+			items.push([`${tr('Startausstattung')} (${who})`, `${BONUS.filter((k) => lc[k] > 0).map((k) => `${tr(fields.get(k).label)} ${lc[k]}`).join(', ')}`])
+		}
+		const extra = []
+		if (lc.barrier && map.harbors.length) extra.push(`${tr('KI baut keine Militärgebäude auf Hafenplätzen')} (${tr('Sperrradius')} ${lc.barrierRadius})`)
+		if (lc.hqTent) extra.push(tr('Hauptquartier als Zelt darstellen'))
+		if (lc.welcome) extra.push(tr(lc.welcomeText.trim() ? 'Begrüßung mit eigenem Text' : 'Begrüßung beim Start'))
+		if (notice) extra.push(tr(`Hinweis zum geplanten Ende nach ${lc.endMinutes} Minuten`))
+		if (extra.length) items.push(['Im Spiel', extra.join('; ')])
+		if (!items.length) return [note('', 'Kurzfassung: keine Vorgaben, alles bleibt im Spielmenü frei.')]
+		const out = [note('', 'Kurzfassung')]
+		for (const [title, text] of items) {
+			// Lange Aufzählungen umbrechen
+			let line = `--   ${ascii(tr(title))}:`
+			for (const word of ascii(text).split(' ')) {
+				if (line.length + word.length > 108) {
+					out.push(line)
+					line = '--     '
+				}
+				line += (line.endsWith(' ') ? '' : ' ') + word
+			}
+			out.push(line)
+		}
+		return out
+	}
+
 	S2.luaScript = function ({ map, cfg }, lc = S2.luaPreset('harbor', cfg)) {
 		const w = map.g.w
 		const n = map.hq.length
@@ -275,7 +335,7 @@
 		].filter(([k]) => lc[k]).map(([k, p]) => `${k} = ${p}${lc[k]}`)
 		for (const [k, name] of [['lockedTeams', 'lockedTeams'], ['teamView', 'teamView'], ['randomStart', 'randomStartPosition']])
 			if (lc[k]) settings.push(`${name} = ${lc[k] === '1'}`)
-		const bonus = lc.bonusFor !== 'none' && BONUS.some((k) => lc[k] > 0)
+		const bonus = lc.bonusFor !== 'none' && (lc.bonusFor !== 'players' || lc.bonusPlayers.length > 0) && BONUS.some((k) => lc[k] > 0)
 		const unlock = lc.blocked.length > 0 && lc.unlockAfter > 0
 		const notice = lc.endNotice && lc.endMinutes > 0
 		const timed = unlock || notice
@@ -284,6 +344,9 @@
 		add(`-- ${ascii(tr(cfg.name || map.name || 'Karte'))}${cfg.seed !== undefined ? ` (Seed ${cfg.seed})` : ''}`,
 			note('', 'Begleitskript für Return to the Roots, erzeugt mit dem S2-Kartengenerator.'),
 			note('', 'Die Datei muss genauso heißen wie die Karte und im selben Ordner liegen.'),
+			'--',
+			...summary(map, lc, { bonus, unlock, notice }),
+			'--',
 			note('', 'Die nächste Zeile braucht der Generator, um das Skript wieder zu laden.'),
 			MARK + JSON.stringify({ ...lc, addons: Object.fromEntries(addonList.map(([id]) => [id, lc.addons[id]])), harborless: !map.harbors.length }).replace(/[\x7f-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0')),
 			'',
@@ -365,7 +428,7 @@
 		if (bonus) {
 			const wares = [['GD_BOARDS', lc.bonusBoards], ['GD_STONES', lc.bonusStones], ['GD_FISH', lc.bonusFood], ['GD_MEAT', lc.bonusFood], ['GD_BREAD', lc.bonusFood], ['GD_COINS', lc.bonusCoins]].filter(([, v]) => v > 0)
 			const people = [['JOB_PRIVATE', lc.bonusPrivates], ['JOB_GENERAL', lc.bonusGenerals]].filter(([, v]) => v > 0)
-			const who = { all: 'true', ai: 'player:IsAI()', human: 'player:IsHuman()' }[lc.bonusFor]
+			const who = { all: 'true', ai: 'player:IsAI()', human: 'player:IsHuman()', players: 'true' }[lc.bonusFor]
 			add('local function giveBonus(player)',
 				`    if not (${who}) then return end`)
 			if (wares.length) add(`    player:AddWares({ ${wares.map(([k, v]) => `[${k}] = ${v}`).join(', ')} })`)
@@ -376,7 +439,7 @@
 			const lines = [tr(`${tr(cfg.name || map.name || 'Karte')} - ${n} Spieler, ${map.g.w} x ${map.g.h} Felder.`)]
 			if (cfg.duration) lines.push(tr(`Geplante Spieldauer: ${cfg.duration} Minuten (${S2.LEVELS_OF_PLAY?.[cfg.level]?.label || ''}).`))
 			if (map.harbors.length) lines.push(tr(`${map.harbors.length} Hafenplätze.`))
-			if (lc.blocked.length) lines.push(tr(`Gesperrt${unlock ? ` bis Minute ${lc.unlockAfter}` : ''}: ${lc.blocked.map((b) => BUILDINGS[b]).join(', ')}.`))
+			if (lc.blocked.length) lines.push(tr(`Gesperrt${unlock ? ` bis Minute ${lc.unlockAfter}` : ''}: ${buildingList(lc.blocked)}.`))
 			if (notice) lines.push(tr(`Geplantes Ende nach ${lc.endMinutes} Minuten.`))
 			if (lc.welcomeText.trim()) lines.push('', lc.welcomeText.trim())
 			add(`local welcome = ${str(lines.join('\n'))}`, '')
@@ -401,7 +464,12 @@
 				'    end')
 		if (bonus || lc.welcome) {
 			add('    if not isFirstStart then return end')
-			if (bonus) add('    for i = 0, rttr:GetNumPlayers() - 1 do giveBonus(rttr:GetPlayer(i)) end')
+			if (bonus && lc.bonusFor === 'players')
+				add(note('    ', 'Nummern der Plätze im Spielmenü, beginnend mit 1'),
+					`    for _, number in ipairs({ ${lc.bonusPlayers.join(', ')} }) do`,
+					'        if number <= rttr:GetNumPlayers() then giveBonus(rttr:GetPlayer(number - 1)) end',
+					'    end')
+			else if (bonus) add('    for i = 0, rttr:GetNumPlayers() - 1 do giveBonus(rttr:GetPlayer(i)) end')
 			if (lc.welcome) add(`    rttr:MissionStatement(-1, ${str(tr(cfg.name || map.name || 'Karte'))}, welcome, IM_READER, false)`)
 		}
 		add('end', '')
@@ -415,9 +483,9 @@
 					'        done.unlocked = true',
 					'        for i = 0, rttr:GetNumPlayers() - 1 do',
 					'            local player = rttr:GetPlayer(i)',
-					'            for _, b in ipairs(blocked) do player:EnableBuilding(b, true) end',
+					'            for _, b in ipairs(blocked) do player:EnableBuilding(b, ' + (lc.blocked.length <= 9) + ') end', // bei vielen Gebäuden keine Flut von Meldungen
 					'        end',
-					`        rttr:Chat(-1, ${str(tr(`Freigeschaltet: ${lc.blocked.map((b) => BUILDINGS[b]).join(', ')}`))})`,
+					`        rttr:Chat(-1, ${str(tr(`Freigeschaltet: ${buildingList(lc.blocked)}`))})`,
 					'    end')
 			if (notice)
 				add(`    if not done.warned and now >= ${Math.max(0, lc.endMinutes - 15)} then`,
@@ -490,6 +558,11 @@
 		if (bonus !== undefined) {
 			const who = /if\s+not\s*\((.*)\)\s*then/.exec(bonus)?.[1]
 			out.bonusFor = { true: 'all', 'player:IsAI()': 'ai', 'player:IsHuman()': 'human' }[who] ?? 'all'
+			const numbers = one(/for\s+_\s*,\s*number\s+in\s+ipairs\s*\(\s*\{([\d,\s]*)\}/)
+			if (numbers !== undefined) {
+				out.bonusFor = 'players'
+				out.bonusPlayers = (numbers.match(/\d+/g) || []).map(Number)
+			}
 			for (const [k, id] of [['bonusBoards', 'GD_BOARDS'], ['bonusStones', 'GD_STONES'], ['bonusFood', 'GD_FISH'], ['bonusCoins', 'GD_COINS'], ['bonusPrivates', 'JOB_PRIVATE'], ['bonusGenerals', 'JOB_GENERAL']])
 				out[k] = +(new RegExp(`\\[\\s*${id}\\s*\\]\\s*=\\s*(\\d+)`).exec(bonus)?.[1] ?? 0)
 		}
@@ -529,7 +602,7 @@
 			if (out.teams !== KEEP && saved.teams !== KEEP) out.teams = saved.teams
 			if (!out.barrier && !/\blocal\s+harbors\b/.test(code)) out.barrier = saved.barrier && harborless
 			if (out.welcomeText !== undefined && ascii(saved.welcomeText.trim()) === out.welcomeText) out.welcomeText = saved.welcomeText
-			if (out.bonusFor === 'none' && !BONUS.some((k) => saved[k] > 0)) out.bonusFor = saved.bonusFor
+			if (out.bonusFor === 'none' && (!BONUS.some((k) => saved[k] > 0) || (saved.bonusFor === 'players' && !saved.bonusPlayers.length))) out.bonusFor = saved.bonusFor
 			if (!out.blocked.length && !saved.blocked.length) out.unlockAfter = saved.unlockAfter
 		}
 		const lostTeams = out.teams === null
@@ -547,7 +620,7 @@
 		const lang = S2.lang
 		for (const l of ['de', 'en']) {
 			S2.lang = l
-			const again = S2.luaScript({ map: { g: map.g, hq: map.hq, harbors: [0], name: map.name }, cfg: cfg || {} }, config)
+			const again = S2.luaScript({ map: { g: map.g, hq: map.hq, harbors: [0], name: map.name }, cfg: cfg || {} }, { ...config, blocked: out.blocked.filter((b) => Object.hasOwn(BUILDINGS, b)) })
 			for (const line of uncomment(again).split('\n')) known.add(plain(line))
 		}
 		S2.lang = lang
