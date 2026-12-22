@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartengenerator für Siedler II und RTTR</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Kartengenerator <span>Siedler II · Return to the Roots</span></h1>
+  <div class="seed">
+    <label for="seed">Seed</label>
+    <input id="seed" inputmode="numeric" autocomplete="off">
+    <button id="dice" type="button">Neue Karte würfeln</button>
+    <button id="open" type="button" title="Vorhandene .swd oder .wld ansehen und auswerten, auch per Ziehen ins Fenster">Karte öffnen …</button>
+    <input id="file" type="file" accept=".swd,.wld,.SWD,.WLD" hidden>
+    <div id="lang" role="group" aria-label="Sprache"></div>
+  </div>
+</header>
+<main>
+  <form id="form" aria-label="Einstellungen"></form>
+  <section class="stage" aria-label="Karte">
+    <div id="opened" hidden><span id="openedName"></span><button id="close" type="button">Zurück zum Generator</button></div>
+    <div class="bar">
+      <div id="views" class="tabs" role="group" aria-label="Ansicht"></div>
+      <div id="styles" class="tabs" role="group" aria-label="Darstellung"></div>
+      <div class="zoom">
+        <button type="button" id="zoomOut" aria-label="Verkleinern">−</button>
+        <button type="button" id="zoomFit">Einpassen</button>
+        <button type="button" id="zoomIn" aria-label="Vergrößern">+</button>
+      </div>
+    </div>
+    <div id="posts" class="tabs" role="group" aria-label="Militärgebäude" hidden></div>
+    <div id="scroller"><canvas id="map" aria-label="Kartenvorschau"></canvas></div>
+    <div id="analysis" hidden></div>
+    <div id="luaPane" hidden>
+      <div id="luaForm" aria-label="Lua-Skript einstellen"><p id="luaTarget" class="note">Lua-Skripte gibt es nur in Return to the Roots. Für das Original erzeugt der Generator stattdessen ein Missionsskript.</p></div>
+      <div class="luaOut">
+        <div class="btns"><button id="luaSave" type="button" class="primary">Skript speichern (.lua)</button><button id="luaCopy" type="button">Kopieren</button></div>
+        <pre id="luaCode" tabindex="0" aria-label="Erzeugtes Skript"></pre>
+      </div>
+    </div>
+    <p id="legend"></p>
+    <div id="spread" class="tablewrap" hidden></div>
+    <p id="info" role="status"></p>
+  </section>
+  <aside aria-label="Ergebnis">
+    <div class="export">
+      <button id="save" type="button" class="primary">Karte speichern (.swd)</button>
+      <button id="saveScript" type="button">Begleitskript</button>
+      <div class="code"><label for="code">Kartencode</label><input id="code" type="text" spellcheck="false" autocomplete="off" title="Code zum Weitergeben. Einen fremden Code hier einfügen lädt dessen Karte."><button id="copy" type="button">Kopieren</button></div>
+      <p id="exportHint"></p>
+    </div>
+    <ul id="messages"></ul>
+    <div id="report"></div>
+  </aside>
+</main>
+<script src="js/core.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/photo.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/generate.js"></script>
+<script src="js/analyze.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/render.js"></script>
+<script src="js/code.js"></script>
+<script src="js/lua.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

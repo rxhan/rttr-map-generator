@@ -1,0 +1,426 @@
+/*
+ * Lua-Begleitskript für RTTR: Einstellungen, Vorlagen und Skripterzeugung.
+ * Die Namen der Funktionen, Ereignisse und Konstanten folgen der Dokumentation der RTTR-Lua-Schnittstelle
+ * (s25client, doc/lua). Übernommen sind nur diese Namen und Werte, kein Code.
+ */
+'use strict'
+;(() => {
+	const KEEP = '' // nicht festlegen, das Spielmenü entscheidet
+
+	/** Addons mit deutschen Namen. Werte und Reihenfolge der Optionen wie im Spiel, def = Standard des Spiels. */
+	const ADDONS = [
+		['Militär', [
+			['SEA_ATTACK', 'Seeangriffe', ['Feindliche Häfen blockieren nicht', 'Feindliche Häfen blockieren', 'Keine Seeangriffe'], 2],
+			['MILITARY_CONTROL', 'Truppensteuerung in Militärgebäuden', ['Keine', 'Minimal (Heimschicken)', 'Voll (je Rang)'], 0],
+			['DEMOLITION_PROHIBITION', 'Abrissverbot für Militärgebäude', ['Aus', 'Wenn angegriffen', 'Nahe der Grenze'], 0],
+			['LIMIT_CATAPULTS', 'Katapulte begrenzen', ['Unbegrenzt', 'Im Verhältnis zu Militärgebäuden', 'Keine Katapulte', '3', '5', '10', '20', '30'], 0],
+			['MAX_RANK', 'Höchster Rang', ['General', 'Offizier', 'Unteroffizier', 'Gefreiter', 'Soldat'], 0],
+			['ADJUST_MILITARY_STRENGTH', 'Stärke der Militärgebäude', ['Maximal', 'Mittel', 'Minimal'], 1],
+			['DEFENDER_BEHAVIOR', 'Verteidiger-Einstellung', ['Keine Änderung', 'Nicht änderbar', 'Weniger Nachbesetzung'], 0],
+			['MILITARY_AID', 'Militärhilfe', ['Aus', 'Nur beim Bauen', 'Bauen und Angriff'], 0],
+			['BATTLEFIELD_PROMOTION', 'Beförderung im Kampf', null, 0],
+			['MILITARY_HITPOINTS', 'Trefferpunkte der Soldaten anzeigen', null, 0],
+			['NO_ALLIED_PUSH', 'Verbündete verdrängen sich nicht', null, 0],
+			['FRONTIER_DISTANCE_REACHABLE', 'Grenzabstand prüft Erreichbarkeit', null, 0],
+			['HALF_COST_MIL_EQUIP', 'Soldaten zum halben Preis', null, 0],
+			['NO_COINS_DEFAULT', 'Münzen anfangs gesperrt', null, 0],
+			['PEACEFULMODE', 'Friedlicher Modus (keine Angriffe)', null, 0],
+		]],
+		['Wirtschaft', [
+			['REFUND_MATERIALS', 'Baustoffe beim Abriss zurück', ['Nichts', '25 %', '50 %', '75 %', 'Alles'], 0],
+			['REFUND_ON_EMERGENCY', 'Baustoffe zurück im Notprogramm', null, 0],
+			['EXHAUSTIBLE_WATER', 'Wasser', ['Unerschöpflich', 'Unerschöpflich und überall', 'Erschöpflich'], 0],
+			['GRANITEMINE_RESOURCE_BEHAVIOR', 'Granitbergwerke', ['Standard', 'Unerschöpflich', 'Erschöpfung wie Siedler 4', 'Fördern überall'], 0],
+			['COALMINE_RESOURCE_BEHAVIOR', 'Kohlebergwerke', ['Standard', 'Unerschöpflich', 'Erschöpfung wie Siedler 4', 'Fördern überall'], 0],
+			['IRONMINE_RESOURCE_BEHAVIOR', 'Eisenbergwerke', ['Standard', 'Unerschöpflich', 'Erschöpfung wie Siedler 4', 'Fördern überall'], 0],
+			['GOLDMINE_RESOURCE_BEHAVIOR', 'Goldbergwerke', ['Standard', 'Unerschöpflich', 'Erschöpfung wie Siedler 4', 'Fördern überall'], 0],
+			['MINE_NO_OUTPUT_FALLBACK', 'Erschöpfte Bergwerke', ['Fördern nichts', '25 % Granit', '50 % Granit', '100 % Granit', 'Geringeren Rohstoff'], 0],
+			['CHANGE_GOLD_DEPOSITS', 'Goldvorkommen', ['Unverändert', 'Entfernen', 'In Eisenerz umwandeln', 'In Kohle umwandeln', 'In Granit umwandeln'], 0],
+			['INEXHAUSTIBLE_FISH', 'Unerschöpflicher Fisch', null, 0],
+			['CHARBURNER', 'Köhler', null, 0],
+			['WINE', 'Weinwirtschaft', null, 0],
+			['LEATHER', 'Lederwirtschaft', null, 0],
+			['TRADE', 'Handel zwischen Verbündeten', null, 0],
+			['METALWORKSBEHAVIORONZERO', 'Schlosserei ohne Vorgabe', ['Zufälliges Werkzeug', 'Nichts'], 0],
+			['TOOL_ORDERING', 'Werkzeuge bestellen', null, 0],
+			['SHIP_SPEED', 'Schiffsgeschwindigkeit', ['Sehr langsam', 'Langsam', 'Normal', 'Schnell', 'Sehr schnell'], 2],
+			['NUM_SCOUTS_EXPLORATION', 'Späher für Erkundungsexpeditionen', ['Minimal', 'Weniger', 'Normal', 'Mehr', 'Maximal'], 2],
+			['MORE_ANIMALS', 'Tiere aus Wäldern', ['Normal', '+50 %', '+100 %', '+200 %', '+500 %', '+1000 %'], 0],
+		]],
+		['Spielablauf', [
+			['MAX_WATERWAY_LENGTH', 'Länge von Wasserstraßen', ['Kurz (3)', 'Normal (5)', 'Lang (9)', 'Länger (13)', 'Sehr lang (21)', 'Unbegrenzt'], 1],
+			['MANUAL_ROAD_ENLARGEMENT', 'Straßen von Hand ausbauen', null, 0],
+			['AUTOFLAGS', 'Fahnen automatisch setzen', null, 0],
+			['CUSTOM_BUILD_SEQUENCE', 'Eigene Bauabfolge', null, 0],
+			['DEMOLISH_BLD_WO_RES', 'Gebäude ohne Rohstoffe abreißen', null, 0],
+			['FORESTER_HARBOR_AVOIDANCE', 'Förster meiden Hafenplätze', null, 0],
+			['FORESTER_FARM_FIELD_AVOIDANCE', 'Förster meiden Felder', null, 0],
+			['FORESTER_REACH_RADIUS', 'Reichweite Förster', ['Normal', '+33 %', '+66 %', '+100 %', '+150 %', '+200 %'], 0],
+			['WOODCUTTER_REACH_RADIUS', 'Reichweite Holzfäller', ['Normal', '+33 %', '+66 %', '+100 %', '+150 %', '+200 %'], 0],
+			['STONEMASON_REACH_RADIUS', 'Reichweite Steinmetz', ['Normal', '+25 %', '+50 %', '+75 %', '+100 %', '+150 %', '+200 %'], 0],
+			['DURABLE_GEOLOGIST_SIGNS', 'Haltbarkeit der Geologenschilder', ['Normal', '2-fach', '4-fach', '10-fach'], 0],
+			['BURN_DURATION', 'Brenndauer', ['Normal', '−25 %', '−50 %', '−75 %', '−90 %', '+50 %', '+100 %'], 0],
+			['STATISTICS_VISIBILITY', 'Statistik sichtbar für', ['Alle', 'Verbündete', 'Nur mich'], 0],
+			['BUILDING_RADIUS', 'Gebäuderadius anzeigen', null, 0],
+			['CATAPULT_GRAPHICS', 'Katapulte je Volk', null, 0],
+		]],
+	]
+	S2.LUA_ADDONS = ADDONS
+
+	/** Gebäude, die sich sperren lassen. */
+	const BUILDINGS = {
+		CATAPULT: 'Katapult', FORTRESS: 'Wachburg', WATCHTOWER: 'Wachturm', GUARDHOUSE: 'Wachstube',
+		HARBORBUILDING: 'Hafen', SHIPYARD: 'Werft', LOOKOUTTOWER: 'Aussichtsturm', GOLDMINE: 'Goldbergwerk', MINT: 'Münzprägerei',
+	}
+
+	/** Alle Felder; Werte als Zeichenketten oder Zahlen, '' heißt jeweils „nicht festlegen“. */
+	S2.LUA_DEFAULTS = {
+		// Lobby
+		speed: KEEP, objective: KEEP, startWares: KEEP, fow: KEEP, lockedTeams: KEEP, teamView: KEEP, randomStart: KEEP,
+		teams: KEEP, nation: KEEP, ai: KEEP,
+		// Was Spieler in der Lobby ändern dürfen
+		allowGeneral: true, allowAddons: true, allowSwap: true, allowSlots: true, allowOwn: true, allowAi: true,
+		resetAddons: false, addons: {},
+		// Im Spiel
+		barrier: true, barrierRadius: 10, hqTent: false,
+		blocked: [], unlockAfter: 0,
+		bonusFor: 'none', bonusBoards: 0, bonusStones: 0, bonusFood: 0, bonusPrivates: 0, bonusGenerals: 0, bonusCoins: 0,
+		welcome: false, welcomeText: '',
+		endNotice: false, endMinutes: 120,
+	}
+
+	/** Fertige Sets. Sie setzen auf die Grundwerte auf. */
+	S2.LUA_PRESETS = {
+		harbor: { label: 'Nur Hafenschutz für die KI', hint: 'Wie bisher: alles im Spielmenü frei, die KI baut keine Militärgebäude auf Hafenplätzen.', set: {} },
+		classic: {
+			label: 'Klassisch wie Siedler II', hint: 'Alle Addons auf die Werte des Originals, klassische Erkundung.',
+			set: { resetAddons: true, fow: 'CLASSIC' },
+		},
+		ai: {
+			label: 'Gegen die KI', hint: 'Freie Plätze mit starker KI besetzen, die KI erhält etwas Vorsprung.',
+			set: { ai: '3', objective: 'TOTALDOMINATION', bonusFor: 'ai', bonusBoards: 20, bonusStones: 15, bonusPrivates: 10, welcome: true },
+		},
+		tournament: {
+			label: 'Turnier', hint: 'Feste, faire Einstellungen für Wettkämpfe zwischen Menschen. Im Spielmenü lässt sich nichts mehr ändern.',
+			set: {
+				objective: 'TOTALDOMINATION', fow: 'FOGOFWAR', startWares: 'NORMAL', lockedTeams: '1', teamView: '1', randomStart: '0',
+				allowGeneral: false, allowAddons: false, allowSlots: false, allowAi: false, resetAddons: true,
+				addons: { MILITARY_CONTROL: 2, DEMOLITION_PROHIBITION: 2, FRONTIER_DISTANCE_REACHABLE: 1, STATISTICS_VISIBILITY: 2, NO_ALLIED_PUSH: 1 },
+				barrier: false, welcome: true, endNotice: true,
+			},
+		},
+		islands: {
+			label: 'Inselkarte mit Seeangriffen', hint: 'Seeangriffe erlaubt, schnellere Schiffe, Förster lassen Hafenplätze frei.',
+			set: { addons: { SEA_ATTACK: 1, SHIP_SPEED: 3, FORESTER_HARBOR_AVOIDANCE: 1, INEXHAUSTIBLE_FISH: 1 }, barrierRadius: 10 },
+		},
+		quick: {
+			label: 'Schnelle Partie', hint: 'Viele Startwaren, schnelles Spiel, Baustoffe kommen beim Abriss zur Hälfte zurück.',
+			set: {
+				speed: 'FAST', startWares: 'ALOT', objective: 'CONQUER3_4',
+				addons: { REFUND_MATERIALS: 2, REFUND_ON_EMERGENCY: 1, EXHAUSTIBLE_WATER: 0, MILITARY_AID: 1, MAX_WATERWAY_LENGTH: 2 },
+			},
+		},
+		buildup: {
+			label: 'Aufbauphase ohne Katapulte', hint: 'Katapulte erst nach 45 Minuten, Hinweis bei Ende der geplanten Spielzeit.',
+			set: { blocked: ['CATAPULT'], unlockAfter: 45, welcome: true, endNotice: true },
+		},
+		economy: {
+			label: 'Friedliche Wirtschaft', hint: 'Keine Angriffe, dafür Wein, Leder, Köhler und Handel.',
+			set: {
+				objective: 'NONE', blocked: ['CATAPULT'],
+				addons: { PEACEFULMODE: 1, WINE: 1, LEATHER: 1, CHARBURNER: 1, TRADE: 1, TOOL_ORDERING: 1 },
+			},
+		},
+	}
+
+	S2.luaPreset = (key, cfg) => {
+		const p = S2.LUA_PRESETS[key]?.set || {}
+		const out = { ...S2.LUA_DEFAULTS, ...structuredClone(p), addons: { ...(p.addons || {}) }, preset: key }
+		if (cfg?.duration) out.endMinutes = cfg.duration
+		return out
+	}
+
+	/** Prüft und ergänzt gespeicherte Einstellungen. */
+	S2.luaClean = (raw) => {
+		const out = { ...S2.LUA_DEFAULTS }
+		if (!raw || typeof raw !== 'object') return out
+		for (const k in S2.LUA_DEFAULTS) if (typeof raw[k] === typeof S2.LUA_DEFAULTS[k]) out[k] = raw[k]
+		out.blocked = Array.isArray(raw.blocked) ? raw.blocked.filter((b) => Object.hasOwn(BUILDINGS, b)) : []
+		const known = new Map(ADDONS.flatMap(([, list]) => list.map((a) => [a[0], a])))
+		out.addons = {}
+		for (const [k, v] of Object.entries(raw.addons || {})) {
+			const a = known.get(k)
+			if (a && Number.isInteger(v) && v >= 0 && v < (a[2] ? a[2].length : 2)) out.addons[k] = v
+		}
+		if (typeof raw.preset === 'string') out.preset = raw.preset
+		return out
+	}
+
+	/** Bedienfelder. Jede Gruppe wird zu einem aufklappbaren Abschnitt. */
+	const pick = (key, label, options, hint) => ({ key, label, type: 'select', options, hint })
+	const tri = (key, label, hint) => pick(key, label, [[KEEP, 'nicht festlegen'], ['1', 'ja'], ['0', 'nein']], hint)
+	const check = (key, label, hint, when) => ({ key, label, type: 'check', hint, when })
+	const num = (key, label, min, max, step, hint, when) => ({ key, label, type: 'num', min, max, step, hint, when })
+	S2.LUA_FORM = [
+		{
+			title: 'Spielmenü: Vorgaben', open: true,
+			hint: 'Diese Werte setzt das Skript, sobald der Gastgeber das Spielmenü öffnet.',
+			fields: [
+				pick('objective', 'Siegbedingung', [[KEEP, 'nicht festlegen'], ['NONE', 'Keine'], ['CONQUER3_4', '3/4 des Landes erobern'], ['TOTALDOMINATION', 'Alle Gegner besiegen']]),
+				pick('speed', 'Spielgeschwindigkeit', [[KEEP, 'nicht festlegen'], ['VERYSLOW', 'Sehr langsam'], ['SLOW', 'Langsam'], ['NORMAL', 'Normal'], ['FAST', 'Schnell'], ['VERYFAST', 'Sehr schnell']]),
+				pick('startWares', 'Startwaren', [[KEEP, 'nicht festlegen'], ['VLOW', 'Sehr wenig'], ['LOW', 'Wenig'], ['NORMAL', 'Normal'], ['ALOT', 'Viel']]),
+				pick('fow', 'Erkundung', [[KEEP, 'nicht festlegen'], ['DISABLED', 'Alles sichtbar'], ['CLASSIC', 'Klassisch'], ['FOGOFWAR', 'Nebel des Krieges'], ['FOGOFWAREXPLORED', 'Nebel, Erkundetes bleibt']]),
+				pick('teams', 'Teams', [[KEEP, 'nicht festlegen'], ['ffa', 'Jeder gegen jeden'], ['two', 'Zwei Teams, Nachbarn zusammen'], ['cross', 'Zwei Teams, Nachbarn gegeneinander'], ['pairs', 'Zweierteams aus Nachbarn'], ['oneVsAll', 'Spieler 1 gegen alle']],
+					'Nachbarn ermittelt der Generator aus der Lage der Startplätze.'),
+				tri('lockedTeams', 'Teams fest'),
+				tri('teamView', 'Gemeinsame Sicht im Team'),
+				tri('randomStart', 'Startplätze zufällig'),
+				pick('nation', 'Volk für alle', [[KEEP, 'nicht festlegen'], ['ROMANS', 'Römer'], ['VIKINGS', 'Wikinger'], ['AFRICANS', 'Nubier'], ['JAPANESE', 'Japaner'], ['BABYLONIANS', 'Babylonier']]),
+				pick('ai', 'Freie Plätze mit KI besetzen', [[KEEP, 'nein'], ['1', 'Leichte KI'], ['2', 'Mittlere KI'], ['3', 'Schwere KI'], ['0', 'Untätige KI (Dummy)']]),
+			],
+		},
+		{
+			title: 'Spielmenü: Was sich ändern lässt',
+			hint: 'Aus heißt: Im Spielmenü gesperrt. Das hilft gegen versehentliches Verstellen.',
+			fields: [
+				check('allowGeneral', 'Allgemeine Einstellungen'),
+				check('allowAddons', 'Addons'),
+				check('allowSwap', 'Plätze tauschen'),
+				check('allowSlots', 'Plätze öffnen, schließen und KI hinzufügen'),
+				check('allowOwn', 'Eigenes Volk, Farbe und Team'),
+				check('allowAi', 'Volk, Farbe und Team der KI'),
+			],
+		},
+		{
+			title: 'Addons', type: 'addons',
+			hint: 'Nicht festgelegte Addons bleiben, wie der Gastgeber sie eingestellt hat. Addons, die eine ältere Spielversion nicht kennt, überspringt das Skript.',
+			fields: [check('resetAddons', 'Vorher alle Addons auf Standard setzen')],
+		},
+		{
+			title: 'Im Spiel: Gebäude',
+			fields: [
+				{ key: 'blocked', label: 'Gesperrte Gebäude', type: 'multi', options: Object.entries(BUILDINGS) },
+				num('unlockAfter', 'Freischalten nach Minuten', 0, 240, 5, '0 = bleiben gesperrt', (c) => c.blocked.length > 0),
+				check('hqTent', 'Hauptquartier als Zelt darstellen'),
+				check('barrier', 'KI baut keine Militärgebäude auf Hafenplätzen', 'Hält Hafenplätze für Häfen frei.'),
+				num('barrierRadius', 'Sperrradius', 4, 20, 1, 'Mindestens 10 empfohlen', (c) => c.barrier),
+			],
+		},
+		{
+			title: 'Im Spiel: Zusätzliche Startausstattung',
+			fields: [
+				pick('bonusFor', 'Für', [['none', 'niemanden'], ['all', 'alle Spieler'], ['ai', 'nur KI'], ['human', 'nur Menschen']]),
+				num('bonusBoards', 'Bretter', 0, 200, 5, '', (c) => c.bonusFor !== 'none'),
+				num('bonusStones', 'Steine', 0, 200, 5, '', (c) => c.bonusFor !== 'none'),
+				num('bonusFood', 'Fisch, Fleisch und Brot je', 0, 100, 5, '', (c) => c.bonusFor !== 'none'),
+				num('bonusCoins', 'Münzen', 0, 100, 5, '', (c) => c.bonusFor !== 'none'),
+				num('bonusPrivates', 'Soldaten', 0, 100, 1, '', (c) => c.bonusFor !== 'none'),
+				num('bonusGenerals', 'Generäle', 0, 50, 1, '', (c) => c.bonusFor !== 'none'),
+			],
+		},
+		{
+			title: 'Im Spiel: Nachrichten',
+			fields: [
+				check('welcome', 'Begrüßung mit Karteninfo beim Start'),
+				{ key: 'welcomeText', label: 'Eigener Text', type: 'text', when: (c) => c.welcome },
+				check('endNotice', 'Hinweis vor und bei Ende der geplanten Spielzeit'),
+				num('endMinutes', 'Geplante Spielzeit in Minuten', 15, 480, 5, 'Vorbelegt mit der geplanten Spieldauer der Karte.', (c) => c.endNotice),
+			],
+		},
+	]
+
+	/* ---------- Skript ---------- */
+
+	const ascii = (s) =>
+		String(s)
+			.replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/Ä/g, 'Ae').replace(/Ö/g, 'Oe').replace(/Ü/g, 'Ue').replace(/ß/g, 'ss')
+			.replace(/[–—]/g, '-').replace(/[„“”]/g, "'").replace(/[’‘]/g, "'")
+			.replace(/[^\x20-\x7e\n]/g, '')
+	/** Übersetzt Texte des Skripts, wenn die Oberfläche auf Englisch steht. */
+	const tr = (s) => (S2.t ? S2.t(s) : s)
+	const note = (indent, s) => `${indent}-- ${ascii(tr(s))}`
+	const str = (s) => '"' + ascii(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n') + '"'
+
+	/** Teams aus der Lage der Startplätze: Spieler im Kreis um die Kartenmitte. */
+	function teamsOf(map, mode) {
+		const n = map.hq.length
+		const { w, h } = map.g
+		const angle = map.hq.map((i, p) => [Math.atan2(((i / w) | 0) - h / 2, (i % w) - w / 2), p])
+		const ring = angle.sort((a, b) => a[0] - b[0]).map(([, p]) => p)
+		const team = new Array(n).fill(0)
+		ring.forEach((p, k) => {
+			if (mode === 'two') team[p] = k < Math.ceil(n / 2) ? 1 : 2
+			else if (mode === 'cross') team[p] = (k % 2) + 1
+			else if (mode === 'pairs') team[p] = Math.min(4, ((k / 2) | 0) + 1)
+			else if (mode === 'oneVsAll') team[p] = p === 0 ? 1 : 2
+		})
+		return team.map((t) => (t ? `TM_TEAM${t}` : 'TM_NONE'))
+	}
+
+	S2.luaScript = function ({ map, cfg }, lc = S2.luaPreset('harbor', cfg)) {
+		const w = map.g.w
+		const n = map.hq.length
+		const L = []
+		const add = (...lines) => L.push(...lines)
+		const addonList = ADDONS.flatMap(([, list]) => list).filter((a) => lc.addons[a[0]] !== undefined)
+		const settings = [
+			['speed', 'GS_'], ['objective', 'GO_'], ['startWares', 'SWR_'], ['fow', 'EXP_'],
+		].filter(([k]) => lc[k]).map(([k, p]) => `${k} = ${p}${lc[k]}`)
+		for (const [k, name] of [['lockedTeams', 'lockedTeams'], ['teamView', 'teamView'], ['randomStart', 'randomStartPosition']])
+			if (lc[k]) settings.push(`${name} = ${lc[k] === '1'}`)
+		const bonus = lc.bonusFor !== 'none' && [lc.bonusBoards, lc.bonusStones, lc.bonusFood, lc.bonusCoins, lc.bonusPrivates, lc.bonusGenerals].some((v) => v > 0)
+		const unlock = lc.blocked.length > 0 && lc.unlockAfter > 0
+		const notice = lc.endNotice && lc.endMinutes > 0
+		const timed = unlock || notice
+		const lobby = settings.length || lc.teams || lc.nation || lc.ai !== KEEP || lc.resetAddons || addonList.length
+
+		add(`-- ${ascii(tr(cfg.name || map.name || 'Karte'))}${cfg.seed !== undefined ? ` (Seed ${cfg.seed})` : ''}`,
+			note('', 'Begleitskript für Return to the Roots, erzeugt mit dem S2-Kartengenerator.'),
+			note('', 'Die Datei muss genauso heißen wie die Karte und im selben Ordner liegen.'),
+			'',
+			'function getRequiredLuaVersion()',
+			'    return 1',
+			'end',
+			'')
+
+		// Lobby
+		add(note('', 'Was im Spielmenü geändert werden darf'),
+			'function getAllowedChanges()',
+			'    return {',
+			`        general = ${lc.allowGeneral}, addonsAll = ${lc.allowAddons}, swapping = ${lc.allowSwap}, playerState = ${lc.allowSlots},`,
+			`        ownNation = ${lc.allowOwn}, ownColor = ${lc.allowOwn}, ownTeam = ${lc.allowOwn},`,
+			`        aiNation = ${lc.allowAi}, aiColor = ${lc.allowAi}, aiTeam = ${lc.allowAi}`,
+			'    }',
+			'end',
+			'')
+		if (lobby) {
+			add(note('', 'Addons, die diese Spielversion nicht kennt, sind nil und werden übersprungen'),
+				'local function setAddon(id, value)',
+				'    if id ~= nil then rttr:SetAddon(id, value) end',
+				'end',
+				'',
+				'function onSettingsReady()')
+			if (lc.resetAddons) add('    rttr:ResetAddons()')
+			for (const [id, label, options] of addonList) {
+				const v = lc.addons[id]
+				add(`    setAddon(ADDON_${id}, ${options ? v : v === 1}) -- ${ascii(tr(label))}: ${ascii(tr(options ? options[v] : v ? 'an' : 'aus'))}`)
+			}
+			if (settings.length) add(`    rttr:SetGameSettings({ ${settings.join(', ')} })`)
+			if (lc.teams || lc.nation || lc.ai !== KEEP) {
+				if (lc.teams) add(`    local teams = { ${teamsOf(map, lc.teams).join(', ')} }`)
+				add('    for i = 0, rttr:GetNumPlayers() - 1 do', '        local player = rttr:GetPlayer(i)')
+				if (lc.ai !== KEEP) add(`        if i > 0 and player:IsFree() then player:SetAI(${lc.ai}) end`)
+				add('        if not player:IsClosed() then')
+				if (lc.teams) add('            if teams[i + 1] then player:SetTeam(teams[i + 1]) end')
+				if (lc.nation) add(`            player:SetNation(NAT_${lc.nation})`)
+				add('        end', '    end')
+			}
+			add('end', '')
+		}
+
+		// Spiel
+		if (lc.barrier && map.harbors.length) {
+			add('local harbors = {', map.harbors.map((i) => `    {${i % w}, ${(i / w) | 0}}`).join(',\n'), '}', '')
+		}
+		if (lc.blocked.length) add(`local blocked = { ${lc.blocked.map((b) => `BLD_${b}`).join(', ')} }`, '')
+		if (timed) {
+			add(note('', 'Spielzeit in Minuten. Die Länge eines Spieltakts hängt von der Spielgeschwindigkeit ab.'),
+				'local gfPerMinute = 1200',
+				'local function measure()',
+				'    local ok, text = pcall(function() return rttr:FormatNumGFs(72000) end)',
+				'    if not ok or type(text) ~= "string" then return end',
+				'    local seconds = 0',
+				'    for part in text:gmatch("%d+") do seconds = seconds * 60 + tonumber(part) end',
+				'    if seconds > 0 then gfPerMinute = 72000 * 60 / seconds end',
+				'end',
+				'local function minutes() return rttr:GetGF() / gfPerMinute end',
+				'')
+		}
+		if (unlock || notice) {
+			add(note('', 'Was schon passiert ist, wird mit dem Spielstand gespeichert'),
+				'local done = { unlocked = false, warned = false, ended = false }',
+				'function onSave(saveGame)',
+				'    saveGame:PushBool(done.unlocked)',
+				'    saveGame:PushBool(done.warned)',
+				'    saveGame:PushBool(done.ended)',
+				'    return true',
+				'end',
+				'function onLoad(saveGame)',
+				'    done.unlocked = saveGame:PopBool()',
+				'    done.warned = saveGame:PopBool()',
+				'    done.ended = saveGame:PopBool()',
+				'    return true',
+				'end',
+				'')
+		}
+		if (bonus) {
+			const wares = [['GD_BOARDS', lc.bonusBoards], ['GD_STONES', lc.bonusStones], ['GD_FISH', lc.bonusFood], ['GD_MEAT', lc.bonusFood], ['GD_BREAD', lc.bonusFood], ['GD_COINS', lc.bonusCoins]].filter(([, v]) => v > 0)
+			const people = [['JOB_PRIVATE', lc.bonusPrivates], ['JOB_GENERAL', lc.bonusGenerals]].filter(([, v]) => v > 0)
+			const who = { all: 'true', ai: 'player:IsAI()', human: 'player:IsHuman()' }[lc.bonusFor]
+			add('local function giveBonus(player)',
+				`    if not (${who}) then return end`)
+			if (wares.length) add(`    player:AddWares({ ${wares.map(([k, v]) => `[${k}] = ${v}`).join(', ')} })`)
+			if (people.length) add(`    player:AddPeople({ ${people.map(([k, v]) => `[${k}] = ${v}`).join(', ')} })`)
+			add('end', '')
+		}
+		if (lc.welcome) {
+			const lines = [tr(`${tr(cfg.name || map.name || 'Karte')} - ${n} Spieler, ${map.g.w} x ${map.g.h} Felder.`)]
+			if (cfg.duration) lines.push(tr(`Geplante Spieldauer: ${cfg.duration} Minuten (${S2.LEVELS_OF_PLAY?.[cfg.level]?.label || ''}).`))
+			if (map.harbors.length) lines.push(tr(`${map.harbors.length} Hafenplätze.`))
+			if (lc.blocked.length) lines.push(tr(`Gesperrt${unlock ? ` bis Minute ${lc.unlockAfter}` : ''}: ${lc.blocked.map((b) => BUILDINGS[b]).join(', ')}.`))
+			if (notice) lines.push(tr(`Geplantes Ende nach ${lc.endMinutes} Minuten.`))
+			if (lc.welcomeText.trim()) lines.push('', lc.welcomeText.trim())
+			add(`local welcome = ${str(lines.join('\n'))}`, '')
+		}
+
+		add('function onStart(isFirstStart)')
+		if (timed) add('    measure()')
+		if (lc.blocked.length || lc.hqTent) {
+			add(note('    ', 'Sperren und Aussehen werden nicht im Spielstand gespeichert und daher bei jedem Start gesetzt'),
+				'    for i = 0, rttr:GetNumPlayers() - 1 do',
+				'        local player = rttr:GetPlayer(i)')
+			if (lc.blocked.length && unlock) add('        if not done.unlocked then', '            for _, b in ipairs(blocked) do player:DisableBuilding(b) end', '        end')
+			else if (lc.blocked.length) add('        for _, b in ipairs(blocked) do player:DisableBuilding(b) end')
+			if (lc.hqTent) add('        player:ModifyHQ(true)')
+			add('    end')
+		}
+		if (lc.barrier && map.harbors.length)
+			add(note('    ', 'Die KI baut in diesem Umkreis keine Militärgebäude, Hafenplätze bleiben frei'),
+				'    local world = rttr:GetWorld()',
+				'    for _, pos in ipairs(harbors) do',
+				`        world:SetComputerBarrier(${lc.barrierRadius}, pos[1], pos[2])`,
+				'    end')
+		if (bonus || lc.welcome) {
+			add('    if not isFirstStart then return end')
+			if (bonus) add('    for i = 0, rttr:GetNumPlayers() - 1 do giveBonus(rttr:GetPlayer(i)) end')
+			if (lc.welcome) add(`    rttr:MissionStatement(-1, ${str(tr(cfg.name || map.name || 'Karte'))}, welcome, IM_READER, false)`)
+		}
+		add('end', '')
+
+		if (timed) {
+			add('function onGameFrame(gf)',
+				'    if gf % 100 ~= 0 then return end',
+				'    local now = minutes()')
+			if (unlock)
+				add(`    if not done.unlocked and now >= ${lc.unlockAfter} then`,
+					'        done.unlocked = true',
+					'        for i = 0, rttr:GetNumPlayers() - 1 do',
+					'            local player = rttr:GetPlayer(i)',
+					'            for _, b in ipairs(blocked) do player:EnableBuilding(b, true) end',
+					'        end',
+					`        rttr:Chat(-1, ${str(tr(`Freigeschaltet: ${lc.blocked.map((b) => BUILDINGS[b]).join(', ')}`))})`,
+					'    end')
+			if (notice)
+				add(`    if not done.warned and now >= ${Math.max(0, lc.endMinutes - 15)} then`,
+					'        done.warned = true',
+					`        rttr:Chat(-1, ${str(tr(`Noch etwa 15 Minuten bis zum geplanten Ende nach ${lc.endMinutes} Minuten.`))})`,
+					'    end',
+					`    if not done.ended and now >= ${lc.endMinutes} then`,
+					'        done.ended = true',
+					`        rttr:Chat(-1, ${str(tr(`Die geplante Spielzeit von ${lc.endMinutes} Minuten ist erreicht.`))})`,
+					'    end')
+			add('end', '')
+		}
+		return L.join('\n')
+	}
+})()

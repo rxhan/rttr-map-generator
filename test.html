@@ -1,0 +1,87 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>Selbsttest</title>
+<h1>Selbsttest des Kartengenerators</h1><pre id="out">läuft …</pre>
+<script src="js/core.js"></script><script src="js/photo.js"></script><script src="js/plan.js"></script><script src="js/generate.js"></script><script src="js/analyze.js"></script><script src="js/jobs.js"></script><script src="js/render.js"></script><script src="js/code.js"></script><script src="js/lua.js"></script>
+<script>
+// Prüft viele zufällige Einstellungen gegen die Laderegeln von RTTR und weitere Zusicherungen.
+S2.selfTest = async function (count, log = () => {}) {
+	const fails = [], notes = {}
+	const pick = (r, l) => l[Math.floor(r() * l.length)]
+	for (let k = 0; k < count; k++) {
+		const r = S2.rng(k * 7919 + 13)
+		const cfg = { seed: k * 31 + 5, players: 1 + Math.floor(r() * 8), landscape: Math.floor(r() * 3), width: pick(r, [128, 160, 192, 224]), height: pick(r, [128, 160, 192, 224]),
+			symmetry: pick(r, ['none', 'none', ...Object.keys(S2.SYMMETRIES)]), layout: pick(r, ['auto', 'hex', 'circle', 'rect', 'line', 'triangle']), mode: pick(r, ['elevation', 'players']),
+			border: pick(r, ['open', 'passes', 'blocked', 'water']), contested: pick(r, ['none', 'gold', 'mixed']), edge: pick(r, ['wrap', 'sea', 'mountain']), target: pick(r, ['rttr', 'rttr', 'both']),
+			sea: Math.floor(r() * 70), mountain: Math.floor(r() * 45), rivers: Math.floor(r() * 9), lakes: Math.floor(r() * 6), riverType: pick(r, ['shallow', 'deep']), privateSeas: r() < 0.3, islands: r() < 0.3 ? 5 : 0,
+			desert: r() * 20 | 0, swamp: r() * 20 | 0, cold: r() * 20 | 0, startKit: r() < 0.7, balance: r() < 0.7, steep: 1 + Math.floor(r() * 5), coastVariety: Math.floor(r() * 100), oneLand: r() < 0.7 }
+		if (k % 2) Object.assign(cfg, { duration: 30 + 30 * Math.floor(r() * 8), level: pick(r, Object.keys(S2.LEVELS_OF_PLAY)) })
+		if (cfg.duration && k % 4 === 1) Object.assign(cfg, S2.planSize({ ...S2.DEFAULTS, ...cfg }))
+		if (k % 3 === 2) {
+			// Bildvorlage aus zufälligen Farbflecken, teils mit durchsichtigem Rand
+			const w = 90, h = 60, data = new Uint8Array(w * h * 4), spots = Array.from({ length: 12 }, () => [r() * w, r() * h, 5 + r() * 14, r() * 256, r() * 256, r() * 256])
+			for (let i = 0; i < w * h; i++) {
+				const s = spots.find(([x, y, q]) => Math.hypot(i % w - x, (i / w | 0) - y) < q)
+				data.set(s ? [s[3], s[4], s[5], 255] : [90, 140, 200, k % 2 ? 0 : 255], i * 4)
+			}
+			cfg.photo = { ...S2.PHOTO_DEFAULTS, id: 't' + k, w, h, data }
+			Object.assign(cfg.photo, S2.photoAdvice(cfg.photo), { pMode: pick(r, ['shape', 'colors', 'light']), pTrust: Math.floor(r() * 101), pDetail: Math.floor(r() * 101), pZoom: 50 + Math.floor(r() * 200), pInvert: r() < 0.3 })
+		}
+		const bad = (m) => fails.push(`${k}: ${m} ${JSON.stringify(cfg, (n, v) => (n === 'data' ? '…' : v))}`)
+		try {
+			const res = S2.generate(cfg), { map, sym } = res, { g } = map
+			const file = map.toFile(), p = S2.parseSwd(file)
+			if (p.players !== res.cfg.players) bad('Spielerzahl')
+			map.hq.forEach((q, i) => { if (p.hq[i] !== q) bad('HQ-Position') })
+			if (S2.generate(cfg).map.toFile().some((v, i) => v !== file[i])) bad('nicht reproduzierbar')
+			const off = { h: 0, objT: 0, objI: 0, res: 0, weg: 0 }
+			for (const im of sym.img) for (let i = 0; i < g.n; i++) {
+				const j = im[i]
+				for (const l of ['h', 'objT', 'objI', 'res']) if (map[l][i] !== map[l][j]) off[l]++
+				if (map.walkable(i) !== map.walkable(j)) off.weg++
+			}
+			if (Object.values(off).some(Boolean)) bad('Symmetrie verletzt ' + JSON.stringify(off))
+			for (let i = 0; i < g.n; i++) for (let d = 0; d < 6; d++) if (Math.abs(map.h[i] - map.h[g.nb[i * 6 + d]]) > 5) { bad('Höhensprung'); i = g.n; break }
+			for (const i of map.harbors) if (!S2.isCastle(map.bq[i])) bad('Hafen nicht bebaubar')
+			for (const w of res.warnings) { const t = w.level + ': ' + w.text.replace(/\d+/g, '#'); notes[t] = (notes[t] || 0) + 1 }
+			if (sym.order === 8 && sym.img.some((im) => new Set(im).size !== g.n)) bad('Abbildung nicht umkehrbar')
+			S2.analyze(res)
+			for (const p of Object.keys(S2.LUA_PRESETS)) {
+				const text = S2.luaScript(res, S2.luaPreset(p, cfg))
+				if (!text.includes('function getRequiredLuaVersion()') || /[^\x00-\x7e]/.test(text)) bad('Lua-Skript ' + p)
+				if ((text.match(/^(local )?function\b(?!.*\bend$).*$/gm) || []).length > (text.match(/^end$/gm) || []).length) bad('Lua-Skript unvollständig ' + p)
+			}
+			for (const type of [...Object.keys(S2.MILITARY), 'mixed']) {
+				const x = S2.expansion(res, type)
+				let sum = 0
+				for (let i = 0; i < g.n; i++) if (x.owner[i] >= 0 && map.walk[i]) sum++
+				if (sum !== x.players.reduce((a, p) => a + p.area, 0)) bad('Ausbreitung zählt falsch')
+				if (x.players.some((p) => Object.values(p.used).reduce((a, b) => a + b, 0) !== p.count)) bad('Gebäudezahl falsch')
+			}
+			if (cfg.duration) {
+				if (res.plan.sea) notes['Dauer: Inselkarte per Schiff'] = (notes['Dauer: Inselkarte per Schiff'] || 0) + 1
+				const { met, enough } = res.plan, told = (t) => res.warnings.some((w) => w.text.includes(t))
+				if (!met) bad('Spieler treffen sich nicht in der Spielzeit')
+				if (met === told('Nicht alle Spieler treffen')) bad('Kontakt nicht gemeldet')
+				if (enough === told('Rohstoffe reichen nicht')) bad('Mangel nicht gemeldet')
+				const t = `Dauer${k % 4 === 1 ? ' mit passender Größe' : ''}: ${met ? 'Kontakt' : 'kein Kontakt'}, ${enough ? 'genug' : 'zu wenig'}`
+				notes[t] = (notes[t] || 0) + 1
+			}
+			if (cfg.harbors !== false && map.harbors.length) {
+				const land = g.components((i) => map.walk[i]), home = new Set(map.hq.map((q) => land.id[q])), served = new Set(map.harbors.map((i) => land.id[i]))
+				for (const c of land.list) if (c.size >= 40 && !home.has(c.id)) notes[served.has(c.id) ? 'Insel mit Hafen' : 'Insel ohne Hafen'] = (notes[served.has(c.id) ? 'Insel mit Hafen' : 'Insel ohne Hafen'] || 0) + 1
+			}
+			const full = { ...S2.DEFAULTS, ...cfg, name: 'Tal der Bären', custom: [[3, 500], [40, 7]], palette: { sea: [5], land: [9, 8] }, access: 2.5, enemy: k * 4 % 240 }
+			if (!full.duration) full.level = 'pro'
+			for (const c of [full, { ...S2.DEFAULTS, seed: 4e9 + k }]) {
+				const back = S2.decode(S2.encode(c))
+				for (const f in S2.DEFAULTS) if (JSON.stringify(back?.[f]) !== JSON.stringify(c[f])) bad(`Kartencode verliert ${f}`)
+			}
+			const again = S2.readMap(file)
+			for (const l of ['h', 't2', 'objT', 'objI', 'res', 'animal', 'walk', 'bq', 'arable', 'rockNode']) if (again[l].some((v, i) => v !== map[l][i])) bad(`Öffnen verändert ${l}`)
+		} catch (e) { bad(e.message + ' ' + (e.stack || '').split('\n')[1]) }
+		if (k % 5 === 4) { log(`${k + 1} / ${count}, Fehler: ${fails.length}`); await new Promise((f) => setTimeout(f)) }
+	}
+	return { count, fails, notes }
+}
+for (const k in S2.DEFAULTS) if (k !== 'seed' && !S2.CODE_FIELDS[k]) alert(`Kartencode kennt ${k} nicht`)
+S2.selfTest(+location.hash.slice(1) || 60, (t) => (out.textContent = t)).then((r) => { window.done = r; out.textContent = JSON.stringify(r, null, 1) })
+</script></html>
