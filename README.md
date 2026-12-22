@@ -5,6 +5,8 @@ Creates fair, playable maps for The Settlers II and
 
 **Try it online:** https://s25.y1r.nl/kartengenerator
 
+![Island map with harbours, settings on the left, checklist on the right](docs/map.jpg)
+
 Or download `kartengenerator.min.html` and open it. In a copy of this project, open `index.html`;
 no installation or build is needed.
 The flags in the top right switch between German and English (German manual: `LIESMICH.md`).
@@ -13,6 +15,10 @@ The flags in the top right switch between German and English (German manual: `LI
 2. Save the map and, if needed, the companion script (.lua).
 3. Put both files into the RTTR map folder (user folder,
    `Return To The Roots\MAPS`). Map and script must have the same name.
+
+| Expansion | Analysis | Lua script |
+|---|---|---|
+| [![Territory and military buildings per player](docs/expansion.jpg)](docs/expansion.jpg) | [![Resources and distances per player](docs/analysis.jpg)](docs/analysis.jpg) | [![Settings and preview of the companion script](docs/lua.jpg)](docs/lua.jpg) |
 
 **View an existing map:** “Open map …” or drag a `.swd`/`.wld` into the window.
 

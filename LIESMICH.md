@@ -3,6 +3,8 @@
 `index.html` im Browser öffnen, es ist keine Installation nötig. Die Flaggen oben rechts schalten
 zwischen Deutsch und Englisch um (englische Anleitung: `README.md`).
 
+![Inselkarte mit Häfen, links die Einstellungen, rechts die Prüfliste](docs/map.jpg)
+
 1. Vorlage oder Einstellungen wählen und eine Karte würfeln.
 2. Karte speichern, bei Bedarf auch das Begleitskript (.lua).
 3. Beide Dateien in den Kartenordner von RTTR legen (Benutzerordner,
