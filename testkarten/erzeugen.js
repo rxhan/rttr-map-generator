@@ -21,6 +21,9 @@ const S2 = vm.runInContext('S2', ctx)
 /** Gilt für alle: Punktsymmetrie bildet das Dreiecksgitter exakt ab, ohne Häfen entscheidet sich alles an Land. */
 const BASE = { symmetry: 'r2', layout: 'auto', harbors: false, author: 'rttr-ngen-bot', width: 128, height: 128, enemy: 68, players: 2 }
 
+/** Zusätzlich für die Seekarten */
+const SEA = { harbors: true, harborMax: 2, harborSpacing: 25, width: 160, height: 160 }
+
 /*
  * cfg: Abweichungen von BASE. want: erlaubte Bereiche der Messwerte aus measure().
  * seeds: [Abstimmung, Kontrolle], das Ergebnis von spielprobe.js --waehlen.
@@ -57,6 +60,18 @@ const TYPES = {
 	huegelig: {
 		about: 'Unebenes Gelände mit wenigen großen Bauplätzen. Platz ist knapp, die Wahl des Bauplatzes zählt.',
 		cfg: { relief: 60, steep: 5, flat: 5, rough: 70 }, want: { sites: [700, 1200] }, seeds: [1, 14],
+	},
+	kueste: {
+		about: 'Langer Landweg um das Meer herum, kurzer Seeweg. Schiffe sparen Zeit, die Partie bleibt aber auch an Land zu entscheiden.',
+		cfg: { ...SEA, sea: 62, enemy: 48 }, want: { way: [80, 220], front: [1, 130], sail: [1, 50], port: [10, 26] }, seeds: [21, 85], sea: true,
+	},
+	kolonien: {
+		about: 'Über Land verbunden, aber fast ohne Gold am Start. Gold liegt auf unbewohnten Inseln, die nur eine Expedition erreicht.',
+		cfg: { ...SEA, sea: 50, enemy: 72, islands: 4, islandReward: 'gold', gold: 0, iron: 20, mountain: 14 }, want: { gold: [0, 200], isleGold: [150, 9999], port: [10, 26] }, seeds: [9, 33], sea: true,
+	},
+	inseln: {
+		about: 'Jeder Spieler hat eine eigene Insel. Angriffe gehen nur per Schiff und nur mit dem Addon für Seeangriffe.',
+		cfg: { ...SEA, oneLand: false, mode: 'players', border: 'water', contested: 'none', sea: 40, enemy: 72, mountain: 22 }, want: { way: [0, 0], sail: [15, 130], port: [10, 26] }, seeds: [17, 37], sea: true,
 	},
 	vier: {
 		about: 'Vier Spieler, jeder gegen jeden. Zusatzkarte, nicht für die Siegquote im Duell.',
@@ -117,6 +132,32 @@ function gapBetween(map, a, b) {
 	}
 }
 
+/** Laufweg bis zum Treffpunkt der Gebiete, wenn beide Seiten Militärgebäude an Militärgebäude reihen. 0 = so kein Kontakt.
+ * Vorsichtig geschätzt mit den kleinsten Gebäuden: Auch Karten mit 0 können an Land zu entscheiden sein. */
+function landFront(map) {
+	const site = Uint8Array.from(map.bq, (b) => (S2.isBuild(b) && (b & 7) >= 2 ? 1 : 0))
+	const way = Math.max(...S2.contacts(map, map.paths, site, map.paths.map((d) => Float32Array.from(d, (v) => (v < 0 ? 1e9 : v)))))
+	return Number.isFinite(way) ? way : 0
+}
+
+/** Weg zum nächsten eigenen Hafenplatz, Seeweg zwischen diesen Plätzen und Gold je Spieler auf Inseln ohne Startplatz. */
+function seaWays(map) {
+	const { g, hq, harbors, paths } = map
+	const ports = hq.map((_, p) => harbors.filter((h) => paths[p][h] >= 0 && S2.nearestPlayer(paths, h) === p).sort((a, b) => paths[p][a] - paths[p][b])[0])
+	if (ports.includes(undefined)) return { port: 999, sail: 999, isleGold: 0 }
+	const from = []
+	g.disk(ports[0], 3, (j) => map.isSea(j) && from.push(j))
+	const way = g.bfs(from, (j) => map.isSea(j))
+	let sail = 999
+	g.disk(ports[1], 3, (j) => { if (way[j] >= 0) sail = Math.min(sail, way[j]) })
+	const land = g.components((i) => map.walk[i])
+	const home = new Set(hq.map((q) => land.id[q]))
+	const served = new Set(harbors.map((h) => land.id[h]).filter((l) => !home.has(l)))
+	let gold = 0
+	for (let i = 0; i < g.n; i++) if (served.has(land.id[i]) && map.rockNode[i] && (map.res[i] & 0xf8) === S2.MINERALS.gold) gold += map.res[i] & 7
+	return { port: Math.max(...ports.map((h, p) => paths[p][h])), sail, isleGold: Math.floor(gold / hq.length) }
+}
+
 function measure(res) {
 	const { map } = res
 	const a = S2.analyze(res)
@@ -131,7 +172,8 @@ function measure(res) {
 		coal: ore(0), iron: ore(1), gold: ore(2), granite: ore(3), ore: ore(0) + ore(1) + ore(2),
 		coalWay: most((s) => s.mine[0] ?? 999), ironWay: most((s) => s.mine[1] ?? 999),
 		startSites: least((s) => s.sites), startDiff: most((s) => s.sites) - least((s) => s.sites),
-		gap: gapBetween(map, map.hq[0], map.hq[1]),
+		gap: gapBetween(map, map.hq[0], map.hq[1]), front: landFront(map),
+		...(res.cfg.harbors ? seaWays(map) : {}),
 	}
 }
 
@@ -157,7 +199,7 @@ function make(type, part, seed) {
 	const bad = []
 	for (const [k, [lo, hi]] of Object.entries({ ...ALWAYS, ...t.want })) if (!(m[k] >= lo && m[k] <= hi)) bad.push(`${k} ${m[k]} statt ${lo} bis ${hi}`)
 	const enemy = { ...BASE, ...t.cfg }.enemy
-	if (Math.abs(m.way - enemy) > 4) bad.push(`Laufweg ${m.way} statt ${enemy}`)
+	if (!t.want.way && Math.abs(m.way - enemy) > 4) bad.push(`Laufweg ${m.way} statt ${enemy}`)
 	for (const w of [...res.warnings, ...S2.validate(res)]) if (w.level === 'warn' || w.level === 'error') bad.push(w.text)
 	const off = asymmetry(file, cfg.symmetry)
 	if (off) bad.push(`${off} Knoten nicht symmetrisch`)
@@ -180,6 +222,10 @@ function make(type, part, seed) {
 function table(list) {
 	const head = ['Karte', 'Größe', 'Laufweg', 'Engste Stelle', 'Große Bauplätze', 'Bäume', 'Steine', 'Kohle', 'Eisen', 'Gold', 'Bauplätze am Start', 'Unterschied']
 	const rows = list.map(({ datei, groesse, werte: w }) => [datei, groesse, w.way, w.gap, w.sites, w.trees, w.stone, w.coal, w.iron, w.gold, w.startSites, w.startDiff])
+	if (list[0].see) {
+		head.push('Weg zum Hafen', 'Seeweg', 'Gold auf Inseln')
+		list.forEach(({ werte: w }, k) => rows[k].push(w.port, w.sail, w.isleGold))
+	}
 	return [head, head.map(() => '---'), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n')
 }
 
@@ -211,17 +257,20 @@ else if (mode === '--suchen') {
 				fs.mkdirSync(path.dirname(target), { recursive: true })
 				fs.writeFileSync(target, file)
 			}
-			all.push({ ...entry, zusatz: !!t.extra })
+			all.push({ ...entry, zusatz: !!t.extra, see: !!t.sea })
 			failed += bad.length ? 1 : 0
 			console.log(bad.length ? 'FEHLER' : 'ok    ', entry.datei, bad.join('; '))
 		})
 	if (mode !== '--pruefen') {
-		const duel = all.filter((e) => !e.zusatz)
+		const duel = all.filter((e) => !e.zusatz && !e.see)
 		const lines = (list) => list.map((e) => e.datei + '\n').join('')
-		for (const part of PARTS) fs.writeFileSync(path.join(__dirname, part + '.txt'), lines(duel.filter((e) => e.teil === part)))
+		for (const part of PARTS) {
+			fs.writeFileSync(path.join(__dirname, part + '.txt'), lines(duel.filter((e) => e.teil === part)))
+			fs.writeFileSync(path.join(__dirname, `see-${part}.txt`), lines(all.filter((e) => e.see && e.teil === part)))
+		}
 		fs.writeFileSync(path.join(__dirname, 'vier-spieler.txt'), lines(all.filter((e) => e.zusatz)))
 		fs.writeFileSync(path.join(__dirname, 'karten.json'), JSON.stringify(all, null, '\t') + '\n')
-		fs.writeFileSync(path.join(__dirname, 'KARTEN.md'), `# Messwerte der Testkarten\n\nVon \`erzeugen.js\` geschrieben. Mengen gelten je Spieler für das Land, das ihm näher liegt als dem Gegner.\n\n${table(all)}\n\n${Object.entries(TYPES).map(([k, t]) => `- **${k}:** ${t.about}`).join('\n')}\n`)
+		fs.writeFileSync(path.join(__dirname, 'KARTEN.md'), `# Messwerte der Testkarten\n\nVon \`erzeugen.js\` geschrieben. Mengen gelten je Spieler für das Land, das ihm näher liegt als dem Gegner.\n\n${table(all.filter((e) => !e.see))}\n\n## Seekarten\n\n${table(all.filter((e) => e.see))}\n\n${Object.entries(TYPES).map(([k, t]) => `- **${k}:** ${t.about}`).join('\n')}\n`)
 	}
 	console.log(`${all.length} Karten, ${failed} mit Fehlern`)
 	process.exitCode = failed ? 1 : 0

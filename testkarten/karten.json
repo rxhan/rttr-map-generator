@@ -35,9 +35,11 @@
 			"ironWay": 20,
 			"startSites": 184,
 			"startDiff": 1,
-			"gap": 60
+			"gap": 60,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/referenz.swd",
@@ -75,9 +77,11 @@
 			"ironWay": 16,
 			"startSites": 170,
 			"startDiff": 4,
-			"gap": 60
+			"gap": 60,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "abstimmung/nah.swd",
@@ -115,9 +119,11 @@
 			"ironWay": 19,
 			"startSites": 185,
 			"startDiff": 3,
-			"gap": 60
+			"gap": 60,
+			"front": 22
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/nah.swd",
@@ -155,9 +161,11 @@
 			"ironWay": 20,
 			"startSites": 168,
 			"startDiff": 3,
-			"gap": 50
+			"gap": 50,
+			"front": 22
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "abstimmung/weit.swd",
@@ -195,9 +203,11 @@
 			"ironWay": 14,
 			"startSites": 167,
 			"startDiff": 3,
-			"gap": 60
+			"gap": 60,
+			"front": 56
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/weit.swd",
@@ -235,9 +245,11 @@
 			"ironWay": 17,
 			"startSites": 152,
 			"startDiff": 2,
-			"gap": 60
+			"gap": 60,
+			"front": 56
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "abstimmung/erzarm.swd",
@@ -275,9 +287,11 @@
 			"ironWay": 22,
 			"startSites": 162,
 			"startDiff": 2,
-			"gap": 60
+			"gap": 60,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/erzarm.swd",
@@ -315,9 +329,11 @@
 			"ironWay": 15,
 			"startSites": 148,
 			"startDiff": 3,
-			"gap": 60
+			"gap": 60,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "abstimmung/erzreich.swd",
@@ -355,9 +371,11 @@
 			"ironWay": 13,
 			"startSites": 189,
 			"startDiff": 1,
-			"gap": 60
+			"gap": 60,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/erzreich.swd",
@@ -395,9 +413,11 @@
 			"ironWay": 16,
 			"startSites": 159,
 			"startDiff": 4,
-			"gap": 60
+			"gap": 60,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "abstimmung/baustoffarm.swd",
@@ -435,9 +455,11 @@
 			"ironWay": 22,
 			"startSites": 182,
 			"startDiff": 1,
-			"gap": 46
+			"gap": 46,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/baustoffarm.swd",
@@ -475,9 +497,11 @@
 			"ironWay": 21,
 			"startSites": 190,
 			"startDiff": 0,
-			"gap": 46
+			"gap": 46,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "abstimmung/engpass.swd",
@@ -515,9 +539,11 @@
 			"ironWay": 14,
 			"startSites": 179,
 			"startDiff": 3,
-			"gap": 21
+			"gap": 21,
+			"front": 0
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/engpass.swd",
@@ -555,9 +581,11 @@
 			"ironWay": 18,
 			"startSites": 120,
 			"startDiff": 1,
-			"gap": 11
+			"gap": 11,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "abstimmung/huegelig.swd",
@@ -595,9 +623,11 @@
 			"ironWay": 13,
 			"startSites": 189,
 			"startDiff": 1,
-			"gap": 60
+			"gap": 60,
+			"front": 34
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/huegelig.swd",
@@ -635,9 +665,281 @@
 			"ironWay": 22,
 			"startSites": 166,
 			"startDiff": 3,
-			"gap": 60
+			"gap": 60,
+			"front": 0
 		},
-		"zusatz": false
+		"zusatz": false,
+		"see": false
+	},
+	{
+		"datei": "abstimmung/kueste.swd",
+		"typ": "kueste",
+		"teil": "abstimmung",
+		"spieler": 2,
+		"groesse": "160x160",
+		"seed": 21,
+		"code": "qAAA0lLSWcPLrFKN7JT1FNnytd3X4DKcZvm_ExztFcoBl",
+		"sha256": "398431d5f1362389e3868f814e765291f41748a8dea206e7f88b04f85a9dea08",
+		"start": [
+			[
+				22,
+				76
+			],
+			[
+				138,
+				84
+			]
+		],
+		"werte": {
+			"way": 83,
+			"spread": 0,
+			"land": 4823,
+			"sites": 969,
+			"farms": 887,
+			"trees": 605,
+			"stone": 387,
+			"coal": 1331,
+			"iron": 1157,
+			"gold": 470,
+			"granite": 646,
+			"ore": 2958,
+			"coalWay": 21,
+			"ironWay": 17,
+			"startSites": 155,
+			"startDiff": 4,
+			"gap": 4,
+			"front": 42,
+			"port": 15,
+			"sail": 20,
+			"isleGold": 0
+		},
+		"zusatz": false,
+		"see": true
+	},
+	{
+		"datei": "kontrolle/kueste.swd",
+		"typ": "kueste",
+		"teil": "kontrolle",
+		"spieler": 2,
+		"groesse": "160x160",
+		"seed": 85,
+		"code": "qCAAslnrClqt6RmAXscVwapytd3X4DKcZvm_ExztFcoBc",
+		"sha256": "8d0f2fc495091e22850bd836497352692a0d9e4ebc26d4abe0cbe8f924935785",
+		"start": [
+			[
+				105,
+				80
+			],
+			[
+				55,
+				80
+			]
+		],
+		"werte": {
+			"way": 206,
+			"spread": 0,
+			"land": 4735,
+			"sites": 1561,
+			"farms": 1440,
+			"trees": 302,
+			"stone": 234,
+			"coal": 1396,
+			"iron": 1105,
+			"gold": 298,
+			"granite": 525,
+			"ore": 2799,
+			"coalWay": 18,
+			"ironWay": 15,
+			"startSites": 182,
+			"startDiff": 2,
+			"gap": 3,
+			"front": 103,
+			"port": 13,
+			"sail": 40,
+			"isleGold": 0
+		},
+		"zusatz": false,
+		"see": true
+	},
+	{
+		"datei": "abstimmung/kolonien.swd",
+		"typ": "kolonien",
+		"teil": "abstimmung",
+		"spieler": 2,
+		"groesse": "160x160",
+		"seed": 9,
+		"code": "SAAAw_bMxh-ISn8Y3xlDzk3klQdGGQCu4C6MCkunanxDBDLtani7",
+		"sha256": "57e8b97ce599180754902de4ca8d94be72ec074fee5b4755cfa2dcafd5652d01",
+		"start": [
+			[
+				93,
+				36
+			],
+			[
+				67,
+				124
+			]
+		],
+		"werte": {
+			"way": 72,
+			"spread": 0,
+			"land": 5134,
+			"sites": 1832,
+			"farms": 1727,
+			"trees": 515,
+			"stone": 307,
+			"coal": 1060,
+			"iron": 841,
+			"gold": 94,
+			"granite": 975,
+			"ore": 1995,
+			"coalWay": 15,
+			"ironWay": 18,
+			"startSites": 133,
+			"startDiff": 4,
+			"gap": 50,
+			"front": 36,
+			"port": 21,
+			"sail": 122,
+			"isleGold": 176
+		},
+		"zusatz": false,
+		"see": true
+	},
+	{
+		"datei": "kontrolle/kolonien.swd",
+		"typ": "kolonien",
+		"teil": "kontrolle",
+		"spieler": 2,
+		"groesse": "160x160",
+		"seed": 33,
+		"code": "CBAA43G8RbCPU6rRHSJjlw4pxJeGGQCu4C6MCkunanxDBDLtanie",
+		"sha256": "cff195c07a5b61c86920b6ea10db8a9a6da08fbf9a3e7b8e8f84ecdc50915e39",
+		"start": [
+			[
+				79,
+				44
+			],
+			[
+				81,
+				116
+			]
+		],
+		"werte": {
+			"way": 72,
+			"spread": 2,
+			"land": 6114,
+			"sites": 2213,
+			"farms": 2106,
+			"trees": 546,
+			"stone": 258,
+			"coal": 1474,
+			"iron": 711,
+			"gold": 85,
+			"granite": 859,
+			"ore": 2270,
+			"coalWay": 17,
+			"ironWay": 14,
+			"startSites": 174,
+			"startDiff": 4,
+			"gap": 23,
+			"front": 36,
+			"port": 17,
+			"sail": 166,
+			"isleGold": 170
+		},
+		"zusatz": false,
+		"see": true
+	},
+	{
+		"datei": "abstimmung/inseln.swd",
+		"typ": "inseln",
+		"teil": "abstimmung",
+		"spieler": 2,
+		"groesse": "160x160",
+		"seed": 17,
+		"code": "iAAAjTKDYFVNaiD77tcjp8-M_BGk-CmbfvHvSksAcNAUslh-",
+		"sha256": "6e6315bf16502239c56f1183b293edbfa8dd82e9b037b930c5f4c2e885115048",
+		"start": [
+			[
+				127,
+				74
+			],
+			[
+				33,
+				86
+			]
+		],
+		"werte": {
+			"way": 0,
+			"spread": 0,
+			"land": 6525,
+			"sites": 2068,
+			"farms": 2003,
+			"trees": 677,
+			"stone": 401,
+			"coal": 1860,
+			"iron": 1788,
+			"gold": 729,
+			"granite": 1190,
+			"ore": 4377,
+			"coalWay": 14,
+			"ironWay": 20,
+			"startSites": 162,
+			"startDiff": 4,
+			"gap": 0,
+			"front": 0,
+			"port": 22,
+			"sail": 54,
+			"isleGold": 0
+		},
+		"zusatz": false,
+		"see": true
+	},
+	{
+		"datei": "kontrolle/inseln.swd",
+		"typ": "inseln",
+		"teil": "kontrolle",
+		"spieler": 2,
+		"groesse": "160x160",
+		"seed": 37,
+		"code": "KBAALHqGYMDQKheCvYdO0fGaACGk-CmbfvHvSksAcNAUslhu",
+		"sha256": "6c5ab34fa686722e1d8b5597de3f4064e9c766925c0b6cf4042216c99453c0cf",
+		"start": [
+			[
+				111,
+				70
+			],
+			[
+				49,
+				90
+			]
+		],
+		"werte": {
+			"way": 0,
+			"spread": 0,
+			"land": 6539,
+			"sites": 2131,
+			"farms": 2010,
+			"trees": 495,
+			"stone": 506,
+			"coal": 2667,
+			"iron": 1826,
+			"gold": 678,
+			"granite": 886,
+			"ore": 5171,
+			"coalWay": 12,
+			"ironWay": 18,
+			"startSites": 155,
+			"startDiff": 4,
+			"gap": 0,
+			"front": 0,
+			"port": 26,
+			"sail": 116,
+			"isleGold": 0
+		},
+		"zusatz": false,
+		"see": true
 	},
 	{
 		"datei": "abstimmung/vier.swd",
@@ -683,9 +985,11 @@
 			"ironWay": 15,
 			"startSites": 175,
 			"startDiff": 3,
-			"gap": 53
+			"gap": 53,
+			"front": 40
 		},
-		"zusatz": true
+		"zusatz": true,
+		"see": false
 	},
 	{
 		"datei": "kontrolle/vier.swd",
@@ -731,8 +1035,10 @@
 			"ironWay": 15,
 			"startSites": 154,
 			"startDiff": 3,
-			"gap": 59
+			"gap": 59,
+			"front": 40
 		},
-		"zusatz": true
+		"zusatz": true,
+		"see": false
 	}
 ]

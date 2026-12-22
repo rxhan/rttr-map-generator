@@ -23,6 +23,17 @@ Von `erzeugen.js` geschrieben. Mengen gelten je Spieler für das Land, das ihm n
 | abstimmung/vier.swd | 192x192 | 80 | 53 | 3179 | 461 | 366 | 2127 | 1660 | 605 | 175 | 3 |
 | kontrolle/vier.swd | 192x192 | 80 | 59 | 2662 | 477 | 310 | 2297 | 1656 | 569 | 154 | 3 |
 
+## Seekarten
+
+| Karte | Größe | Laufweg | Engste Stelle | Große Bauplätze | Bäume | Steine | Kohle | Eisen | Gold | Bauplätze am Start | Unterschied | Weg zum Hafen | Seeweg | Gold auf Inseln |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| abstimmung/kueste.swd | 160x160 | 83 | 4 | 969 | 605 | 387 | 1331 | 1157 | 470 | 155 | 4 | 15 | 20 | 0 |
+| kontrolle/kueste.swd | 160x160 | 206 | 3 | 1561 | 302 | 234 | 1396 | 1105 | 298 | 182 | 2 | 13 | 40 | 0 |
+| abstimmung/kolonien.swd | 160x160 | 72 | 50 | 1832 | 515 | 307 | 1060 | 841 | 94 | 133 | 4 | 21 | 122 | 176 |
+| kontrolle/kolonien.swd | 160x160 | 72 | 23 | 2213 | 546 | 258 | 1474 | 711 | 85 | 174 | 4 | 17 | 166 | 170 |
+| abstimmung/inseln.swd | 160x160 | 0 | 0 | 2068 | 677 | 401 | 1860 | 1788 | 729 | 162 | 4 | 22 | 54 | 0 |
+| kontrolle/inseln.swd | 160x160 | 0 | 0 | 2131 | 495 | 506 | 2667 | 1826 | 678 | 155 | 4 | 26 | 116 | 0 |
+
 - **referenz:** Mittlere Größe, mittlerer Abstand, übliche Rohstoffe. Vergleichspunkt für alle anderen.
 - **nah:** Kleine Karte, Gegner nah. Früher Druck und frühe Verteidigung.
 - **weit:** Große Karte, Gegner weit weg. Land nehmen und Wirtschaft aufbauen.
@@ -31,4 +42,7 @@ Von `erzeugen.js` geschrieben. Mengen gelten je Spieler für das Land, das ihm n
 - **baustoffarm:** Wenig Bäume und Steine. Förster und sparsames Bauen sind nötig.
 - **engpass:** Gebirge zwischen den Spielern, nur schmale Durchgänge. Wenige Stellen sind zu halten oder zu brechen.
 - **huegelig:** Unebenes Gelände mit wenigen großen Bauplätzen. Platz ist knapp, die Wahl des Bauplatzes zählt.
+- **kueste:** Langer Landweg um das Meer herum, kurzer Seeweg. Schiffe sparen Zeit, die Partie bleibt aber auch an Land zu entscheiden.
+- **kolonien:** Über Land verbunden, aber fast ohne Gold am Start. Gold liegt auf unbewohnten Inseln, die nur eine Expedition erreicht.
+- **inseln:** Jeder Spieler hat eine eigene Insel. Angriffe gehen nur per Schiff und nur mit dem Addon für Seeangriffe.
 - **vier:** Vier Spieler, jeder gegen jeden. Zusatzkarte, nicht für die Siegquote im Duell.

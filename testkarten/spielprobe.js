@@ -2,7 +2,7 @@
  * Spielt gleiche KIs gegeneinander und zählt, wie oft welcher Startplatz vorn liegt. Auch auf exakt symmetrischem
  * Gelände kann ein Platz im Vorteil sein, weil die KI Bauplätze in fester Richtung sucht.
  *
- *   node testkarten/spielprobe.js <ai-battle>             Satz nachprüfen, schreibt spielprobe.json
+ *   node testkarten/spielprobe.js <ai-battle>             Satz nachprüfen, schreibt spielprobe.json [Typ …]
  *   node testkarten/spielprobe.js <ai-battle> --waehlen   Seeds suchen, die auch diese Probe bestehen [Typ …]
  *
  * <ai-battle> ist das Programm aus s25client (extras/ai-battle). Beide Läufe nutzen verschiedene Zufallszahlen,
@@ -18,7 +18,9 @@ const { TYPES, PARTS, make } = require('./erzeugen.js')
 const GAMES = 24
 const FRAMES = 120000
 const LEAST = 7 // so oft muss jeder Startplatz mindestens vorn liegen; bei 24 fairen Partien misslingt das in 2 % der Fälle
-const [program, mode, ...only] = process.argv.slice(2)
+const [program, ...rest] = process.argv.slice(2)
+const mode = rest[0] === '--waehlen' ? rest.shift() : ''
+const only = rest
 if (!program) throw new Error('Pfad zu ai-battle fehlt')
 const battle = path.resolve(program)
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'spielprobe-'))
@@ -74,14 +76,16 @@ async function main() {
 			console.log(type, 'Seeds', JSON.stringify(hit))
 		}))
 	} else {
-		const all = {}
+		// Werte nicht geprüfter Karten bleiben stehen
+		const target = path.join(__dirname, 'spielprobe.json')
+		const all = fs.existsSync(target) ? JSON.parse(fs.readFileSync(target, 'utf8')) : {}
 		await Promise.all(types.flatMap((type) => PARTS.map(async (part) => {
 			const { ok, ...r } = await probe(path.join(__dirname, part, type + '.swd'), 501)
 			all[`${part}/${type}.swd`] = r
 			console.log(ok ? 'ok    ' : 'SCHIEF', `${part}/${type}.swd`, `${r.platz1vorn} von ${r.partien}`, r.landanteil1)
 		})))
 		const sorted = Object.fromEntries(Object.entries(all).sort())
-		fs.writeFileSync(path.join(__dirname, 'spielprobe.json'), JSON.stringify(sorted, null, '\t') + '\n')
+		fs.writeFileSync(target, JSON.stringify(sorted, null, '\t') + '\n')
 	}
 }
 main().finally(() => fs.rmSync(tmp, { recursive: true }))

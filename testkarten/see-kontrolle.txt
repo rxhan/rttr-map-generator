@@ -1,0 +1,3 @@
+kontrolle/kueste.swd
+kontrolle/kolonien.swd
+kontrolle/inseln.swd

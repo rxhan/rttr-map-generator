@@ -24,6 +24,21 @@
 		"platz1vorn": 16,
 		"landanteil1": 0.56
 	},
+	"abstimmung/inseln.swd": {
+		"partien": 24,
+		"platz1vorn": 17,
+		"landanteil1": 0.52
+	},
+	"abstimmung/kolonien.swd": {
+		"partien": 24,
+		"platz1vorn": 16,
+		"landanteil1": 0.54
+	},
+	"abstimmung/kueste.swd": {
+		"partien": 24,
+		"platz1vorn": 13,
+		"landanteil1": 0.51
+	},
 	"abstimmung/nah.swd": {
 		"partien": 24,
 		"platz1vorn": 14,
@@ -63,6 +78,21 @@
 		"partien": 24,
 		"platz1vorn": 14,
 		"landanteil1": 0.51
+	},
+	"kontrolle/inseln.swd": {
+		"partien": 24,
+		"platz1vorn": 19,
+		"landanteil1": 0.52
+	},
+	"kontrolle/kolonien.swd": {
+		"partien": 24,
+		"platz1vorn": 16,
+		"landanteil1": 0.61
+	},
+	"kontrolle/kueste.swd": {
+		"partien": 24,
+		"platz1vorn": 18,
+		"landanteil1": 0.53
 	},
 	"kontrolle/nah.swd": {
 		"partien": 24,

@@ -1,0 +1,3 @@
+abstimmung/kueste.swd
+abstimmung/kolonien.swd
+abstimmung/inseln.swd
