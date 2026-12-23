@@ -1,0 +1,8 @@
+kontrolle/referenz.swd
+kontrolle/nah.swd
+kontrolle/weit.swd
+kontrolle/erzarm.swd
+kontrolle/erzreich.swd
+kontrolle/baustoffarm.swd
+kontrolle/engpass.swd
+kontrolle/huegelig.swd

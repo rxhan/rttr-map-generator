@@ -1,0 +1,8 @@
+abstimmung/referenz.swd
+abstimmung/nah.swd
+abstimmung/weit.swd
+abstimmung/erzarm.swd
+abstimmung/erzreich.swd
+abstimmung/baustoffarm.swd
+abstimmung/engpass.swd
+abstimmung/huegelig.swd
