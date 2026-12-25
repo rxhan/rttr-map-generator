@@ -44,7 +44,7 @@ gehen beim neuen Speichern sonst verloren.
 für andere Fotos. Der Kartencode enthält das Bild nicht, zum Weitergeben die `.swd` speichern.
 
 **Karte weitergeben:** Der kurze Kartencode enthält Seed und alle Einstellungen. Zum Laden
-den Code in dasselbe Feld einfügen.
+den Code in dasselbe Feld einfügen. Ältere Codes ohne Punkt am Anfang ergeben weiterhin dieselbe Karte.
 
 `test.html` prüft 60 zufällige Einstellungen, `test.html#200` entsprechend 200.
 

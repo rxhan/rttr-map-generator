@@ -11,6 +11,12 @@ S2_PARTS.push(function () {
 		const lv = new Uint8Array(map.g.n)
 		for (let i = 0; i < map.g.n; i++) if (S2.isBuild(map.bq[i])) lv[i] = map.bq[i] & 7
 		for (const i of map.hutByTree) lv[i] = 2
+		const { nb } = map.g
+		for (let i = 0; i < map.g.n; i++) {
+			if (!S2.isBlocker(map.objT[i], map.objI[i])) continue
+			lv[i] = lv[nb[i * 6 + 1]] = 0 // dort steht das Objekt, beim Nachbarn oben links die Fahne im Weg
+			for (const d of [3, 4, 5]) lv[nb[i * 6 + d]] = Math.min(lv[nb[i * 6 + d]], 3)
+		}
 		return lv
 	}
 
@@ -335,7 +341,7 @@ S2_PARTS.push(function () {
 			if (t >= 0xc4 && t <= 0xc6) block[i] = TREE
 			else if (t === 0xcc || t === 0xcd) block[i] = STONE
 			else if (t === 0xc8 || t === 0xc9) {
-				if (k === 0x0b || (k >= 0x15 && k <= 0x21) || (k >= 0x2c && k <= 0x35)) block[i] = SINGLE
+				if (S2.isBlocker(t, k)) block[i] = SINGLE
 				if (k >= 0x2c && k <= 0x30) for (const d of [W, NW, NE]) block[nb[i * 6 + d]] = SINGLE
 			}
 		}
@@ -407,11 +413,14 @@ S2_PARTS.push(function () {
 			if (k >= 0 && map.res[i] & 7) kind[i] = k
 			if (map.res[i] > 0x80 && map.res[i] < 0x90 && isWater(i)) for (let d = 0; d < 6 && !fish[i]; d++) if (isWater(nb[i * 6 + d])) fish[i] = 1
 		}
-		const totals = { walkable: 0, trees: 0, stones: 0, fish: 0, deco: 0, harbors: map.harbors.length, low: 255, high: 0, ore: [0, 0, 0, 0], orePoints: [0, 0, 0, 0], animals: {} }
+		const totals = { walkable: 0, trees: 0, stones: 0, stoneAmount: 0, fish: 0, deco: 0, harbors: map.harbors.length, low: 255, high: 0, ore: [0, 0, 0, 0], orePoints: [0, 0, 0, 0], animals: {} }
 		for (let i = 0; i < n; i++) {
 			if (walk[i]) totals.walkable++
 			if (map.isTree(i)) totals.trees++
-			if (map.isRock(i)) totals.stones++
+			if (map.isRock(i)) {
+				totals.stones++
+				totals.stoneAmount += map.objI[i]
+			}
 			if (map.objT[i] === 0xc8) totals.deco++
 			totals.fish += fish[i]
 			totals.low = Math.min(totals.low, h[i])

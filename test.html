@@ -13,6 +13,7 @@ S2.selfTest = async function (count, log = () => {}) {
 			border: pick(r, ['open', 'passes', 'blocked', 'water']), contested: pick(r, ['none', 'gold', 'mixed']), edge: pick(r, ['wrap', 'sea', 'mountain']), target: pick(r, ['rttr', 'rttr', 'both']),
 			sea: Math.floor(r() * 70), mountain: Math.floor(r() * 45), rivers: Math.floor(r() * 9), lakes: Math.floor(r() * 6), riverType: pick(r, ['shallow', 'deep']), privateSeas: r() < 0.3, islands: r() < 0.3 ? 5 : 0,
 			desert: r() * 20 | 0, swamp: r() * 20 | 0, cold: r() * 20 | 0, startKit: r() < 0.7, balance: r() < 0.7, steep: 1 + Math.floor(r() * 5), coastVariety: Math.floor(r() * 100), oneLand: r() < 0.7 }
+		if (r() < 0.5) Object.assign(cfg, { bumpy: Math.floor(r() * 101), rocks: Math.floor(r() * 101), animals: Math.floor(r() * 101) })
 		if (k % 2) Object.assign(cfg, { duration: 30 + 30 * Math.floor(r() * 8), level: pick(r, Object.keys(S2.LEVELS_OF_PLAY)) })
 		if (cfg.duration && k % 4 === 1) Object.assign(cfg, S2.planSize({ ...S2.DEFAULTS, ...cfg }))
 		if (k % 3 === 2) {
@@ -73,8 +74,7 @@ S2.selfTest = async function (count, log = () => {}) {
 				const land = g.components((i) => map.walk[i]), home = new Set(map.hq.map((q) => land.id[q])), served = new Set(map.harbors.map((i) => land.id[i]))
 				for (const c of land.list) if (c.size >= 40 && !home.has(c.id)) notes[served.has(c.id) ? 'Insel mit Hafen' : 'Insel ohne Hafen'] = (notes[served.has(c.id) ? 'Insel mit Hafen' : 'Insel ohne Hafen'] || 0) + 1
 			}
-			const full = { ...S2.DEFAULTS, ...cfg, name: 'Tal der Bären', custom: [[3, 500], [40, 7]], palette: { sea: [5], land: [9, 8] }, access: 2.5, enemy: k * 4 % 240 }
-			if (!full.duration) full.level = 'pro'
+			const full = { ...S2.DEFAULTS, ...cfg, name: 'Tal der Bären', custom: [[3, 500], [40, 7]], palette: { sea: [5], land: [9, 8] }, access: 2.5, enemy: k * 4 % 240, classic: k % 3 === 0 }
 			for (const c of [full, { ...S2.DEFAULTS, seed: 4e9 + k }]) {
 				const back = S2.decode(S2.encode(c))
 				for (const f in S2.DEFAULTS) if (JSON.stringify(back?.[f]) !== JSON.stringify(c[f])) bad(`Kartencode verliert ${f}`)
@@ -83,6 +83,13 @@ S2.selfTest = async function (count, log = () => {}) {
 			for (const l of ['h', 't2', 'objT', 'objI', 'res', 'animal', 'walk', 'bq', 'arable', 'rockNode']) if (again[l].some((v, i) => v !== map[l][i])) bad(`Öffnen verändert ${l}`)
 		} catch (e) { bad(e.message + ' ' + (e.stack || '').split('\n')[1]) }
 		if (k % 5 === 4) { log(`${k + 1} / ${count}, Fehler: ${fails.length}`); await new Promise((f) => setTimeout(f)) }
+	}
+	// Codes der Fassung 1 mit der Prüfsumme ihrer Karte: Alte Codes müssen dieselbe Datei ergeben
+	const old = { SYj: 1189229878, SYAASnJQSK6Ytq1x6DR: 2335770371, SYAAEvOvJhI1yI4: 4201110834, SYAAcRA5Uig: 754119373, '~SYAADZE1lNl': 1628512818, SYAAmzcG_HwlveAugZ5SLIsFN: 3482592502 }
+	for (const code in old) {
+		let h = 0x811c9dc5
+		for (const v of S2.generate(S2.decode(code)).map.toFile()) h = Math.imul(h ^ v, 0x01000193) >>> 0
+		if (h !== old[code]) fails.push(`Alter Kartencode ${code} ergibt eine andere Karte`)
 	}
 	return { count, fails, notes }
 }

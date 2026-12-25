@@ -53,7 +53,7 @@ lines the generator does not know are listed, because the newly saved script doe
 photos. The map code does not contain the picture; save the `.swd` to share it.
 
 **Share a map:** The short map code contains the seed and all settings. To load it, paste the code
-into the same field.
+into the same field. Older codes without a leading dot still give the same map.
 
 `test.html` checks 60 random settings, `test.html#200` checks 200.
 

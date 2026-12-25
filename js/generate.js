@@ -66,18 +66,18 @@ S2_PARTS.push(function () {
 		cold: 0,
 		// Gewässer
 		rivers: 3,
-		riverType: 'shallow',
+		riverType: 'deep',
 		riverLakes: true,
 		lakes: 2,
 		// Bergbau
 		access: 2,
 		mountTrees: 0,
 		mountRocks: 2,
-		coal: 40,
+		coal: 72, // je Eisenerz zwei (Schmelze, Schmiede) und je Gold eine (Münzprägerei)
 		iron: 30,
 		gold: 12,
-		granite: 18,
-		richness: 75,
+		granite: 0,
+		richness: 100,
 		// Bewuchs
 		trees: 45,
 		groves: 80,
@@ -105,7 +105,11 @@ S2_PARTS.push(function () {
 		// Geplante Spieldauer in Minuten, 0 = ohne Vorgabe
 		duration: 0,
 		level: 'pro',
+		bumpy: 0, // Anteil des freien Landes, auf dem nur kleine und mittlere Gebäude passen
+		classic: false, // Regeln vor Fassung 2 des Kartencodes, damit alte Codes dieselbe Karte ergeben
 	}
+	/** Standardwerte, auf die sich Kartencodes der Fassung 1 beziehen. Nicht ändern. */
+	S2.OLD_DEFAULTS = { ...S2.DEFAULTS, riverType: 'shallow', coal: 40, iron: 30, gold: 12, granite: 18, richness: 75, rocks: 40, animals: 40, classic: true }
 
 	const SEA = 0
 	const LAND = 1
@@ -147,6 +151,9 @@ S2_PARTS.push(function () {
 		c.pal = pal
 		return c
 	}
+
+	/** Dichte von Steinen und Tieren: bis 40 % wie bisher, darüber steigt sie steiler bis auf das top-Fache. */
+	const density = (cfg, k, top) => (cfg.classic || cfg[k] <= 40 ? cfg[k] / 100 : 0.4 + ((cfg[k] - 40) / 60) * (top - 0.4))
 
 	/** Sortiert nach einem Schlüssel, der je Eintrag nur einmal berechnet wird. */
 	const sortBy = (list, key) => {
@@ -631,6 +638,10 @@ S2_PARTS.push(function () {
 
 		/* 4. Garantierte Startrohstoffe: für jeden Spieler dieselbe Ausstattung */
 		if (cfg.startKit) {
+			// Zehntel des Startbergs für Kohle und Eisen nach den Bergbau-Reglern, von jedem Erz mindestens eines
+			const ores = ['coal', 'iron', 'gold'].map((k) => cfg[k])
+			const oreSum = ores.reduce((a, b) => a + b, 0)
+			const [kitCoal, kitIron] = cfg.classic || !oreSum ? [5, 4] : ((part) => part.map((v) => (v * 10) / part.reduce((a, b) => a + b, 0)))(ores.map((v) => Math.max(v / oreSum, 0.1)))
 			for (const q of hqReps) {
 				let best = null
 				let bs = -1e9
@@ -659,7 +670,7 @@ S2_PARTS.push(function () {
 					const [u, v] = g.delta(best.f, j)
 					const s = mod6((Math.atan2(v, u / 2) / (2 * Math.PI)) * 10 + (X0 & 1))
 					// Kein Granit: Steine liefert das Steinfeld neben dem Startplatz
-					return s < 5 ? MIN.coal : s < 9 ? MIN.iron : MIN.gold
+					return s < kitCoal ? MIN.coal : s < kitCoal + kitIron ? MIN.iron : MIN.gold
 				})
 				const w = g.polar(q, best.a + 2.1, 12)
 				g.disk(w, 5, (j, d) => {
@@ -1017,6 +1028,7 @@ S2_PARTS.push(function () {
 			})
 		}
 		sync(h)
+		const bump = new Uint8Array(n) // kleine Buckel für eingeschränktes Bauland
 		const limit = () => {
 			// Fester Rand: Höhen außerhalb des Sechsecks dürfen nicht ins Spielfeld wirken
 			if (sym.hex) for (let i = 0; i < n; i++) if (edgeKind[i] || !inside[i]) h[i] = LEVEL
@@ -1028,7 +1040,7 @@ S2_PARTS.push(function () {
 				queued[i] = 0
 				for (let k = 0; k < 6; k++) {
 					const j = g.nb[i * 6 + k]
-					const step = kind[j] === SEA ? 0 : kind[j] >= MOUNT ? cfg.steep : Math.min(2, cfg.steep)
+					const step = kind[j] === SEA ? 0 : kind[j] >= MOUNT ? cfg.steep : bump[j] ? 2 : Math.min(2, cfg.steep)
 					if (h[j] > h[i] + step) {
 						h[j] = h[i] + step
 						if (!queued[j]) {
@@ -1148,6 +1160,20 @@ S2_PARTS.push(function () {
 					if (kind[j] === MOUNT && h[j] > h[i]) h[j] = h[i]
 				}
 			}
+		// Eingeschränktes Bauland: Um einen Buckel von 3 Stufen passen nur Hütten. Startgebiet und Häfen bleiben frei.
+		if (cfg.bumpy) {
+			const other = g.bfs([...Array(n).keys()].filter((i) => kind[i] !== LAND || edgeKind[i] || !inside[i] || river[i]), null, 2)
+			const pier = g.bfs([...Array(n).keys()].filter((i) => dock[i]), null, 5)
+			const old = h.slice()
+			for (let i = 0; i < n; i++) {
+				if (i !== rep[i] || d1[i] < 12 || other[i] >= 0 || pier[i] >= 0 || R(90, i) >= (cfg.bumpy / 100) * 0.12) continue
+				for (const k of sym.images(i))
+					g.disk(k, 1, (j, d) => {
+						h[j] = Math.max(h[j], Math.min(60, old[j] + (d ? 1 : 3)))
+						bump[j] = 1
+					})
+			}
+		}
 		for (let i = 0; i < n; i++) if (dock[i] && kind[i] !== SEA) h[i] = Math.min(h[i], LEVEL + dock[i])
 		sync(h)
 		limit()
@@ -1271,7 +1297,7 @@ S2_PARTS.push(function () {
 			for (const i of lone) map.objT[i] = map.objI[i] = 0
 		}
 		for (let i = 0; i < n; i++)
-			if (i === rep[i] && walk[i] && (arable[i] || KIND[px[i]] === 'alp') && !keep[i] && R(46, i) < (cfg.rocks / 100) * 0.004) rockAt.push([i, 2 + Math.floor(R(47, i) * 2), 0])
+			if (i === rep[i] && walk[i] && (arable[i] || KIND[px[i]] === 'alp') && !keep[i] && R(46, i) < density(cfg, 'rocks', 2.5) * 0.004) rockAt.push([i, 2 + Math.floor(R(47, i) * 2), 0])
 		for (const [c, r, sure] of rockAt)
 			g.disk(c, r, (j, d) => {
 				if (!sure && R(48, j) > 0.8 - d * 0.18) return
@@ -1292,6 +1318,14 @@ S2_PARTS.push(function () {
 			supply(true)
 		}
 
+		// Einzelne Steinbrocken und tote Bäume: Rechts und unterhalb davon passen in RTTR nur mittlere Gebäude
+		if (cfg.bumpy && cfg.target === 'rttr')
+			for (let i = 0; i < n; i++) {
+				if (map.objT[i] || !arable[i] || keep[i] || river[i] || dock[i] || d1[i] < 12 || R(91, i) >= (cfg.bumpy / 100) * 0.09) continue
+				map.objT[i] = 0xc8
+				map.objI[i] = [0x0b, 0x1f, 0x20][Math.floor(R(92, i) * 3)]
+			}
+
 		const soft = [0x00, 0x01, 0x02, 0x03, 0x04, 0x09, 0x0a, 0x0e, 0x0f, 0x10, 0x11, 0x12, 0x13, 0x14, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2a]
 		const bloom = [0x09, 0x0a, 0x28, 0x29, 0x2a]
 		const rough = [0x02, 0x03, 0x04, 0x07, 0x08, 0x23, 0x24, 0x25, 0x26, 0x27]
@@ -1305,7 +1339,7 @@ S2_PARTS.push(function () {
 			}
 		}
 		for (let i = 0; i < n; i++) {
-			if (R(55, i) >= (cfg.animals / 100) * 0.012) continue
+			if (R(55, i) >= density(cfg, 'animals', 3) * 0.012) continue
 			const r = R(56, i)
 			if (isSea[i]) {
 				if (map.res[i] === 0x87 && r < 0.6) map.animal[i] = 5

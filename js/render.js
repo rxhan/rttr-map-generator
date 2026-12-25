@@ -29,6 +29,7 @@
 			res: { 0x40: '#19191c', 0x48: '#c85a28', 0x50: '#facd1e', 0x58: '#bebec8', 0x80: '#78d2e6' },
 			tree: '#1f4a14',
 			rock: '#d9d7d0',
+			rockRes: '#d9d7d0',
 			harbor: '#0f3d5c',
 		},
 		analyzer: {
@@ -38,6 +39,7 @@
 			animals: { 1: '#ff78c8', 2: '#f06e14', 3: '#96501e', 4: '#d2a064', 5: '#28c878', 6: '#ffffff' },
 			tree: '#0a320a',
 			rock: '#bebebe',
+			rockRes: '#969696',
 			harbor: '#c800c8',
 		},
 	}
@@ -298,7 +300,7 @@
 			const u = scale / 6
 			const res = view === 'res'
 			dots(trees, look.tree, Math.max(0.7, (res ? 1.5 : 2.1) * u))
-			dots(rocks, res ? '#969696' : look.rock, Math.max(0.7, (res ? 1.5 : 2.1) * u))
+			dots(rocks, res ? look.rockRes : look.rock, Math.max(0.7, (res ? 1.5 : 2.1) * u))
 			if (res) {
 				const ore = { 0x40: [], 0x48: [], 0x50: [], 0x58: [], [FISH]: [] }
 				const game = {}

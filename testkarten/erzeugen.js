@@ -18,8 +18,8 @@ const ctx = vm.createContext({ console })
 for (const f of ['core', 'photo', 'plan', 'generate', 'analyze', 'code']) vm.runInContext(fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8'), ctx, { filename: f + '.js' })
 const S2 = vm.runInContext('S2', ctx)
 
-/** Gilt für alle: Punktsymmetrie bildet das Dreiecksgitter exakt ab, ohne Häfen entscheidet sich alles an Land. */
-const BASE = { symmetry: 'r2', layout: 'auto', harbors: false, author: 'rttr-ngen-bot', width: 128, height: 128, enemy: 68, players: 2 }
+/** Gilt für alle: feste alte Standardwerte, damit neue Voreinstellungen den Kartensatz nicht ändern. Punktsymmetrie bildet das Dreiecksgitter exakt ab, ohne Häfen entscheidet sich alles an Land. */
+const BASE = { ...S2.OLD_DEFAULTS, symmetry: 'r2', layout: 'auto', harbors: false, author: 'rttr-ngen-bot', width: 128, height: 128, enemy: 68, players: 2 }
 
 /** Zusätzlich für die Seekarten */
 const SEA = { harbors: true, harborMax: 2, harborSpacing: 25, width: 160, height: 160 }

@@ -501,6 +501,9 @@ S2.isCastle = (v) => v === 4 || v === 12
 S2.isBuild = (v) => (v & 0xf0) === 0 && (v & 7) >= 2 && (v & 7) <= 4
 S2.isMine = (v) => v === 5 || v === 13
 
+/** Feste Objekte ohne Durchgang (Steinbrocken, tote Bäume, Ruinen): RTTR erlaubt daneben teils nur mittlere Gebäude. */
+S2.isBlocker = (type, k) => (type === 0xc8 || type === 0xc9) && (k === 0x0b || (k >= 0x15 && k <= 0x21) || (k >= 0x2c && k <= 0x35))
+
 S2.buildSites = function (map) {
 	const { g, t1, t2, objT, h } = map
 	const out = new Uint8Array(g.n)

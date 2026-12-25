@@ -38,6 +38,9 @@
 	/** Was die Worker rechnen sollen. */
 	const task = () => opened || (photo ? { ...cfg, photo } : cfg)
 
+	/** Wer Erze, Steine oder Tiere verstellt, bekommt auch bei einem alten Kartencode die heutige Verteilung. */
+	const modern = () => (cfg.classic = false)
+
 	const PRESETS = {
 		'': 'Vorlage wählen …',
 		duel: 'Duell (2 Spieler, gedreht)',
@@ -115,6 +118,7 @@
 			range('rough', 'Zerklüftung', 0, 100),
 			range('relief', 'Höhenunterschiede', 8, 48),
 			pct('flat', 'Ebenes Bauland', 100, 'Glättet Hügel außerhalb der Berge, das schafft Platz für Bauernhöfe.'),
+			pct('bumpy', 'Eingeschränktes Bauland', 100, 'Kleine Buckel und einzelne Hindernisse auf freiem Land: An mehr Stellen passen nur kleine oder mittlere Gebäude. Mittlere Plätze gibt es nur für das Zielspiel Return to the Roots. Rund um die Startplätze bleibt alles frei.'),
 			range('steep', 'Größte Steigung im Gebirge', 1, 5),
 			pct('coastVariety', 'Vielfalt der Küsten', 100, 'Strände, Schilf, Wiesen und Steilküsten'),
 		]],
@@ -132,16 +136,16 @@
 			range('lakes', 'Einzelne Seen', 0, 24),
 		]],
 		['Bergbau', false, [
-			range('coal', 'Kohle', 0, 100),
-			range('iron', 'Eisenerz', 0, 100),
-			range('gold', 'Gold', 0, 100),
-			range('granite', 'Granit im Berg', 0, 100, 1, 'Die vier Werte zählen im Verhältnis zueinander.'),
+			{ ...range('coal', 'Kohle', 0, 100, 1, 'Schmelzen und Schmieden brauchen je Eisenerz zwei Kohle, Münzen je Gold eine.'), then: modern },
+			{ ...range('iron', 'Eisenerz', 0, 100), then: modern },
+			{ ...range('gold', 'Gold', 0, 100), then: modern },
+			{ ...range('granite', 'Granit im Berg', 0, 100, 1, 'Die vier Werte zählen im Verhältnis zueinander. Bei 0 gibt es keinen Granit für Bergwerke.'), then: modern },
 			pct('richness', 'Ergiebigkeit', 100),
 			{ ...pct('access', 'Bauplätze im Gebirge', 12, '0 % schaltet sie ab.', null, 0.5) },
 			pct('mountTrees', 'Bäume im Gebirge', 30, 'Bäume auf Bergwerksflächen verhindern dort Bergwerke.'),
-			pct('mountRocks', 'Granitblöcke im Gebirge', 30),
+			pct('mountRocks', 'Steine im Gebirge', 30),
 		]],
-		['Bewuchs und Tiere', false, [pct('trees', 'Bäume', 100), pct('groves', 'Zusammenhängende Wälder', 100, 'Hoch: geschlossene Wälder. Niedrig: viele Einzelbäume.'), pct('rocks', 'Granitblöcke', 100), pct('animals', 'Tiere', 100), pct('deco', 'Dekoration', 100)]],
+		['Bewuchs und Tiere', false, [pct('trees', 'Bäume', 100), pct('groves', 'Zusammenhängende Wälder', 100, 'Hoch: geschlossene Wälder. Niedrig: viele Einzelbäume.'), { ...pct('rocks', 'Steine', 100), then: modern }, { ...pct('animals', 'Tiere', 100), then: modern }, pct('deco', 'Dekoration', 100)]],
 		['Seefahrt', false, [
 			check('harbors', 'Hafenplätze setzen'),
 			range('harborMax', 'Höchstens je Landmasse', 1, 12, 1, 'Leben mehr Spieler auf einer Landmasse, zählt deren Anzahl.', () => cfg.harbors),
@@ -654,7 +658,7 @@
 
 	const SITES = { 1: 'nur Fahne', 2: 'Hütte', 3: 'Haus', 4: 'Schloss', 5: 'Bergwerk' }
 	const VIEWS = {
-		map: ['Karte', (s) => [[s.tree, 'Baum'], [s.rock, 'Granit'], [s.harbor, 'Hafen']]],
+		map: ['Karte', (s) => [[s.tree, 'Baum'], [s.rock, 'Steine'], [s.harbor, 'Hafen']]],
 		height: ['Höhen', () => [['#283c5a', 'tief'], ['#fae6c8', 'hoch']]],
 		build: ['Bauplätze', () => [4, 3, 2, 5, 1].map((k) => [S2.SITE_COLORS[k], SITES[k]])],
 		res: ['Rohstoffe', resLegend],
@@ -662,14 +666,16 @@
 		report: ['Analyse', () => []],
 		lua: ['Lua-Skript', () => []],
 	}
-	const ORES = { 0x40: 'Kohle', 0x48: 'Eisen', 0x50: 'Gold', 0x58: 'Granit' }
+	const ORES = { 0x40: 'Kohle', 0x48: 'Eisen', 0x50: 'Gold', 0x58: 'Granit im Berg' }
 	function resLegend(s) {
 		const { map } = result
 		const num = (v) => v.toLocaleString('de-DE')
 		const count = {}
 		const sum = {}
 		const game = {}
+		let stones = 0
 		for (let i = 0; i < map.g.n; i++) {
+			if (map.isRock(i)) stones += map.objI[i]
 			const k = map.res[i] & 0xf8
 			count[k] = (count[k] || 0) + 1
 			sum[k] = (sum[k] || 0) + (map.res[i] & 7)
@@ -677,6 +683,7 @@
 		}
 		return [
 			...Object.entries(ORES).map(([k, t]) => [s.res[k], `${t}: ${num(sum[k] || 0)}`]),
+			[s.rockRes, `Steine: ${num(stones)}`],
 			[s.res[0x80], `Fisch: ${num(count[0x80] || 0)} Punkte`],
 			...(s.animals ? Object.keys(game).map((a) => [s.animals[a], `${S2.ANIMALS[a]}: ${game[a]}`]) : []),
 		]
@@ -1102,8 +1109,8 @@
 		const i = S2.nodeAt(map.g, e.offsetX, e.offsetY, curScale())
 		const t = S2.TEX[map.t2[i] & 63]
 		const site = map.hq.includes(i) ? `Hauptquartier ${map.hq.indexOf(i) + 1}` : SITES[S2.sitesOf(map)[i]] || 'nicht bebaubar'
-		const res = { 0x40: 'Kohle', 0x48: 'Eisen', 0x50: 'Gold', 0x58: 'Granit', 0x80: 'Fisch' }[map.res[i] & 0xf8]
-		$('info').textContent = [`${i % map.g.w}, ${(i / map.g.w) | 0}`, `Höhe ${map.h[i]}`, t?.names[map.landscape], site, res && `${res} ${map.res[i] & 7}`].filter(Boolean).join(' · ')
+		const res = { 0x40: 'Kohle', 0x48: 'Eisen', 0x50: 'Gold', 0x58: 'Granit im Berg', 0x80: 'Fisch' }[map.res[i] & 0xf8]
+		$('info').textContent = [`${i % map.g.w}, ${(i / map.g.w) | 0}`, `Höhe ${map.h[i]}`, t?.names[map.landscape], site, map.isRock(i) && `Steine ${map.objI[i]}`, res && `${res} ${map.res[i] & 7}`].filter(Boolean).join(' · ')
 	}
 
 	/* ---------- Bericht ---------- */
@@ -1195,7 +1202,7 @@
 			el('h2', { textContent: 'Startgebiet' }),
 			el('p', { className: 'note', textContent: 'Vorkommen in höchstens 30 Feldern Fußweg.' }),
 			table([
-				['Schloss', (s) => s.castle], ['Hütte', (s) => s.hut], ['Mine', (s) => s.mine], ['Bäume', (s) => s.tree], ['Granit', (s) => s.rock],
+				['Schloss', (s) => s.castle], ['Hütte', (s) => s.hut], ['Mine', (s) => s.mine], ['Bäume', (s) => s.tree], ['Steine', (s) => s.rock],
 				['Kohle', (s) => s.coal], ['Eisen', (s) => s.iron], ['Gold', (s) => s.gold], ['Fische', (s) => s.fish], ['Wild', (s) => s.game], ['Häfen', (s) => s.harbor],
 			]),
 			el('h2', { textContent: 'Geschätzter Spielverlauf' }),
@@ -1214,7 +1221,7 @@
 		if (!report || !result) return
 		const { totals: t, lands, starts, radii, size } = report.report
 		const num = (v) => (v === null || v === undefined ? '–' : typeof v === 'number' ? v.toLocaleString('de-DE') : v)
-		const ores = ['Kohle', 'Eisen', 'Gold', 'Granit']
+		const ores = ['Kohle', 'Eisen', 'Gold', 'Granit im Berg']
 		/** best: je Spalte 1 = höchster, -1 = niedrigster Wert ist der beste */
 		const table = (head, rows, best = {}) => {
 			const top = {}
@@ -1238,15 +1245,16 @@
 		const all = (from, to, v = 1) => Object.fromEntries(Array.from({ length: to - from + 1 }, (_, k) => [from + k, v]))
 		const facts = [
 			['Größe', `${size[0]} × ${size[1]}`], ['Landschaft', S2.LANDSCAPES[result.map.landscape]], ['Startplätze', starts.length],
-			['Begehbar', `${Math.round((100 * t.walkable) / (size[0] * size[1]))} %`], ['Höhen', `${t.low} bis ${t.high}`], ['Bäume', t.trees], ['Granitblöcke', t.stones],
+			['Begehbar', `${Math.round((100 * t.walkable) / (size[0] * size[1]))} %`], ['Höhen', `${t.low} bis ${t.high}`], ['Bäume', t.trees], ['Steine', t.stoneAmount],
 			['Fischpunkte', t.fish], ['Hafenplätze', t.harbors], ['Verzierungen', t.deco],
 		]
 		const zone = (b) => [b.land, b.sites, b.farms, b.trees, b.stone, b.game, ...b.ore]
-		const zoneHead = ['Land', 'Bauplätze', 'davon groß', 'Bäume', 'Granit', 'Wild', ...ores]
+		const zoneHead = ['Land', 'Bauplätze', 'davon groß', 'Bäume', 'Steine', 'Wild', ...ores]
 		box.append(
 			el('dl', { className: 'facts' }, ...facts.map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: num(v) })))),
 			note('Tiere: ' + (Object.entries(t.animals).map(([a, c]) => `${S2.ANIMALS[a]} ${c}`).join(', ') || 'keine')),
-			table(['Rohstoff', 'Punkte', 'Menge'], ores.map((o, k) => [o, t.orePoints[k], t.ore[k]])),
+			table(['Rohstoff', 'Punkte', 'Menge'], [['Steine', t.stones, t.stoneAmount], ...ores.map((o, k) => [o, t.orePoints[k], t.ore[k]])]),
+			note('Steine sind die Granitblöcke auf dem Land für den Steinbruch. Granit im Berg fördern nur Granitbergwerke.'),
 		)
 		if (starts.length) box.append(
 			h2('Startplätze'),
@@ -1263,7 +1271,7 @@
 		box.append(
 			h2('Landmassen'),
 			note('Zusammenhängendes begehbares Land ab 30 Punkten. Getrennte Landmassen erreicht man nur mit Schiffen.'),
-			table(['Nr.', 'Punkte', 'Spieler', 'Bauplätze', 'Hafenplätze', ...ores], lands.map((l, k) => [k + 1, l.size, l.players.map((p) => `P${p}`).join(', ') || '–', l.sites, l.harbors, ...l.ore]))
+			table(['Nr.', 'Punkte', 'Spieler', 'Bauplätze', 'Hafenplätze', 'Steine', ...ores], lands.map((l, k) => [k + 1, l.size, l.players.map((p) => `P${p}`).join(', ') || '–', l.sites, l.harbors, l.stone, ...l.ore]))
 		)
 	}
 
@@ -1292,7 +1300,7 @@
 		const s = input.trim().replace(/^.*#/s, '')
 		let raw = null
 		try {
-			raw = /^(%7B|\{)/i.test(s) ? JSON.parse(decodeURIComponent(s)) : S2.decode(s)
+			raw = /^(%7B|\{)/i.test(s) ? { ...S2.OLD_DEFAULTS, ...JSON.parse(decodeURIComponent(s)) } : S2.decode(s)
 		} catch {}
 		if (!raw) return false
 		cfg = cleanConfig(raw)
