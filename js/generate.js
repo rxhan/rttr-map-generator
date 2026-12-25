@@ -135,6 +135,7 @@ S2_PARTS.push(function () {
 			c.duration = clamp(Math.round(c.duration), 30, 360)
 		}
 		c.seed = c.seed >>> 0
+		if (!c.harbors) c.privateSeas = false // ohne Häfen wäre die Insel darin unerreichbar
 		// Im Farbmodus bestimmt allein das Bild, was Meer und Gebirge ist. Die Werte sind dann nur Rechengrößen.
 		if (c.photo && c.photo.pMode === 'colors') Object.assign(c, { sea: 30, mountain: 25, peak: 20 })
 		const base = S2.PALETTES[c.landscape]

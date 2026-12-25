@@ -64,8 +64,8 @@ let k=au((az-eH-(O&1))/2,x)
 for(let J=-eH;J<=eH;J+=2){const l=J<0?-J:J
 oE(eY+k,l>m?m+(l-m)/2:m)
 if(++k===x)k=0}}}
-polar(e,iW,d){const r=Math.round((Math.sin(iW)*d)/0.866)
-let J=Math.round(Math.cos(iW)*d*2)
+polar(e,iK,d){const r=Math.round((Math.sin(iK)*d)/0.866)
+let J=Math.round(Math.cos(iK)*d*2)
 if((J^r)&1)J++
 return this.fromDbl(this.dblX(e)+J,this.dblY(e)+r)}
 bfs(tr,lW,ed=1e9){const b=new Int32Array(this.n).fill(-1)
@@ -98,35 +98,35 @@ return{id:R,list:j}}
 dijkstra(tr,uN,a8){const h=this.n
 const b=new Float64Array(h).fill(Infinity)
 const af=new Int32Array(h).fill(-1)
-const tv=[]
+const tw=[]
 const er=[]
-const iT=(e,r)=>{let o=tv.length
-tv.push(r)
+const iN=(e,r)=>{let o=tw.length
+tw.push(r)
 er.push(e)
 while(o){const g=(o-1)>>1
-if(tv[g]<=r)break
-tv[o]=tv[g]
+if(tw[g]<=r)break
+tw[o]=tw[g]
 er[o]=er[g]
 o=g}
-tv[o]=r
+tw[o]=r
 er[o]=e}
-const hy=()=>{const r=tv.pop()
+const hy=()=>{const r=tw.pop()
 const e=er.pop()
-const nV=tv.length
+const nV=tw.length
 if(!nV)return
 let o=0
 for(;;){let s=2*o+1
 if(s>=nV)break
-if(s+1<nV&&tv[s+1]<tv[s])s++
-if(r<=tv[s])break
-tv[o]=tv[s]
+if(s+1<nV&&tw[s+1]<tw[s])s++
+if(r<=tw[s])break
+tw[o]=tw[s]
 er[o]=er[s]
 o=s}
-tv[o]=r
+tw[o]=r
 er[o]=e}
 for(const n of tr){b[n]=0
-iT(n,0)}
-while(tv.length){const r=tv[0]
+iN(n,0)}
+while(tw.length){const r=tw[0]
 const e=er[0]
 hy()
 if(r>b[e])continue
@@ -135,9 +135,9 @@ for(let t=0;t<6;t++){const c=this.nb[e*6+t]
 const sS=r+uN(c,e)
 if(sS<b[c]){b[c]=sS
 af[c]=e
-iT(c,sS)}}}
+iN(c,sS)}}}
 return{d:b,prev:af,end:-1}}}
-const iZ=(ed,u9)=>{const ts=new Map()
+const i_=(ed,u9)=>{const ts=new Map()
 return(...F)=>{const t=F.join('|')
 let r=ts.get(t)
 if(r)ts.delete(t)
@@ -145,8 +145,8 @@ else r=u9(...F)
 ts.set(t,r)
 if(ts.size>ed)ts.delete(ts.keys().next().value)
 return r}}
-S2.grid=iZ(3,(x,p)=>new S2.Grid(x,p))
-S2.symmetry=iZ(3,(x,p,F)=>new S2.Symmetry(S2.grid(x,p),F))
+S2.grid=i_(3,(x,p)=>new S2.Grid(x,p))
+S2.symmetry=i_(3,(x,p,F)=>new S2.Symmetry(S2.grid(x,p),F))
 const t7=(t)=>([J,r])=>{for(let e=0;e<t;e++)[J,r]=[(J-3*r)/2,(J+r)/2]
 return[J,r]}
 const aG=([J,r])=>[-J,r]
@@ -189,12 +189,12 @@ let n=0
 for(const q of this.img)n+=f[q[e]]
 y[e]=n/this.order}
 return y}}
-S2.noise=function(e4,A,tU,ti,aa,ix=4,tV=0.5){return hr(e4.w,e4.h,A.key,tU,ti,aa,ix,tV)}
-const hr=iZ(24,(uK,uB,F,tU,ti,aa,ix,tV)=>{const A=S2.symmetry(uK,uB,F)
+S2.noise=function(e4,A,tU,ti,aa,ij=4,tV=0.5){return hr(e4.w,e4.h,A.key,tU,ti,aa,ij,tV)}
+const hr=i_(24,(uK,uB,F,tU,ti,aa,ij,tV)=>{const A=S2.symmetry(uK,uB,F)
 const{w:x,h:p,n:h}=A.grid
 const y=new Float64Array(h)
 let cI=1
-for(let U=0;U<ix;U++){const eo=aa/2**U
+for(let U=0;U<ij;U++){const eo=aa/2**U
 if(eo<2)break
 const ng=Math.max(1,Math.round(x/eo))
 const ae=Math.max(1,Math.round((p*0.866)/eo))
@@ -202,10 +202,10 @@ const oL=new Float64Array(ng*ae)
 for(let e=0;e<oL.length;e++)oL[e]=S2.hash(tU,ti*31+U,e)*2-1
 const dc=(v)=>v*v*v*(v*(v*6-15)+10)
 for(let O=0;O<p;O++){const i7=(O/p)*ae
-const tN=Math.floor(i7)
-const dT=dc(i7-tN)
-const l0=(tN%ae)*ng
-const l1=((tN+1)%ae)*ng
+const tA=Math.floor(i7)
+const dT=dc(i7-tA)
+const l0=(tA%ae)*ng
+const l1=((tA+1)%ae)*ng
 for(let k=0;k<x;k++){const i6=((k+(O&1)/2)/x)*ng
 const t0=Math.floor(i6)
 const rP=dc(i6-t0)
@@ -216,8 +216,8 @@ const uh=oL[l1+m]*(1-rP)+oL[l1+l]*rP
 y[O*x+k]+=cI*(top*(1-dT)+uh*dT)}}
 cI*=tV}
 return A.average(y)})
-S2.rankedNoise=iZ(24,(x,p,F,tU,ti,aa,ix,tV)=>{const A=S2.symmetry(x,p,F)
-const f=S2.noise(A.grid,A,tU,ti,aa,ix,tV)
+S2.rankedNoise=i_(24,(x,p,F,tU,ti,aa,ij,tV)=>{const A=S2.symmetry(x,p,F)
+const f=S2.noise(A.grid,A,tU,ti,aa,ij,tV)
 return S2.rank(f,A.hex&&ti===1?(e)=>A.inside[e]:null)})
 S2.rank=function(f,og){let q=0
 const dR=new Float64Array(f.length)
@@ -231,65 +231,65 @@ if(hW[t]<r)ex=t+1
 else er=t}
 return Math.min(1,ex/h)})}
 const ii=(S2.TEX={})
-const eS=(R,S,nE,tA,hO=true)=>(ii[R]={id:R,kind:S,names:nE,colors:tA,rttr:hO})
-eS(0x00,'meadow',['Savanne','Dunkle Steppe','Taiga'],['#6f9a2a','#5a4a3c','#8f99ab'])
-eS(0x08,'meadow',['Wiese 1','Weide 1','Taiga/Tundra'],['#4f8420','#74583a','#9fb0b4'])
-eS(0x09,'meadow',['Wiese 2','Weide 2','Tundra 1'],['#5b9026','#7d6040','#a9b5a8'])
-eS(0x0a,'meadow',['Wiese 3','Weide 3','Tundra 2'],['#467a1b','#6b5236','#8fa39c'])
-eS(0x0e,'meadow',['Steppe','Helle Steppe','Tundra 3'],['#94ac4a','#94754c','#b9bfa6'])
-eS(0x0f,'meadow',['Blumenwiese','Blumenweide','Tundra 4'],['#6a9a3e','#87603f','#a3a8bd'])
-eS(0x12,'alp',['Bergwiese','Alpweide','Schnee'],['#8c9458','#806b58','#e4eaf2'])
-eS(0x22,'alp',['Bebaubarer Berg','Bebaubarer Berg','Bebaubarer Berg'],['#a08a62','#6e6470','#7d8494'])
-eS(0x04,'arid',['Wüste','Ödland','Eis'],['#cdb182','#a08a7a','#9cc4dc'])
-eS(0x03,'swamp',['Sumpf','Lavaboden','Treibeis'],['#4d6b3f','#6a2f22','#5c86a8'])
-eS(0x01,'mine',['Berg 1','Berg 1','Berg 1'],['#937c5a','#5f5560','#6b7182'])
-eS(0x0b,'mine',['Berg 2','Berg 2','Berg 2'],['#8b7352','#584e5a','#626879'])
-eS(0x0c,'mine',['Berg 3','Berg 3','Berg 3'],['#83704f','#665a5e','#747a8a'])
-eS(0x0d,'mine',['Berg 4','Berg 4','Berg 4'],['#7a6648','#50474f','#5a6070'])
-eS(0x02,'block',['Schnee','Lavagestein','Packeis'],['#eef2f4','#8a2f1c','#c4dbe8'])
-eS(0x10,'block',['Lava','Lava','Lava'],['#c8421c','#d8501c','#c8421c'])
-eS(0x13,'swamp',['Riff','Moor mit Riff','Riff'],['#1d3f7c','#33402c','#22406a'])
-const e_=(...m)=>(eS(...m).old=true)
+const eC=(R,S,nE,tO,hO=true)=>(ii[R]={id:R,kind:S,names:nE,colors:tO,rttr:hO})
+eC(0x00,'meadow',['Savanne','Dunkle Steppe','Taiga'],['#6f9a2a','#5a4a3c','#8f99ab'])
+eC(0x08,'meadow',['Wiese 1','Weide 1','Taiga/Tundra'],['#4f8420','#74583a','#9fb0b4'])
+eC(0x09,'meadow',['Wiese 2','Weide 2','Tundra 1'],['#5b9026','#7d6040','#a9b5a8'])
+eC(0x0a,'meadow',['Wiese 3','Weide 3','Tundra 2'],['#467a1b','#6b5236','#8fa39c'])
+eC(0x0e,'meadow',['Steppe','Helle Steppe','Tundra 3'],['#94ac4a','#94754c','#b9bfa6'])
+eC(0x0f,'meadow',['Blumenwiese','Blumenweide','Tundra 4'],['#6a9a3e','#87603f','#a3a8bd'])
+eC(0x12,'alp',['Bergwiese','Alpweide','Schnee'],['#8c9458','#806b58','#e4eaf2'])
+eC(0x22,'alp',['Bebaubarer Berg','Bebaubarer Berg','Bebaubarer Berg'],['#a08a62','#6e6470','#7d8494'])
+eC(0x04,'arid',['Wüste','Ödland','Eis'],['#cdb182','#a08a7a','#9cc4dc'])
+eC(0x03,'swamp',['Sumpf','Lavaboden','Treibeis'],['#4d6b3f','#6a2f22','#5c86a8'])
+eC(0x01,'mine',['Berg 1','Berg 1','Berg 1'],['#937c5a','#5f5560','#6b7182'])
+eC(0x0b,'mine',['Berg 2','Berg 2','Berg 2'],['#8b7352','#584e5a','#626879'])
+eC(0x0c,'mine',['Berg 3','Berg 3','Berg 3'],['#83704f','#665a5e','#747a8a'])
+eC(0x0d,'mine',['Berg 4','Berg 4','Berg 4'],['#7a6648','#50474f','#5a6070'])
+eC(0x02,'block',['Schnee','Lavagestein','Packeis'],['#eef2f4','#8a2f1c','#c4dbe8'])
+eC(0x10,'block',['Lava','Lava','Lava'],['#c8421c','#d8501c','#c8421c'])
+eC(0x13,'swamp',['Riff','Moor mit Riff','Riff'],['#1d3f7c','#33402c','#22406a'])
+const e_=(...m)=>(eC(...m).old=true)
 e_(0x07,'arid',['Wüste 2','Ödland 2','Eis 2'],['#c7aa7a','#998474','#94bdd6'])
 e_(0x11,'block',['Lava','Lava','Lava'],['#c8421c','#d8501c','#c8421c'])
 for(const e of[0x14,0x15,0x16])e_(e,'block',['Lava','Lava','Lava'],['#c8421c','#d8501c','#c8421c'])
-eS(0x05,'water',['Wasser','Moor','Wasser'],['#2a58a0','#455238','#31578c'])
-eS(0x06,'river',['Flachwasser','Flaches Moor','Flachwasser'],['#4a82c4','#5d6c4a','#5480b4'])
-for(const e of[0x25,0x2f,0x36])eS(e,'alp',Array(3).fill(`Berg 1 bebaubar (0x${e.toString(16)})`),['#a5906c','#73686f','#818899'],false)
-for(const e of[0x30,0x37,0x38])eS(e,'alp',Array(3).fill(`Berg 2 bebaubar (0x${e.toString(16)})`),['#9b8560','#6b6068','#7a8192'],false)
+eC(0x05,'water',['Wasser','Moor','Wasser'],['#2a58a0','#455238','#31578c'])
+eC(0x06,'river',['Flachwasser','Flaches Moor','Flachwasser'],['#4a82c4','#5d6c4a','#5480b4'])
+for(const e of[0x25,0x2f,0x36])eC(e,'alp',Array(3).fill(`Berg 1 bebaubar (0x${e.toString(16)})`),['#a5906c','#73686f','#818899'],false)
+for(const e of[0x30,0x37,0x38])eC(e,'alp',Array(3).fill(`Berg 2 bebaubar (0x${e.toString(16)})`),['#9b8560','#6b6068','#7a8192'],false)
 for(const e of[0x17,0x19,0x1a,0x1c,0x1e,0x2a,0x2c,0x31,0x35,0x3c,0x3f])
-eS(e,'alp',Array(3).fill(`Berg 1 mit Schneerand (0x${e.toString(16)})`),['#b3a68e','#84666a','#9aa3b4'],false)
-for(const e of[0x1b,0x1d,0x29,0x32])eS(e,'alp',Array(3).fill(`Berg 2 mit Schneerand (0x${e.toString(16)})`),['#a99a80','#7a5d62','#8f98aa'],false)
+eC(e,'alp',Array(3).fill(`Berg 1 mit Schneerand (0x${e.toString(16)})`),['#b3a68e','#84666a','#9aa3b4'],false)
+for(const e of[0x1b,0x1d,0x29,0x32])eC(e,'alp',Array(3).fill(`Berg 2 mit Schneerand (0x${e.toString(16)})`),['#a99a80','#7a5d62','#8f98aa'],false)
 S2.KIND_INFO={meadow:'Gebäude, Straßen, Felder und Brunnen',alp:'Gebäude und Straßen, keine Felder',arid:'nur Straßen und Fahnen',swamp:'nicht begehbar, Rand nutzbar',mine:'nur Bergwerke und Straßen',block:'unpassierbar, auch der Rand',water:'Schiffe und Fische',river:'sieht aus wie Wasser, ist aber bebaubar',}
 S2.LANDSCAPES=['Grünland','Ödland','Winterwelt']
 const n3=(S2.KIND=new Array(64).fill('block'))
 for(const t in ii)n3[t]=ii[t].kind
 const nn=Uint8Array.from(n3,(t)=>({water:1,swamp:1,block:2,arid:4,mine:8,alp:16,meadow:32})[t]||0)
-S2.around=function(u,ep,eT,e){const V=u.nb
+S2.around=function(u,em,eT,e){const V=u.nb
 const C=V[e*6]
 const aQ=V[e*6+1]
 const _=V[e*6+2]
-return[ep[aQ]&63,eT[aQ]&63,ep[_]&63,eT[C]&63,ep[e]&63,eT[e]&63]}
-S2.flagsAround=function(u,ep,eT,e){const{nb:V}=u
+return[em[aQ]&63,eT[aQ]&63,em[_]&63,eT[C]&63,em[e]&63,eT[e]&63]}
+S2.flagsAround=function(u,em,eT,e){const{nb:V}=u
 const aQ=V[e*6+1]
-const m=nn[ep[e]&63]
+const m=nn[em[e]&63]
 const l=nn[eT[e]&63]
-const s=nn[ep[aQ]&63]
+const s=nn[em[aQ]&63]
 const b=nn[eT[aQ]&63]
-const N=nn[ep[V[e*6+2]]&63]
+const N=nn[em[V[e*6+2]]&63]
 const f=nn[eT[V[e*6]]&63]
 return m|l|s|b|N|f|((m&l&s&b&N&f)<<8)}
 const tP=(S2.BQ={FLAG:1,HUT:2,HOUSE:3,CASTLE:4,MINE:5,OCC:8,TREE:0x68,NONE:0x78})
 S2.isCastle=(r)=>r===4||r===12
 S2.isBuild=(r)=>(r&0xf0)===0&&(r&7)>=2&&(r&7)<=4
 S2.isMine=(r)=>r===5||r===13
-S2.buildSites=function(a){const{g:u,t1:ep,t2:eT,objT:e6,h:p}=a
+S2.buildSites=function(a){const{g:u,t1:em,t2:eT,objT:e6,h:p}=a
 const y=new Uint8Array(u.n)
 const V=u.nb
 const al=(e)=>(e6[e]&0xfc)===0xc4
 const ac=(e)=>(e6[e]&0xfc)===0xcc
-const iI=[]
-for(let e=0;e<u.n;e++){const ew=S2.flagsAround(u,ep,eT,e)
+const iR=[]
+for(let e=0;e<u.n;e++){const ew=S2.flagsAround(u,em,eT,e)
 const ir=ew&255
 const aD=ew>>8
 const te=ir&2
@@ -310,7 +310,7 @@ if(o7||ua||l5){y[e]=tP.OCC|tP.FLAG
 continue
 }
 const td=np(4)
-const cG=(nn[ep[V[td*6+2]]&63]|nn[eT[V[td*6]]&63]|nn[ep[td]&63]|nn[eT[td]&63])&2
+const cG=(nn[em[V[td*6+2]]&63]|nn[eT[V[td*6]]&63]|nn[em[td]&63]|nn[eT[td]&63])&2
 if(nz){const nf=!(aD&8)||p[td]-p[e]>3||cG||al(td)
 y[e]=tP.OCC|(nf?tP.FLAG:tP.MINE)
 continue
@@ -327,14 +327,14 @@ continue
 let dE=false
 for(let t=0;t<6;t++)if(al(np(t)))dE=true
 if(dE){y[e]=sC|tP.FLAG
-iI.push(e)
+iR.push(e)
 continue
 }
 let o1=false
 for(let t=0;t<6&&!o1;t++){const c=V[e*6+t]*6
 if(Math.abs(p[e]-p[V[c+t]])>2||Math.abs(p[e]-p[V[c+((t+1)%6)]])>2)o1=true}
 y[e]=sC|(o1?tP.HUT:tP.CASTLE)}
-a.hutByTree=iI
+a.hutByTree=iR
 return y}
 S2.GameMap=class{constructor(x,p){const u=(this.g=S2.grid(x,p))
 const aw=()=>new Uint8Array(u.n)
@@ -355,14 +355,14 @@ this.author=''
 this.landscape=0}
 setTree(e,R,eE=0){this.objT[e]=0xc4+(R>>2)
 this.objI[e]=0x30+((R&3)<<6)+(eE&7)}
-setGranite(e,tT,g){this.objT[e]=0xcc+(tT&1)
+setGranite(e,tN,g){this.objT[e]=0xcc+(tN&1)
 this.objI[e]=ej(g,1,6)}
 isTree(e){return(this.objT[e]&0xfc)===0xc4}
 isRock(e){return(this.objT[e]&0xfc)===0xcc}
-isSea(e){const{t1:ep,t2:eT}=this
+isSea(e){const{t1:em,t2:eT}=this
 const{nb:V}=this.g
 const aQ=V[e*6+1]
-return(ep[e]&63)===5&&(eT[e]&63)===5&&(ep[aQ]&63)===5&&(eT[aQ]&63)===5&&(ep[V[e*6+2]]&63)===5&&(eT[V[e*6]]&63)===5}
+return(em[e]&63)===5&&(eT[e]&63)===5&&(em[aQ]&63)===5&&(eT[aQ]&63)===5&&(em[V[e*6+2]]&63)===5&&(eT[V[e*6]]&63)===5}
 walkable(e){const ew=S2.flagsAround(this.g,this.t1,this.t2,e)
 return!(ew&2)&&!(ew&0x100)}
 light(e){const{h:p,g:u}=this
@@ -383,10 +383,10 @@ o5.delete(-1)
 if(!o5.size&&Q.list.length)o5.add(Q.list.reduce((m,l)=>(l.size>m.size?l:m)).id)
 this.regions=[]
 this.region.fill(254)
-const dM=(aO,og,tT)=>{const lu=new Map()
-const aX={type:tT,first:-1,size:0}
+const dM=(aO,og,tN)=>{const lu=new Map()
+const aX={type:tN,first:-1,size:0}
 for(const s of[...aO.list].sort((m,l)=>l.size-m.size)){if(og.has(s.id)&&this.regions.length<246){lu.set(s.id,this.regions.length)
-this.regions.push({type:tT,first:s.first,size:s.size})}else{if(aX.first<0)aX.first=s.first
+this.regions.push({type:tN,first:s.first,size:s.size})}else{if(aX.first<0)aX.first=s.first
 aX.size+=s.size}}
 return{comp:aO,idx:lu,rest:aX}}
 const nd=[dM(Q,o5,1),dM(nZ,dI,2)]
@@ -400,15 +400,15 @@ const n6=[]
 for(let e=0;e<h;e++)if(this.animal[e])n6.push(e)
 const Z=new Uint8Array(0x930+14*(16+h)+n6.length*5+1)
 const r=new DataView(Z.buffer)
-const K=(E,ed,n)=>{const l=S2.cp437(n)
+const X=(E,ed,n)=>{const l=S2.cp437(n)
 Z.set(l.subarray(0,ed),E)}
-K(0,10,'WORLD_V1.0')
-K(10,19,this.name)
+X(0,10,'WORLD_V1.0')
+X(10,19,this.name)
 r.setUint16(30,x,true)
 r.setUint16(32,p,true)
 Z[34]=this.landscape
 Z[35]=this.hq.length
-K(36,19,this.author)
+X(36,19,this.author)
 for(let o=0;o<7;o++){const e=this.hq[o]
 r.setUint16(56+o*2,e===undefined?0xffff:e%x,true)
 r.setUint16(70+o*2,e===undefined?0xffff:(e/x)|0,true)}
@@ -421,15 +421,15 @@ r.setUint16(0x926,0x2711,true)
 r.setUint16(0x92c,x,true)
 r.setUint16(0x92e,p,true)
 const cr=new Uint8Array(h)
-const ep=this.t1.slice()
-for(const e of this.harbors)ep[e]|=0x40
-const tq=this.objI.slice()
+const em=this.t1.slice()
+for(const e of this.harbors)em[e]|=0x40
+const tz=this.objI.slice()
 const e6=this.objT.slice()
 this.hq.forEach((e,o)=>{e6[e]=0x80
-tq[e]=o})
+tz[e]=o})
 const t2=new Uint8Array(h)
 for(let e=0;e<h;e++)t2[e]=this.light(e)
-const ud=[this.h,ep,this.t2,cr,tq,e6,this.animal,cr,this.bq,new Uint8Array(h).fill(7),cr,this.res,t2,this.region]
+const ud=[this.h,em,this.t2,cr,tz,e6,this.animal,cr,this.bq,new Uint8Array(h).fill(7),cr,this.res,t2,this.region]
 ud.forEach((l,t)=>{const E=0x930+t*(16+h)
 r.setUint16(E,0x2710,true)
 r.setUint16(E+6,x,true)
@@ -487,15 +487,15 @@ if(nV!==h||E+h>Z.length)nf('Die Kartendatei ist unvollständig oder beschädigt.
 ot.push(Z.slice(E,E+h))
 E+=h}
 const a=new S2.GameMap(x,p)
-const[ey,ep,eT,,tq,e6,r5,,,,,tL]=ot
-Object.assign(a,{h:ey,t1:ep,t2:eT,objI:tq,objT:e6,animal:r5,res:tL,landscape:Z[34],name:c6(Z.subarray(10,30)),author:c6(Z.subarray(36,56))})
+const[ey,em,eT,,tz,e6,r5,,,,,tL]=ot
+Object.assign(a,{h:ey,t1:em,t2:eT,objI:tz,objT:e6,animal:r5,res:tL,landscape:Z[34],name:c6(Z.subarray(10,30)),author:c6(Z.subarray(36,56))})
 const Y=[]
-for(let e=0;e<h;e++){if(ep[e]&0x40)a.harbors.push(e)
-ep[e]&=63
+for(let e=0;e<h;e++){if(em[e]&0x40)a.harbors.push(e)
+em[e]&=63
 eT[e]&=63
 const v=e6[e]
-if(v===0x80&&tq[e]<8)Y[tq[e]]=e
-if(!((v>=0xc4&&v<=0xc6)||v===0xc8||v===0xc9||v===0xcc||v===0xcd))e6[e]=tq[e]=0
+if(v===0x80&&tz[e]<8)Y[tz[e]]=e
+if(!((v>=0xc4&&v<=0xc6)||v===0xc8||v===0xc9||v===0xcc||v===0xcd))e6[e]=tz[e]=0
 if(r5[e]>6)r5[e]=0
 if(tL[e]>=0x80)tL[e]=tL[e]>0x80&&tL[e]<0x90?0x87:0}
 a.hq=Y.filter((e)=>e!==undefined)
@@ -522,17 +522,17 @@ E+=5
 n6++}
 if(E!==Z.length-1)eZ('Überzählige Daten')
 const Y=[]
-const[,ep,eT,,tq,e6,,,,,,tL]=ot
+const[,em,eT,,tz,e6,,,,,,tL]=ot
 const nx=(v)=>ii[v]&&ii[v].rttr
-for(let e=0;e<h;e++){if(!nx(ep[e]&63)||!nx(eT[e]&63))eZ(`Textur an Knoten ${e} kennt RTTR nicht`)
-if(e6[e]===0x80)Y[tq[e]]=e
-else if(e6[e]>=0xc4&&e6[e]<=0xc6){if((tq[e]&0x3f)<0x30||(tq[e]&0x3f)>0x3d)eZ(`Baum an Knoten ${e}`)}else if(e6[e]===0xcc||e6[e]===0xcd){if(tq[e]<1||tq[e]>6)eZ(`Granit an Knoten ${e}`)}else if(e6[e]===0xc8){if(tq[e]>0x35)eZ(`Objekt an Knoten ${e}`)}else if(e6[e])eZ(`Objekttyp an Knoten ${e}`)
+for(let e=0;e<h;e++){if(!nx(em[e]&63)||!nx(eT[e]&63))eZ(`Textur an Knoten ${e} kennt RTTR nicht`)
+if(e6[e]===0x80)Y[tz[e]]=e
+else if(e6[e]>=0xc4&&e6[e]<=0xc6){if((tz[e]&0x3f)<0x30||(tz[e]&0x3f)>0x3d)eZ(`Baum an Knoten ${e}`)}else if(e6[e]===0xcc||e6[e]===0xcd){if(tz[e]<1||tz[e]>6)eZ(`Granit an Knoten ${e}`)}else if(e6[e]===0xc8){if(tz[e]>0x35)eZ(`Objekt an Knoten ${e}`)}else if(e6[e])eZ(`Objekttyp an Knoten ${e}`)
 const d=tL[e]
 if(d&&d!==0x21&&d!==0x87&&!(d>0x40&&d<0x60&&d&7))eZ(`Rohstoff an Knoten ${e}`)}
-const tp=Z[35]
-if(tp<1||tp>8)eZ('Spielerzahl')
-for(let o=0;o<tp;o++)if(Y[o]===undefined)eZ(`Spieler ${o+1} hat keinen Startplatz`)
-return{w:x,h:p,players:tp,hq:Y,layers:ot,animals:n6,landscape:Z[34]}}})
+const tf=Z[35]
+if(tf<1||tf>8)eZ('Spielerzahl')
+for(let o=0;o<tf;o++)if(Y[o]===undefined)eZ(`Spieler ${o+1} hat keinen Startplatz`)
+return{w:x,h:p,players:tf,hq:Y,layers:ot,animals:n6,landscape:Z[34]}}})
 S2_PARTS.at(-1)()
 </script> <script>
 'use strict';(()=>{const io='s2-sprache'
@@ -540,26 +540,26 @@ const dJ=[['Kartengenerator für Siedler II und RTTR','Map generator for The Set
 const si=new Map()
 const sH=[]
 const uL=(n)=>n.replace(/[.*+?^$()|[\]\\]/g,'\\$&')
-for(const[i$,nM]of dJ){if(i$.includes('{}'))sH.push({re:new RegExp('^'+i$.split('{}').map(uL).join('(.+?)')+'$','s'),en:nM,literal:i$.replace(/\{\}/g,'').length})
-else si.set(i$,nM)}
+for(const[i0,nM]of dJ){if(i0.includes('{}'))sH.push({re:new RegExp('^'+i0.split('{}').map(uL).join('(.+?)')+'$','s'),en:nM,literal:i0.replace(/\{\}/g,'').length})
+else si.set(i0,nM)}
 sH.sort((m,l)=>l.literal-m.literal)
 const cb=/^[\d.,\s%×+−\-–:/hmins]*\d[\d.,\s%×+−\-–:/hmins]*$/
 const oM=(n)=>n.replace(/\d+(?:[.,]\d+)+/g,(q)=>{if(/^\d{1,3}(\.\d{3})+$/.test(q))return q.replace(/\./g,',')
 if(/^\d+,\d+$/.test(q))return q.replace(',','.')
 return q})
 const is=new Map()
-function aL(K,aI=0){if(si.has(K))return si.get(K)
-if(cb.test(K))return oM(K)
-if(aI>4)return K
-if(K.includes(', ')){const oz=K.split(', ')
+function aL(X,aI=0){if(si.has(X))return si.get(X)
+if(cb.test(X))return oM(X)
+if(aI>4)return X
+if(X.includes(', ')){const oz=X.split(', ')
 const y=oz.map((l)=>aL(l,aI+1))
 if(y.every((N,e)=>N!==oz[e]||cb.test(oz[e])))return y.join(', ')}
-for(const o of sH){const q=o.re.exec(K)
+for(const o of sH){const q=o.re.exec(X)
 if(!q||q.slice(1).some((r)=>/[.!?]\s+[A-ZÄÖÜ„(]/.test(r)))continue
 const nd=q.slice(1).map((r)=>aL(r,aI+1))
 let t=0
-return o.en.replace(/\{(\d*)\}/g,(tb,h)=>nd[h?h-1:t++]??'')}
-for(const hL of[/(\s·\s)/,/(?<=[.!?])(\s+)(?=[A-ZÄÖÜ„(])/,/(,\s)/]){const oz=K.split(hL)
+return o.en.replace(/\{(\d*)\}/g,(tv,h)=>nd[h?h-1:t++]??'')}
+for(const hL of[/(\s·\s)/,/(?<=[.!?])(\s+)(?=[A-ZÄÖÜ„(])/,/(,\s)/]){const oz=X.split(hL)
 if(oz.length<2)continue
 let eb=false
 const y=oz.map((l,e)=>{if(e%2)return l
@@ -567,21 +567,21 @@ const N=aL(l,aI+1)
 if(N!==l)eb=true
 return N})
 if(eb)return y.join('')}
-const aF=/^(\d[\d.,]*) (.+)$/.exec(K)
+const aF=/^(\d[\d.,]*) (.+)$/.exec(X)
 if(aF){const aX=aL(aF[2],aI+1)
 if(aX!==aF[2])return oM(aF[1])+' '+aX.charAt(0).toLowerCase()+aX.slice(1)}
-const n_=/^(.+?) (\d[\d.,]*)$/.exec(K)
+const n_=/^(.+?) (\d[\d.,]*)$/.exec(X)
 if(n_){const ni=aL(n_[1],aI+1)
 if(ni!==n_[1])return ni+' '+oM(n_[2])}
-const aW=/^([^:]{1,30}): (.+)$/.exec(K)
+const aW=/^([^:]{1,30}): (.+)$/.exec(X)
 if(aW){const ni=aL(aW[1],aI+1)
 if(ni!==aW[1])return ni+': '+aL(aW[2],aI+1)}
-return K}
-S2.t=(K)=>{if(S2.lang!=='en'||typeof K!=='string')return K
-const aF=K.match(/^\s*/)[0]
-const n_=K.match(/\s*$/)[0]
-const na=K.trim()
-if(!na||!/[A-Za-zÄÖÜäöüß]/.test(na)&&!/\d[.,]\d/.test(na))return K
+return X}
+S2.t=(X)=>{if(S2.lang!=='en'||typeof X!=='string')return X
+const aF=X.match(/^\s*/)[0]
+const n_=X.match(/\s*$/)[0]
+const na=X.trim()
+if(!na||!/[A-Za-zÄÖÜäöüß]/.test(na)&&!/\d[.,]\d/.test(na))return X
 if(!is.has(na)){if(is.size>5000)is.clear()
 is.set(na,aL(na))}
 return aF+is.get(na)+n_}
@@ -658,7 +658,7 @@ else o0()})()
 </script> <script>
 S2_PARTS.push(function(){'use strict';(()=>{const{clamp:ej}=S2
 S2.PHOTO_DEFAULTS={pMode:'colors',pZoom:100,pX:0,pY:0,pDetail:70,pTrust:70,pBack:false,pFill:false,pInvert:false,pLevel:50}
-const sz=Float32Array.from({length:256},(tb,t)=>(t>10?((t/255+0.055)/1.055)**2.4:t/255/12.92))
+const sz=Float32Array.from({length:256},(tv,t)=>(t>10?((t/255+0.055)/1.055)**2.4:t/255/12.92))
 const sx=(d,u,l)=>{d=sz[d]
 u=sz[u]
 l=sz[l]
@@ -676,37 +676,37 @@ if(b<aN){aN=b
 P=t}}})
 return P}
 let eg=null
-const h4=()=>(eg??=Uint8Array.from({length:4096},(tb,t)=>h3(sx((t>>8)*17,((t>>4)&15)*17,(t&15)*17))))
+const h4=()=>(eg??=Uint8Array.from({length:4096},(tv,t)=>h3(sx((t>>8)*17,((t>>4)&15)*17,(t&15)*17))))
 let nx=null
-function db({id:R,w:x,h:p,data:tO}){if(nx?.id===R)return nx
+function db({id:R,w:x,h:p,data:tI}){if(nx?.id===R)return nx
 const h=x*p
 const t2=new Float32Array(h)
-const tT=new Uint8Array(h)
+const tN=new Uint8Array(h)
 const a7=new Uint8Array(h)
 const eU=new Float32Array(h)
 const a=h4()
 let ls=0
-const iX=new Map()
-const tA=new Float32Array(h*3)
-for(let e=0;e<h;e++){const d=tO[e*4]
-const u=tO[e*4+1]
-const l=tO[e*4+2]
+const iJ=new Map()
+const tO=new Float32Array(h*3)
+for(let e=0;e<h;e++){const d=tI[e*4]
+const u=tI[e*4+1]
+const l=tI[e*4+2]
 const s=sx(d,u,l)
-tA.set(s,e*3)
+tO.set(s,e*3)
 t2[e]=s[0]
-tT[e]=a[(Math.round(d/17)<<8)|(Math.round(u/17)<<4)|Math.round(l/17)]
-if(tO[e*4+3]<128){a7[e]=1
+tN[e]=a[(Math.round(d/17)<<8)|(Math.round(u/17)<<4)|Math.round(l/17)]
+if(tI[e*4+3]<128){a7[e]=1
 ls++
 continue
 }
 const k=e%x
 if(k===0||k===x-1||e<x||e>=h-x){const F=((d>>5)<<6)|((u>>5)<<3)|(l>>5)
-if(!iX.has(F))iX.set(F,[])
-iX.get(F).push(e)}}
-const top=[...iX.values()].sort((m,l)=>l.length-m.length)[0]||[]
-const ul=[0,1,2].map((t)=>top.reduce((n,e)=>n+tA[e*3+t],0)/Math.max(1,top.length))
+if(!iJ.has(F))iJ.set(F,[])
+iJ.get(F).push(e)}}
+const top=[...iJ.values()].sort((m,l)=>l.length-m.length)[0]||[]
+const ul=[0,1,2].map((t)=>top.reduce((n,e)=>n+tO[e*3+t],0)/Math.max(1,top.length))
 let ed=0.01
-for(let e=0;e<h;e++)ed=Math.max(ed,(eU[e]=a7[e]?0:ss(ul,tA.subarray(e*3,e*3+3))))
+for(let e=0;e<h;e++)ed=Math.max(ed,(eU[e]=a7[e]?0:ss(ul,tO.subarray(e*3,e*3+3))))
 const rt=new Float64Array(64)
 for(let e=0;e<h;e++)if(!a7[e])rt[Math.min(63,Math.floor((eU[e]/ed)*64))]++
 let tc=0
@@ -722,7 +722,7 @@ const r=ob*(eB-ob)*(sK/ob-(tc-sK)/(eB-ob))**2
 if(r>aA){aA=r
 iu=t+1}}
 const oD=ej((iu/64)*ed*0.7,0.05,0.35)
-return(nx={id:R,w:x,h:p,n:h,light:t2,type:tT,clear:a7,diff:eU,limit:oD,alpha:ls>h*0.02,colors:tA,masks:new Map()})}
+return(nx={id:R,w:x,h:p,n:h,light:t2,type:tN,clear:a7,diff:eU,limit:oD,alpha:ls>h*0.02,colors:tO,masks:new Map()})}
 function cD(n,tK){if(!n.masks.has(tK)){const{w:x,h:p,n:h}=n
 const oD=n.limit*2**((50-tK)/25)
 const y=new Uint8Array(h)
@@ -743,18 +743,18 @@ if(e<h-x)a_(e+x)}
 if(n.masks.size>8)n.masks.clear()
 n.masks.set(tK,y)}
 return n.masks.get(tK)}
-S2.photoAdvice=function(X){const n=db(X)
+S2.photoAdvice=function(K){const n=db(K)
 const{w:x,h:p,n:h}=n
 const I=[x,p,-1,-1]
 const tX=cD(n,50)
-let iO=0
+let iI=0
 let l3=0
 const ee=[0,0,0]
 const eF=new Float64Array(6)
 const nc=[0,0,0]
 for(let e=0;e<h;e++){const k=e%x
 if(k===0||k===x-1||e<x||e>=h-x){l3++
-if(tX[e]===1)iO++}
+if(tX[e]===1)iI++}
 ee[tX[e]]++
 if(tX[e])continue
 const O=(e/x)|0
@@ -764,39 +764,39 @@ I[2]=Math.max(I[2],k)
 I[3]=Math.max(I[3],O)
 eF[n.type[e]]++
 for(let t=0;t<3;t++)nc[t]+=n.colors[e*3+t]}
-const iw=Math.max(1,ee[0])
-for(let t=0;t<3;t++)nc[t]/=iw
+const ik=Math.max(1,ee[0])
+for(let t=0;t<3;t++)nc[t]/=ik
 let oy=0
 for(let e=0;e<h;e++)if(!tX[e])oy+=ss(n.colors.subarray(e*3,e*3+3),nc)
-const oC=n.alpha||iO>l3*0.6
-const Q=(eF[cy]+eF[cd])/iw
-const ho=Q+eF[r0]/iw
+const oC=n.alpha||iI>l3*0.6
+const Q=(eF[cy]+eF[cd])/ik
+const ho=Q+eF[r0]/ik
 const nj=ee[2]>ee[0]*2
-let iq
-if(oC&&ee[0]>h*0.01)iq=!nj&&oy/iw>0.12&&Q>0.25?'colors':'shape'
-else iq=ho>0.4&&Q>0.08?'colors':'light'
-return{pMode:iq,pBack:oC&&iq!=='shape',pFill:nj,box:oC&&I[2]>I[0]&&I[3]>I[1]?I:[0,0,x-1,p-1],framed:oC,snow:iq==='colors'&&eF[r_]>iw*0.4}}
-S2.photoField=function(X,i,u,A,nW){const o={...S2.PHOTO_DEFAULTS,...X}
+let iz
+if(oC&&ee[0]>h*0.01)iz=!nj&&oy/ik>0.12&&Q>0.25?'colors':'shape'
+else iz=ho>0.4&&Q>0.08?'colors':'light'
+return{pMode:iz,pBack:oC&&iz!=='shape',pFill:nj,box:oC&&I[2]>I[0]&&I[3]>I[1]?I:[0,0,x-1,p-1],framed:oC,snow:iz==='colors'&&eF[r_]>ik*0.4}}
+S2.photoField=function(K,i,u,A,nW){const o={...S2.PHOTO_DEFAULTS,...K}
 const n=db(o)
 const{w:x,h:p}=n
 const{n:h}=u
 const{pMode:t4}=o
 const tX=t4==='shape'||o.pBack?cD(n,t4==='shape'?o.pLevel:50):null
-const ib=1-o.pTrust/100
+const iv=1-o.pTrust/100
 const tD=i.sea/100
 const ns=1-i.mountain/100
-const iz=1-(i.mountain/100)*(i.peak/100)
+const iE=1-(i.mountain/100)*(i.peak/100)
 const tl=u.w
 const n1=u.h*0.866
-const eR=Math.min(tl/x,n1/p)*(o.pZoom/100)
+const eS=Math.min(tl/x,n1/p)*(o.pZoom/100)
 const ng=x/2-(o.pX/100)*(x/2)
 const ae=p/2-(o.pY/100)*(p/2)
-const t=ej(Math.ceil(1/eR),1,4)
+const t=ej(Math.ceil(1/eS),1,4)
 const ct=(e,hX,oE)=>{const O=(e/u.w)|0
 const az=(e%u.w)+(O&1)/2
 for(let m=0;m<t;m++)
-for(let l=0;l<t;l++){let J=Math.floor(ng+(az+(m+0.5)/t-tl/2)/eR)
-let r=Math.floor(ae+((O+(l+0.5)/t)*0.866-n1/2)/eR)
+for(let l=0;l<t;l++){let J=Math.floor(ng+(az+(m+0.5)/t-tl/2)/eS)
+let r=Math.floor(ae+((O+(l+0.5)/t)*0.866-n1/2)/eS)
 if(J<0||r<0||J>=x||r>=p){if(!hX){oE(-1)
 continue
 }
@@ -815,7 +815,7 @@ if(t4==='shape'){const Q=new Float32Array(h)
 const u0=[1,0,o.pFill?1:0].map((r)=>(o.pInvert?1-r:r))
 for(let e=0;e<h;e++)ct(e,false,(g)=>(Q[e]+=u0[g<0?1:tX[g]]*tZ))
 s1(Q,nS)
-const e$=(e)=>Q[e]+(nW[e]-0.5)*ib*0.9>0.5
+const e$=(e)=>Q[e]+(nW[e]-0.5)*iv*0.9>0.5
 const o7=[]
 for(let e=0;e<h;e++)if(!e$(e))o7.push(e)
 const rR=u.bfs(o7,null,14)
@@ -828,49 +828,49 @@ r[e]+=(g<0?0:o.pInvert?1-n.light[g]:n.light[g])*tZ})
 s1(r,nS)
 const e$=(e)=>y[e]<0.5
 const ah=S2.rank(Float64Array.from(r,(k,e)=>k+nW[e]*0.015),e$)
-const nu=ib?S2.rank(ah.map((k,e)=>k+(nW[e]-0.5)*ib),e$):ah
+const nu=iv?S2.rank(ah.map((k,e)=>k+(nW[e]-0.5)*iv),e$):ah
 for(let e=0;e<h;e++){N[e]=!e$(e)?tD-0.1:o.pBack?tD+(1-tD)*Math.max(0.01,nu[e]):nu[e]
 nt[e]=(N[e]-tD)/(1-tD)<ns*0.4?2:1}}else{const rA=Array.from({length:6},()=>new Float32Array(h))
 for(let e=0;e<h;e++)ct(e,!o.pBack,(g)=>(rA[g<0||(tX&&tX[g]===1)?r0:n.type[g]][e]+=tZ))
 for(const f of rA)s1(f,nS)
 for(let e=0;e<h;e++){let P=0
 let tB=-1
-for(let s=0;s<6;s++){const r=rA[s][e]&&rA[s][e]+(s&1?nW[e]:1-nW[e])*ib*0.5
+for(let s=0;s<6;s++){const r=rA[s][e]&&rA[s][e]+(s&1?nW[e]:1-nW[e])*iv*0.5
 if(r>tB){tB=r
 P=s}}
 const dU=P===r_&&i.landscape===2
-const C=P===r0?-0.1:P===d4?ns+(iz-ns)*(0.1+nW[e]*0.85):P===r_&&!dU?iz+(1-iz)*0.6:ns*(0.3+0.65*nW[e])
+const C=P===r0?-0.1:P===d4?ns+(iE-ns)*(0.1+nW[e]*0.85):P===r_&&!dU?iE+(1-iE)*0.6:ns*(0.3+0.65*nW[e])
 N[e]=tD+(1-tD)*C
 nt[e]=P===cy?1:P===cd?2:P===dW?3:dU?4:0}}
 if(A.order>1)
 for(let e=0;e<h;e++){N[e]=N[A.rep[e]]
 if(nt)nt[e]=nt[A.rep[e]]}
-return{e:N,tone:nt,trust:1-ib,mode:t4}}})()})
+return{e:N,tone:nt,trust:1-iv,mode:t4}}})()})
 S2_PARTS.at(-1)()
 </script> <script>
 S2_PARTS.push(function(){'use strict';(()=>{const{clamp:ej}=S2
 const a0=[[0,9],[15,25],[30,35],[45,45],[60,59],[75,77],[90,87],[105,104],[120,118]]
 const o9={stone:[[0,0],[10,4],[20,24],[30,61],[45,148],[60,256],[90,400],[120,612],[150,857],[180,1071],[240,1251],[300,1426]],coal:[[0,0],[10,0],[20,10],[30,34],[45,108],[60,216],[90,638],[120,1191],[180,2071],[240,3027],[300,4007]],iron:[[0,0],[10,1],[20,11],[30,37],[45,100],[60,188],[90,462],[120,722],[180,1206],[240,1577],[300,1994]],gold:[[0,0],[45,0],[60,5],[75,17],[90,59],[120,236],[180,724],[240,1332],[300,1850]],}
-const iY={stone:0.85,coal:0.75,iron:0.7,gold:0.6}
+const iB={stone:0.85,coal:0.75,iron:0.7,gold:0.6}
 const cm=Object.keys(o9)
 S2.LEVELS_OF_PLAY={beginner:{label:'Anfänger',pace:0.45},advanced:{label:'Fortgeschritten',pace:0.7},pro:{label:'Profi',pace:1}}
 const E=(n9,k)=>{let t=1
 while(t<n9.length-1&&k>n9[t][0])t++
-const[t0,tN]=n9[t-1]
+const[t0,tA]=n9[t-1]
 const[rG,rY]=n9[t]
-return tN+((k-t0)*(rY-tN))/(rG-t0)}
+return tA+((k-t0)*(rY-tA))/(rG-t0)}
 const a$=(n9,O)=>{let t=1
 while(t<n9.length-1&&O>n9[t][1])t++
-const[t0,tN]=n9[t-1]
+const[t0,tA]=n9[t-1]
 const[rG,rY]=n9[t]
-return rY===tN?rG:Math.max(0,t0+((O-tN)*(rG-t0))/(rY-tN))}
+return rY===tA?rG:Math.max(0,t0+((O-tA)*(rG-t0))/(rY-tA))}
 S2.planOf=function(i){if(!i.duration)return null
-const{pace:oF,label:en}=S2.LEVELS_OF_PLAY[i.level]
+const{pace:oF,label:ea}=S2.LEVELS_OF_PLAY[i.level]
 const eH=i.duration*oF
 const lU=eH/(0.9+0.008*eH)
-const tR={}
-for(const t of cm)tR[t]=Math.ceil(E(o9[t],eH)/iY[t])
-return{minutes:i.duration,label:en,pace:oF,end:eH,need:tR,meetAt:lU/oF,goal:E(a0,lU),limit:E(a0,eH),}}
+const tS={}
+for(const t of cm)tS[t]=Math.ceil(E(o9[t],eH)/iB[t])
+return{minutes:i.duration,label:ea,pace:oF,end:eH,need:tS,meetAt:lU/oF,goal:E(a0,lU),limit:E(a0,eH),}}
 const cw=47
 const cq=10
 const rW=8
@@ -889,9 +889,9 @@ const sX=lQ.map((j)=>(j.length?u.bfs(j,(c)=>a9[c]):null))
 const lp=nY.map((p)=>u.bfs([p],(c)=>a.walk[c]))
 eI.forEach((b,o)=>{nY.forEach((o4,l)=>{if(b[o4]>=0)return
 let v=Infinity
-nY.forEach((tI,m)=>{if(b[tI]<0||!sX[m])return
+nY.forEach((tR,m)=>{if(b[tR]<0||!sX[m])return
 const e3=Math.min(...lQ[l].map((c)=>(sX[m][c]<0?Infinity:sX[m][c])))
-v=Math.min(v,Math.max(cw,a$(a0,b[tI])+rW)+cq+e3/d5+rW)})
+v=Math.min(v,Math.max(cw,a$(a0,b[tR])+rW)+cq+e3/d5+rW)})
 if(v===Infinity)return
 for(let e=0;e<h;e++)
 if(lp[l][e]>=0)y[o][e]=Math.min(y[o][e],Math.round(E(a0,v+a$(a0,lp[l][e]))*100)/100)})})
@@ -902,12 +902,12 @@ const l6=(L)=>((L.need.coal+L.need.iron+L.need.gold)/6)*1.15
 S2.planSize=function(i){const L=S2.planOf(i)
 const uR=1-Math.min(i.sea,70)/100
 const ny=Math.max(S2.planDistance(L)**2*1.3,(l6(L)*1.7)/0.3/uR)
-const iN=ej(i.width/i.height,0.5,2)
+const iA=ej(i.width/i.height,0.5,2)
 const ed=i.target==='rttr'?512:256
 const eE=(r)=>ej(Math.ceil(r/16)*16,96,ed)
 const sy=S2.SYMMETRIES[i.symmetry].hex?1.35:1
 const h=ny*i.players*sy
-return{width:eE(Math.sqrt(h*iN)),height:eE(Math.sqrt(h/iN))}}
+return{width:eE(Math.sqrt(h*iA)),height:eE(Math.sqrt(h/iA))}}
 S2.planMountain=function(L,i){const Q=Math.min((i.width*i.height*(1-i.sea/100)*0.9)/i.players,3*L.limit**2*0.6)
 return ej(Math.ceil((l6(L)*170)/Q),0,45)}
 S2.contacts=function(a,eI,t9,cn){const{g:u,hq:Y}=a
@@ -943,34 +943,34 @@ if(b[e]<e3[e]){e3[e]=b[e]
 e7[e]=o}else if(b[e]<1e9&&b[e]===e3[e])e7[e]=-1})
 return{who:e7,way:e3}}
 const tG=(a,t,e)=>(t==='stone'?(a.isRock(e)?a.objI[e]:0):a.rockNode[e]&&(a.res[e]&0xf8)===S2.MINERALS[t]?a.res[e]&7:0)
-S2.supply=function({map:a,cfg:i,plan:L,sym:A,keep:tw,river:e0,R:G,outer:rp=false}){const{g:u}=a
+S2.supply=function({map:a,cfg:i,plan:L,sym:A,keep:tk,river:e0,R:G,outer:rp=false}){const{g:u}=a
 const sw=rp?30:-1
 const{who:e7,way:e3}=dj(a)
 const n4=S2.MINERALS
 const t6=['coal','iron','gold'].filter((t)=>i[t]>0)
 const rr=[...new Set(a.hq.map((g)=>a.hq.findIndex((d)=>A.rep[d]===A.rep[g])))]
-const nG=(e,tM)=>(!a.objT[e]||(tM&&a.isTree(e)))&&a.arable[e]&&!tw[e]&&!e0[e]
+const nG=(e,tM)=>(!a.objT[e]||(tM&&a.isTree(e)))&&a.arable[e]&&!tk[e]&&!e0[e]
 for(const o of rr){const nz=[]
 for(let e=0;e<u.n;e++)if(e7[e]===o&&e3[e]<=L.limit)nz.push(e)
 nz.sort((m,l)=>G(80,m)-G(80,l)||m-l)
-let tI=0
+let tR=0
 for(const rb of[0.3,0.55,1]){const v=L.end*rb
-const iA=E(a0,v)
-const et=nz.filter((e)=>e3[e]<=iA)
-const as=(e)=>e7[e]===o&&e3[e]<=iA
+const iO=E(a0,v)
+const en=nz.filter((e)=>e3[e]<=iO)
+const as=(e)=>e7[e]===o&&e3[e]<=iO
 const nS=(e)=>A.images(e).filter(as).length
-const tg=(t)=>(E(o9[t],Math.min(L.end,v*1.35))/iY[t])*1.06
-const aP=(t)=>et.reduce((n,e)=>n+tG(a,t,e),0)
-let nB=tg('stone')-aP('stone')
-for(const e of et){if(nB<=0)break
+const ty=(t)=>(E(o9[t],Math.min(L.end,v*1.35))/iB[t])*1.06
+const aP=(t)=>en.reduce((n,e)=>n+tG(a,t,e),0)
+let nB=ty('stone')-aP('stone')
+for(const e of en){if(nB<=0)break
 if(e3[e]<=sw)continue
 const g=tG(a,'stone',e)
 if(!g||g>5)continue
-const iv=Math.min(6-g,Math.ceil(nB))
-for(const c of A.images(e))a.objI[c]=g+iv
-nB-=iv*nS(e)}
-for(const[tM,ov,hK]of[[false,false,4],[true,false,4],[true,true,3]]){for(const s of et){if(nB<=0)break
-if(e3[s]<11||e3[s]<=sw+2||(!ov&&e3[s]<tI-6)||!nG(s,tM))continue
+const iw=Math.min(6-g,Math.ceil(nB))
+for(const c of A.images(e))a.objI[c]=g+iw
+nB-=iw*nS(e)}
+for(const[tM,ov,hK]of[[false,false,4],[true,false,4],[true,true,3]]){for(const s of en){if(nB<=0)break
+if(e3[s]<11||e3[s]<=sw+2||(!ov&&e3[s]<tR-6)||!nG(s,tM))continue
 let open=true
 u.disk(s,hK,(c)=>(open&&=!!a.walk[c]))
 if(!open)continue
@@ -979,13 +979,13 @@ const g=6-b-Math.floor(G(82,c)*2)
 const ee=nS(c)
 for(const k of A.images(c))a.setGranite(k,G(83,c)<0.5?0:1,g)
 nB-=g*ee})}}
-const eB=Object.fromEntries([...t6,'granite'].map((t)=>[t,et.reduce((n,e)=>n+tG(a,t,e),0)]))
-const oX=et.filter((e)=>a.rockNode[e]&&e3[e]>sw)
+const eB=Object.fromEntries([...t6,'granite'].map((t)=>[t,en.reduce((n,e)=>n+tG(a,t,e),0)]))
+const oX=en.filter((e)=>a.rockNode[e]&&e3[e]>sw)
 const set=(e,t,g)=>A.images(e).forEach((c)=>(a.res[c]=g?n4[t]+g:0))
 const uc=(e,t)=>{let s=0
 for(let b=0;b<6;b++)if((a.res[u.nb[e*6+b]]&0xf8)===n4[t])s++
 return s}
-for(const t of t6){const rH=tg(t)
+for(const t of t6){const rH=ty(t)
 for(const e of oX){if(eB[t]>=rH)break
 const g=tG(a,t,e)
 if(!g||g===7)continue
@@ -998,14 +998,14 @@ for(const e of oX){if(eB[t]>=rH)break
 const e_=Object.keys(eB).find((q)=>(a.res[e]&0xf8)===n4[q]&&a.res[e]&7)
 if(e_===t||uc(e,t)<eW)continue
 const lC=e_?tG(a,e_,e)*nS(e):0
-if(e_&&e_!=='granite'&&eB[e_]-lC<tg(e_)*1.02)continue
+if(e_&&e_!=='granite'&&eB[e_]-lC<ty(e_)*1.02)continue
 if(e_)eB[e_]-=lC
 const g=6+Math.round(G(84,e))
 set(e,t,g)
 eB[t]+=g*nS(e)
 tF=true}}}
-tI=iA}
-for(const t of rp?[]:['stone',...t6]){const ic=Math.max(L.need[t]*1.5,E(o9[t],L.end+45)/iY[t])
+tR=iO}
+for(const t of rp?[]:['stone',...t6]){const ic=Math.max(L.need[t]*1.5,E(o9[t],L.end+45)/iB[t])
 const tc=nz.reduce((n,e)=>n+tG(a,t,e),0)
 if(tc<=ic)continue
 for(const e of nz){const g=tG(a,t,e)
@@ -1016,9 +1016,9 @@ S2.planReport=function({map:a,plan:L,contact:nD,cfg:i}){const{who:e7,way:e3}=dj(
 const eF=cm.filter((t)=>t==='stone'||i[t]>0)
 const aP=a.hq.map(()=>Object.fromEntries(eF.map((t)=>[t,0])))
 for(let e=0;e<a.g.n;e++)if(e7[e]>=0&&e3[e]<=L.limit)for(const t of eF)aP[e7[e]][t]+=tG(a,t,e)
-const tp=aP.map((p,o)=>({contact:Number.isFinite(nD[o])?Math.round(a$(a0,nD[o])/L.pace):null,have:p,lasts:Object.fromEntries(eF.map((t)=>[t,p[t]>=L.need[t]?L.minutes:Math.min(L.minutes,Math.floor(a$(o9[t],p[t]*iY[t])/L.pace))])),}))
+const tf=aP.map((p,o)=>({contact:Number.isFinite(nD[o])?Math.round(a$(a0,nD[o])/L.pace):null,have:p,lasts:Object.fromEntries(eF.map((t)=>[t,p[t]>=L.need[t]?L.minutes:Math.min(L.minutes,Math.floor(a$(o9[t],p[t]*iB[t])/L.pace))])),}))
 const c_=Math.min(1,...aP.flatMap((p)=>eF.map((t)=>(L.need[t]?p[t]/L.need[t]:1))))
-return{...L,kinds:eF,players:tp,cover:c_,sea:a.hq.some((g)=>a.paths[0][g]<0),met:tp.length<2||tp.every((k)=>k.contact!==null&&k.contact<=L.minutes),enough:c_>=0.98,}}})()})
+return{...L,kinds:eF,players:tf,cover:c_,sea:a.hq.some((g)=>a.paths[0][g]<0),met:tf.length<2||tf.every((k)=>k.contact!==null&&k.contact<=L.minutes),enough:c_>=0.98,}}})()})
 S2_PARTS.at(-1)()
 </script> <script>
 S2_PARTS.push(function(){'use strict';(()=>{const{clamp:ej,hash:uX,noise:nW,rank:nu,KIND:n3}=S2
@@ -1028,7 +1028,7 @@ S2.LEVEL_KINDS={sea:['water','swamp','block'],coast:['arid','meadow','swamp','al
 S2.DEFAULTS={target:'rttr',seed:1234,name:'Neue Karte',author:'S2 Kartengenerator',landscape:0,width:160,height:160,players:4,mode:'elevation',symmetry:'none',layout:'auto',enemy:0,distance:65,custom:[],oneLand:true,edge:'wrap',sea:28,mountain:18,peak:8,feature:40,rough:35,relief:34,steep:3,flat:50,coastVariety:60,forest:14,flowers:8,desert:0,swamp:4,cold:0,rivers:3,riverType:'shallow',riverLakes:true,lakes:2,access:2,mountTrees:0,mountRocks:2,coal:40,iron:30,gold:12,granite:18,richness:75,trees:45,groves:80,rocks:40,animals:40,deco:40,border:'passes',contested:'gold',startKit:true,balance:true,harbors:true,harborMax:4,harborSpacing:20,harborHq:12,harborFirst:true,privateSeas:false,islands:0,islandReward:'gold',barrier:true,barrierRadius:10,palette:null,duration:0,level:'pro',}
 const $=0
 const e8=1
-const ty=2
+const tb=2
 const n5=3
 const ev=10
 const e9={coal:0x40,iron:0x48,gold:0x50,granite:0x58}
@@ -1048,6 +1048,7 @@ s.landscape=ej(s.landscape|0,0,2)
 if(!Object.hasOwn(S2.LEVELS_OF_PLAY,s.level))s.level='pro'
 if(s.duration){s.duration=ej(Math.round(s.duration),30,360)}
 s.seed=s.seed>>>0
+if(!s.harbors)s.privateSeas=false
 if(s.photo&&s.photo.pMode==='colors')Object.assign(s,{sea:30,mountain:25,peak:20})
 const ek=S2.PALETTES[s.landscape]
 const oY={}
@@ -1063,7 +1064,7 @@ if(i.edge==='wrap')return 1e6
 const az=u.dblX(e)
 const O=u.dblY(e)
 return Math.min(Math.min(az,2*u.w-az)/2,Math.min(O,u.h-O))}
-function hp(M){const{g:u,sym:A,cfg:i,warn:eJ,e:N,photo:X}=M
+function hp(M){const{g:u,sym:A,cfg:i,warn:eJ,e:N,photo:K}=M
 const o=i.players
 const l4=S2.rng(i.seed^0x51ab)
 const sN=Math.min(15,Math.min(u.w,u.h)*0.14)
@@ -1076,32 +1077,32 @@ const s_=new Map()
 const tZ=(e)=>{if(!s_.has(e)){let n=0
 for(const[d,t]of[[8,12],[17,20],[26,28]])
 for(let m=0;m<t;m++){const c=u.polar(e,(2*Math.PI*m)/t,d)
-if(A.inside[c]&&N[c]>i.sea/100)n+=X?.tone?.[c]===3?0.3:N[c]>1-(i.mountain/100)*(1-i.sea/100)?(X?0.2:0.5):1}
+if(A.inside[c]&&N[c]>i.sea/100)n+=K?.tone?.[c]===3?0.3:N[c]>1-(i.mountain/100)*(1-i.sea/100)?(K?0.2:0.5):1}
 s_.set(e,n/60)}
 return s_.get(e)}
-const lK=(e)=>Math.max(0,0.8-tZ(e))*70+(X&&N[e]<=i.sea/100?60:0)
+const lK=(e)=>Math.max(0,0.8-tZ(e))*70+(K&&N[e]<=i.sea/100?60:0)
 const eL=o<2?0:M.aim??(i.layout==='auto'?i.enemy:0)
 const uQ=(j)=>{let aB=0
 let ex=1e9
 let er=0
 for(const m of j){const b=j.filter((l)=>l!==m).map((l)=>u.dist(m,l)).sort((k,O)=>k-O)
 aB+=Math.abs(b[0]-eL)
-const iI=b[1]??b[0]
-ex=Math.min(ex,iI)
-er=Math.max(er,iI)}
+const iR=b[1]??b[0]
+ex=Math.min(ex,iR)
+er=Math.max(er,iR)}
 return 1e6-aB-(er-ex)*0.3}
-const tf=(i2)=>{let P=null
+const tg=(i2)=>{let P=null
 let cM=-1e9
 for(let rT=0;rT<(eL?40:14);rT++){const j=[...i2]
 let th=true
-while(j.length<o&&th){const tR=Math.min(A.order,o-j.length)
+while(j.length<o&&th){const tS=Math.min(A.order,o-j.length)
 let ez=null
 let l$=-1e9
-for(let v=0;v<(X?400:160);v++){const e=(l4()*u.n)|0
+for(let v=0;v<(K?400:160);v++){const e=(l4()*u.n)|0
 if(!nG(e))continue
 let U=A.images(e)
 if(U.length<A.order)continue
-if(tR<U.length)U=h1(U,tR)
+if(tS<U.length)U=h1(U,tS)
 const eW=Math.min(rl(U,j),1e6)
 const n=(eL&&eW<1e6?1e6-Math.abs(eW-eL):eW)+l4()*2-lK(e)
 if(n>l$){l$=n
@@ -1116,7 +1117,7 @@ P=j}}
 return P}
 const h1=(U,q)=>{let P=U.slice(0,q)
 let tB=-1
-for(let tX=0;tX<1<<U.length;tX++){const s5=U.filter((tb,t)=>tX&(1<<t))
+for(let tX=0;tX<1<<U.length;tX++){const s5=U.filter((tv,t)=>tX&(1<<t))
 if(s5.length!==q)continue
 const n=q===1?0:rl(s5,[])
 if(n>tB){tB=n
@@ -1128,7 +1129,7 @@ if(i.layout==='custom'){j=[]
 for(const[k,O]of i.custom){const e=u.at(k,O)
 const U=A.images(e).filter((c)=>j.every((g)=>u.dist(g,c)>=12))
 for(const c of U)if(j.length<o)j.push(c)}
-if(j.length<o)j=tf(j)}else if(i.layout!=='auto'&&A.order===1){j=u3(i,o).map(([i6,i7])=>{const O=Math.round(i7*u.h)
+if(j.length<o)j=tg(j)}else if(i.layout!=='auto'&&A.order===1){j=u3(i,o).map(([i6,i7])=>{const O=Math.round(i7*u.h)
 let e=u.at(Math.round(i6*u.w-(O&1)/2),O)
 if(!nG(e)){let aN=1e9
 let cF=e
@@ -1136,7 +1137,7 @@ for(let c=0;c<u.n;c++){const b=u.dist(e,c)
 if(b<aN&&nG(c)){aN=b
 cF=c}}
 e=cF}
-return e})}else j=tf([])
+return e})}else j=tg([])
 if(!j)throw new Error('Für so viele Spieler ist die Karte zu klein.')
 const q=o>1?rl(j,[]):99
 if(q<20)eJ('error',`Zwei Startplätze liegen nur ${q} Felder auseinander, ihre Gebiete würden sich überschneiden. Größere Karte oder weniger Spieler wählen.`)
@@ -1156,12 +1157,12 @@ const i9=i.height*0.866
 const n=Math.min(rn,i9)
 const hI=(d*n)/rn
 const hR=(d*n)/i9
-const nJ=(h,aB=-Math.PI/2)=>Array.from({length:h},(tb,t)=>{const m=aB+(2*Math.PI*t)/h
+const nJ=(h,aB=-Math.PI/2)=>Array.from({length:h},(tv,t)=>{const m=aB+(2*Math.PI*t)/h
 return[0.5+hI*Math.cos(m),0.5+hR*Math.sin(m)]})
 const cO=(sG,h)=>{const o_=sG.map((m,t)=>{const l=sG[(t+1)%sG.length]
 return{a:m,b:l,l:Math.hypot((l[0]-m[0])*rn,(l[1]-m[1])*i9)}})
 const eB=o_.reduce((k,O)=>k+O.l,0)
-return Array.from({length:h},(tb,t)=>{let v=(t/h)*eB
+return Array.from({length:h},(tv,t)=>{let v=(t/h)*eB
 let g=0
 while(g<o_.length-1&&v>o_[g].l)v-=o_[g++].l
 const f=v/o_[g].l
@@ -1172,7 +1173,7 @@ switch(i.layout){case'hex':if(o===5||o===7)return[[0.5,0.5],...nJ(o-1,0)]
 return nJ(o,0)
 case'rect':{return cO([[0.5-d,0.5-d],[0.5+d,0.5-d],[0.5+d,0.5+d],[0.5-d,0.5+d]],o)}
 case'triangle':return cO(nJ(3),o)
-case'line':return Array.from({length:o},(tb,t)=>{const ay=Math.min(2*d,1-1/o)
+case'line':return Array.from({length:o},(tv,t)=>{const ay=Math.min(2*d,1-1/o)
 const v=0.5-ay/2+(ay*t)/(o-1)
 return rn>=i9?[v,0.5]:[0.5,v]})
 default:return nJ(o)}}
@@ -1186,12 +1187,12 @@ const dl=i.players<2
 const cL=i.layout==='auto'||(i.symmetry!=='none'&&i.layout!=='custom')
 let eL=S2.planDistance(L)
 let st=i.distance
-let iy=false
+let ib=false
 let sm=!dl&&cL
 let cH=eL
 let r7=Infinity
 let P=null
-for(let v=0;v<10;v++){const d=a4({...i,mountain:on,distance:st},{plan:L,aim:cL?eL:undefined,link:iy,gate:sm})
+for(let v=0;v<10;v++){const d=a4({...i,mountain:on,distance:st},{plan:L,aim:cL?eL:undefined,link:ib,gate:sm})
 if(d.gated){const aB=d.far>L.goal?d.far/L.goal:1+(L.goal/d.far-1)*0.4
 if(aB<r7){r7=aB
 cH=eL}
@@ -1199,22 +1200,22 @@ const uG=d.gap<eL*0.9&&d.far<=L.goal
 if(aB<1.12||(uG&&!d.split)||v>=5){sm=false
 eL=cH}else if(d.split){if(d.far<=L.limit)sm=false
 else if(d.far===Infinity&&v<2&&S2.seaContact(L)<=L.minutes)eL=Math.max(24,Math.round(eL*0.88))
-else{iy=true
+else{ib=true
 r7=Infinity
-eL=S2.planDistance(L)}}else if(d.far===Infinity)iy=true
+eL=S2.planDistance(L)}}else if(d.far===Infinity)ib=true
 else eL=Math.max(24,Math.round(eL*ej(L.goal/d.far,0.6,1.35)))
 continue
 }
 const nu=(d.plan.met?1:0)+d.plan.cover
 if(!P||nu>P.rank)P={r:d,rank:nu}
-if(!d.plan.met&&!dl){const f=d.far===Infinity?(iy?0.8:1):ej((L.limit/d.far)*0.93,0.5,0.95)
-iy=true
+if(!d.plan.met&&!dl){const f=d.far===Infinity?(ib?0.8:1):ej((L.limit/d.far)*0.93,0.5,0.95)
+ib=true
 eL=Math.max(24,Math.round(eL*f))
 st=Math.max(12,st*f)}else if(!d.plan.enough&&!i2&&on<45)on=Math.min(45,Math.ceil(on*1.35))
 else break
 }
 const{r:d}=P
-const os=(tK,K)=>d.warnings.push({level:tK,text:K})
+const os=(tK,X)=>d.warnings.push({level:tK,text:X})
 if(!d.plan.met)os('warn',`Nicht alle Spieler treffen in ${L.minutes} Minuten auf einen Gegner. Eine kleinere Karte, weniger Meer oder automatisch verteilte Startplätze helfen.`)
 if(!d.plan.enough){const nE={stone:'Steine',coal:'Kohle',iron:'Eisenerz',gold:'Gold'}
 const hM=d.plan.kinds.map((t)=>[nE[t],Math.min(...d.plan.players.map((o)=>o.lasts[t]))]).filter(([,q])=>q<L.minutes)
@@ -1228,23 +1229,23 @@ const u=a.g
 const h=u.n
 const A=S2.symmetry(i.width,i.height,i.symmetry)
 const dD=[]
-const eJ=(tK,K)=>dD.push({level:tK,text:K})
+const eJ=(tK,X)=>dD.push({level:tK,text:X})
 const nh=A.rep
 const G=(ti,e)=>uX(i.seed,ti,nh[e])
 const nP=(ti,aa,sL=3)=>nW(u,A,i.seed,ti,aa,sL)
 const oW=(ti,aa,sL)=>S2.rankedNoise(u.w,u.h,i.symmetry,i.seed,ti,aa,sL,0.5)
-const tE=(m)=>{if(A.order>1)for(let e=0;e<h;e++)m[e]=m[nh[e]]}
-const iE=S2.rankedNoise(u.w,u.h,i.symmetry,i.seed,1,i.feature,5,0.32+i.rough/250)
-const X=i.photo?S2.photoField(i.photo,i,u,A,iE):null
-const nt=X?.tone
-const N=X?X.e:iE
-const M={cfg:i,g:u,sym:A,warn:eJ,e:N,photo:X,aim:n$?.aim}
+const tT=(m)=>{if(A.order>1)for(let e=0;e<h;e++)m[e]=m[nh[e]]}
+const iT=S2.rankedNoise(u.w,u.h,i.symmetry,i.seed,1,i.feature,5,0.32+i.rough/250)
+const K=i.photo?S2.photoField(i.photo,i,u,A,iT):null
+const nt=K?.tone
+const N=K?K.e:iT
+const M={cfg:i,g:u,sym:A,warn:eJ,e:N,photo:K,aim:n$?.aim}
 a.name=i.name
 a.author=i.author
 a.landscape=i.landscape
 const Y=hp(M)
-const ig=[...new Set(Y.map((e)=>nh[e]))].map((d)=>Y.find((e)=>nh[e]===d))
-const nR=[...Y,...new Set(ig.flatMap((g)=>A.images(g)).filter((e)=>!Y.includes(e)))]
+const iy=[...new Set(Y.map((e)=>nh[e]))].map((d)=>Y.find((e)=>nh[e]===d))
+const nR=[...Y,...new Set(iy.flatMap((g)=>A.images(g)).filter((e)=>!Y.includes(e)))]
 const nN=new Float64Array(h)
 for(let e=0;e<h;e++)nN[e]=de(u,A,i,e)
 const eq=A.inside
@@ -1261,26 +1262,26 @@ ru[e]=o}}})
 const ax=oW(2,9,2)
 const tD=i.sea/100
 const ns=1-i.mountain/100
-const iz=1-(i.mountain/100)*(i.peak/100)
+const iE=1-(i.mountain/100)*(i.peak/100)
 const S=new Uint8Array(h)
 const ey=new Float64Array(h)
 const el=new Uint8Array(h)
-const tx=new Uint8Array(h)
+const tj=new Uint8Array(h)
 const o8=new Uint8Array(h)
 const sW=[]
 const h6=Math.max(0.001,1-ns)
-const iA=X?30-18*X.trust:i.balance&&ig.length>1?30:22
+const iO=K?30-18*K.trust:i.balance&&iy.length>1?30:22
 for(let e=0;e<h;e++){let C=(N[e]-tD)/(1-tD)
-const x=ej((iA-eu[e]+(ax[e]-0.5)*8)/10,0,1)
+const x=ej((iO-eu[e]+(ax[e]-0.5)*8)/10,0,1)
 if(x)C=C*(1-x)+Math.min(0.3,ns*0.5)*x
-S[e]=C<0?$:C<=ns?e8:C<=iz?ty:n5
+S[e]=C<0?$:C<=ns?e8:C<=iE?tb:n5
 ey[e]=S[e]===$?ev:ev+1+i.relief*(C<=ns?(0.3*C)/ns:0.3+0.7*((C-ns)/h6)**0.8)}
 const an=new Uint8Array(h)
 for(let e=0;e<h;e++){const n=eq[e]?nN[e]:-1
 if(n>1e5)continue
 const ov=3+ax[e]*5
 if(n<=1)an[e]=1
-if(i.edge==='mountain'){if(n<ov){S[e]=n<2.5?n5:ty
+if(i.edge==='mountain'){if(n<ov){S[e]=n<2.5?n5:tb
 ey[e]=Math.max(ey[e],ev+14-n)}}else if(n<ov){S[e]=$
 ey[e]=ev}}
 const rf=(s,ti,dy=1)=>{const d=(t)=>G(ti*100+t,s)
@@ -1298,14 +1299,14 @@ const x=Math.atan2(l,m)
 let q=1
 for(const g of h8)q+=g.a*Math.sin(g.f*x+g.t)
 return Math.hypot(m,l)/q}}
-const dp=(f,d,oE)=>{const iC=rf(f,70,0.55)
-u.disk(f,d+4,(c)=>{const c$=iC(c)-(ax[c]-0.5)*2
+const dp=(f,d,oE)=>{const iL=rf(f,70,0.55)
+u.disk(f,d+4,(c)=>{const c$=iL(c)-(ax[c]-0.5)*2
 if(c$>d||!eq[c]||nN[c]<4)return
 for(const t of A.images(c))oE(t,c$,c)})}
-const on=(f,d,ez,re=14)=>dp(f,d,(t,b,c)=>{S[t]=ty
+const on=(f,d,ez,re=14)=>dp(f,d,(t,b,c)=>{S[t]=tb
 ey[t]=Math.max(S[t]===$?ev:ey[t]*0.6,ev+4+re*(1-b/(d+1)))
 el[t]=1
-tx[t]=ez(c,b)})
+tj[t]=ez(c,b)})
 if(i.mode==='players'&&nR.length>1){const aW=new Map()
 const ay=(m,l)=>{const F=m*64+l
 if(!aW.has(F))aW.set(F,u.dist(nR[m],nR[l]))
@@ -1321,7 +1322,7 @@ ey[e]=ev+5
 el[e]=1}else if(i.border==='water'){if(c2<4){S[e]=$
 ey[e]=ev
 el[e]=1}}else if(c2<4.5){const na=oR<=1
-S[e]=na?n5:ty
+S[e]=na?n5:tb
 ey[e]=ev+8+(4.5-Math.abs(oR))*3
 el[e]=na?2:1}}
 if(i.contested!=='none'){const ou=[]
@@ -1329,14 +1330,14 @@ const tn=[]
 for(let e=0;e<h;e++)
 if(e===nh[e]&&eq[e]&&nN[e]>10&&oA[e]-eu[e]<=2&&eu[e]>16)tn.push(e)
 tn.sort((m,l)=>eu[l]-eu[m]||G(3,m)-G(3,l))
-const tg=Math.max(1,Math.round(Y.length/2))
-for(const e of tn){if(ou.length>=tg)break
+const ty=Math.max(1,Math.round(Y.length/2))
+for(const e of tn){if(ou.length>=ty)break
 const U=A.images(e)
 if(U.some((m)=>ou.some((l)=>u.dist(m,l)<18)))continue
 ou.push(...U)
 on(e,5,(c)=>(i.contested==='gold'||G(4,c)<0.4?e9.gold:G(5,c)<0.5?e9.iron:e9.coal))}
 if(!ou.length)eJ('info','Kein Platz für umkämpfte Vorkommen zwischen den Spielern.')}}
-if(i.startKit){for(const g of ig){let P=null
+if(i.startKit){for(const g of iy){let P=null
 let tB=-1e9
 for(let v=0;v<36;v++){const m=((v+G(6,g))/36)*2*Math.PI
 const f=u.polar(g,m,20)
@@ -1346,7 +1347,7 @@ let n=G(7,f+v)*4
 for(const d of nR)if(d!==g)n+=Math.min(0,u.dist(d,f)-26)*2
 for(const l of U)if(l!==f)n+=Math.min(0,u.dist(l,f)-17)*4
 if(el[f])n-=20
-if(X)n+=S[f]>=ty?14:S[f]===$?-14:0
+if(K)n+=S[f]>=tb?14:S[f]===$?-14:0
 if(n>tB){tB=n
 P={a:m,f:f}}}
 if(!P){eJ('warn','Ein Startgebiet hat keinen Platz für garantierte Rohstoffe.')
@@ -1370,7 +1371,7 @@ if(eq[t]&&nN[t]>3&&!el[t]&&S[t]!==e8&&eu[t]<14){S[t]=e8
 ey[t]=ev+5}})}}
 const oB=[]
 if(i.privateSeas){const aq=13
-for(const g of ig){let P=-1
+for(const g of iy){let P=-1
 let tB=0
 for(let v=0;v<48;v++){const f=u.polar(g,(v/48)*2*Math.PI,aq+15+(v%3)*2)
 const U=A.images(f)
@@ -1380,7 +1381,7 @@ for(const d of nR)if(d!==g)eP=Math.min(eP,u.dist(d,f)-aq-12)
 for(const l of U)if(l!==f)eP=Math.min(eP,u.dist(l,f)-2*aq-6)
 for(const l of oB)eP=Math.min(eP,u.dist(l.f,f)-2*aq-6)
 let lr=0
-u.disk(f,5,(c)=>(lr+=tx[c]?1:0))
+u.disk(f,5,(c)=>(lr+=tj[c]?1:0))
 const n=Math.min(eP,60)-lr*0.2+G(8,f)
 if(eP>=0&&n>tB){tB=n
 P=f}}
@@ -1389,15 +1390,15 @@ continue
 }
 for(const f of A.images(P))oB.push({f:f})
 const sk=rf(P,72,0.8)
-u.disk(P,aq+4,(c,b)=>{for(const t of A.images(c)){if(!eq[t]||(tx[t]&&b>aq-1))continue
+u.disk(P,aq+4,(c,b)=>{for(const t of A.images(c)){if(!eq[t]||(tj[t]&&b>aq-1))continue
 const oR=aq-ax[t]*1.5
-tx[t]=0
+tj[t]=0
 o8[t]=0
 el[t]=1
 if(sk(c)-ax[t]<=6.2&&b<=9){const or=i.islandReward!=='farm'&&b<=2
-S[t]=or?ty:e8
+S[t]=or?tb:e8
 ey[t]=ev+2+(or?3-b:0)
-if(or)tx[t]=i.islandReward==='gold'||b<2?e9.gold:e9.iron
+if(or)tj[t]=i.islandReward==='gold'||b<2?e9.gold:e9.iron
 el[t]=3}else if(b<=oR){S[t]=$
 ey[t]=ev}else{S[t]=e8
 ey[t]=ev+2
@@ -1416,24 +1417,24 @@ const eP=(l)=>(eo+dr.get(l))*1.45+5
 if(U.some((m,k)=>ak.some((l)=>u.dist(m,l)<eP(l))||U.some((l,O)=>O>k&&u.dist(m,l)<eo*2.9+5)))continue
 ak.push(...U)
 for(const m of U)dr.set(m,eo)
-const iC=rf(e,74)
+const iL=rf(e,74)
 const top=u.polar(e,G(75,e)*2*Math.PI,G(76,e)*eo*0.35)
 u.disk(e,Math.ceil(eo*1.45)+1,(c)=>{const b=u.dist(top,c)
-if(iC(c)-(ax[c]-0.5)*1.6>eo&&b>2)return
+if(iL(c)-(ax[c]-0.5)*1.6>eo&&b>2)return
 for(const t of A.images(c)){const or=i.islandReward!=='farm'&&b<=2
-S[t]=or?ty:e8
+S[t]=or?tb:e8
 ey[t]=ev+2+(or?3-b:0)
-if(or)tx[t]=i.islandReward==='gold'||b<2?e9.gold:e9.iron
+if(or)tj[t]=i.islandReward==='gold'||b<2?e9.gold:e9.iron
 el[t]=3}})}
 if(ak.length<i.islands)eJ('info',`Nur ${ak.length} von ${i.islands} Belohnungsinseln fanden Platz. Mehr Meer schafft Raum.`)}
 for(const g of nR)
 u.disk(g,8,(c)=>{if(S[c]!==e8&&!(el[c]&&eu[c]>6)){S[c]=e8
 ey[c]=ev+5}})
-tE(S)
-tE(ey)
-tE(tx)
-tE(o8)
-tE(el)
+tT(S)
+tT(ey)
+tT(tj)
+tT(o8)
+tT(el)
 for(const[u$,eo,o4]of[[(t)=>t===$,10,e8],[(t)=>t!==$,14,$]]){const s=u.components((e)=>u$(S[e]))
 for(let e=0;e<h;e++)
 if(s.id[e]>=0&&s.list[s.id[e]].size<eo&&!el[e]){S[e]=o4
@@ -1444,19 +1445,19 @@ for(let e=eH;e>=0;e=af[e])
 if(S[e]===$||S[e]===n5)
 u.disk(e,2,(c)=>{for(const t of A.images(c)){if(!eq[t]||an[t])continue
 if(S[t]===$){S[t]=e8
-ey[t]=ev+1}else if(S[t]===n5)S[t]=ty}})}}
+ey[t]=ev+1}else if(S[t]===n5)S[t]=tb}})}}
 const rE=new Uint8Array(h)
 if(n$?.link&&Y.length>1)
-for(const g of Y){const{prev:af,end:eH}=u.dijkstra([g],(c)=>(an[c]||!eq[c]?1e5:[6,1,3,5][S[c]])+(el[c]===3?30:0)+(tx[c]?6:0),(e)=>e!==g&&Y.includes(e))
+for(const g of Y){const{prev:af,end:eH}=u.dijkstra([g],(c)=>(an[c]||!eq[c]?1e5:[6,1,3,5][S[c]])+(el[c]===3?30:0)+(tj[c]?6:0),(e)=>e!==g&&Y.includes(e))
 for(let e=eH;e>=0;e=af[e])
 u.disk(e,3,(c)=>{for(const t of A.images(c)){if(!eq[t]||an[t]||eu[t]<=6||el[t]===3)continue
 if(S[t]!==e8){ey[t]=ev+(S[t]===$?1:5)
 S[t]=e8
-tx[t]=0}
+tj[t]=0}
 el[t]=1
 rE[t]=1}})}
-tE(S)
-tE(ey)
+tT(S)
+tT(ey)
 const at=new Uint8Array(h)
 if(i.harbors){const open=(e)=>eq[e]&&!an[e]
 const Q=u.components((e)=>S[e]!==$&&open(e))
@@ -1472,11 +1473,11 @@ let tB=1e9
 for(const e of j){let th=true
 u.disk(e,3,(c,b)=>{if(!open(c)||(b<3&&S[c]!==$&&Q.id[c]!==s.id))th=false})
 if(!th||(ek&&eu[e]<Math.max(12,i.harborHq+2)))continue
-let n=(ek?eu[e]*0.15:0)+G(77,e)*0.8+(tx[e]?4:0)
+let n=(ek?eu[e]*0.15:0)+G(77,e)*0.8+(tj[e]?4:0)
 if(A.images(e).some((c)=>c!==e&&Q.id[c]===s.id&&u.dist(e,c)<8))n+=9
 let nZ=false
 for(let t=0;t<6;t++){const c=u.nb[e*6+t]
-n+=S[c]===$?1.5:(S[c]!==e8?1:0)+(tx[c]?4:0)
+n+=S[c]===$?1.5:(S[c]!==e8?1:0)+(tj[c]?4:0)
 if(t===S2.TL)continue
 for(let q=0;q<6;q++){const x=u.nb[c*6+q]
 if(S[x]===$&&u.dist(x,e)===2&&o6.list[o6.id[x]].size>=(ek?h9*0.5:150))nZ=true}}
@@ -1486,10 +1487,10 @@ if(P<0)continue
 for(const g of A.images(P))
 u.disk(g,2,(c,b)=>{if(b<2){S[c]=e8
 ey[c]=ev+1
-tx[c]=0
+tj[c]=0
 o8[c]=0
 el[c]=Math.max(1,el[c])
-at[c]=1}else if(S[c]!==$&&!at[c]){if(S[c]===n5)S[c]=ty
+at[c]=1}else if(S[c]!==$&&!at[c]){if(S[c]===n5)S[c]=tb
 at[c]=2}})}}
 const e0=new Uint8Array(h)
 const p=a.h
@@ -1500,13 +1501,13 @@ let n=e_[e]
 for(let g=0;g<6;g++){const c=u.nb[e*6+g]
 n+=S[c]===$?ev+1:Math.min(e_[c],e_[e]+1)}
 ey[e]=n/7}}
-if(nv)tE(ey)
+if(nv)tT(ey)
 for(let e=0;e<h;e++){const ub=S[e]===$?0:(G(10,e)-0.5)*(i.rough/40)*(S[e]===e8?1-nv:1)
 p[e]=ej(Math.round(ey[e]+ub),0,60)}
 const sT=(s,d)=>{let to=255
 const t5=[]
-const iC=rf(s,71)
-u.disk(s,Math.ceil(d*1.5)+1,(c)=>{if(iC(c)-(ax[c]-0.5)*1.6>d||eu[c]<12||!eq[c]||an[c]||el[c]||at[c]||rE[c])return
+const iL=rf(s,71)
+u.disk(s,Math.ceil(d*1.5)+1,(c)=>{if(iL(c)-(ax[c]-0.5)*1.6>d||eu[c]<12||!eq[c]||an[c]||el[c]||at[c]||rE[c])return
 t5.push(c)
 to=Math.min(to,p[c])})
 for(const c of t5)
@@ -1539,14 +1540,14 @@ for(let e=n;e>=0&&S[e]!==$;e=af[e]){tK=Math.min(tK,p[e])
 const uF=i.riverType==='deep'&&eE%14>=11
 for(const t of A.images(e)){e0[t]=i.riverType==='deep'?(uF?3:2):1
 p[t]=tK
-if(S[t]===n5)S[t]=ty}
+if(S[t]===n5)S[t]=tb}
 if(i.riverLakes&&eE>12&&eE%9===0&&lk<2&&G(15,e)<0.3)lk+=sT(e,2+Math.floor(G(16,e)*2))?1:0
 eE++}}
 for(let e=0;e<h;e++)if(S[e]===$)e0[e]=0}
 for(let e=0;e<h;e++)if(rE[e]&&e0[e]===2)e0[e]=3
-tE(e0)
-tE(p)
-tE(S)
+tT(e0)
+tT(p)
+tT(S)
 for(const g of nR){let n=0
 let s=0
 u.disk(g,4,(c)=>{n+=p[c]
@@ -1555,14 +1556,14 @@ const nc=Math.round(n/s)
 u.disk(g,9,(c,b)=>{if(S[c]===$)return
 const x=ej((b-4)/5,0,1)
 p[c]=Math.round(nc*(1-x)+p[c]*x)})}
-tE(p)
+tT(p)
 const oD=()=>{if(A.hex)for(let e=0;e<h;e++)if(an[e]||!eq[e])p[e]=ev
-const g=Array.from({length:h},(tb,e)=>e)
+const g=Array.from({length:h},(tv,e)=>e)
 const sY=new Uint8Array(h).fill(1)
 while(g.length){const e=g.pop()
 sY[e]=0
 for(let t=0;t<6;t++){const c=u.nb[e*6+t]
-const eE=S[c]===$?0:S[c]>=ty?i.steep:Math.min(2,i.steep)
+const eE=S[c]===$?0:S[c]>=tb?i.steep:Math.min(2,i.steep)
 if(p[c]>p[e]+eE){p[c]=p[e]+eE
 if(!sY[c]){sY[c]=1
 g.push(c)}}}}}
@@ -1576,13 +1577,13 @@ const ez=(j,e)=>j[Math.min(j.length-1,Math.floor(sU[e]*j.length))]
 const d3={meadow:20,alp:30,mine:40,arid:60,swamp:70,river:78,water:80,block:90}
 const tt=(e,v)=>oG(e,v,d3[n3[v]])
 const hS=u.bfs([...Array(h).keys()].filter((e)=>S[e]===$),null,9)
-const lF=u.bfs([...Array(h).keys()].filter((e)=>S[e]>=ty),null,4)
+const lF=u.bfs([...Array(h).keys()].filter((e)=>S[e]>=tb),null,4)
 const uq=oW(21,16,3)
 const oy=i.coastVariety/100
 const cQ=[]
-const cs={};['forest','flowers','desert','swamp','cold'].forEach((ow,t)=>(cs[ow]=i[ow]&&X?.mode!=='colors'&&!(nt&&ow==='forest')?oW(30+t,26,3):null))
+const cs={};['forest','flowers','desert','swamp','cold'].forEach((ow,t)=>(cs[ow]=i[ow]&&K?.mode!=='colors'&&!(nt&&ow==='forest')?oW(30+t,26,3):null))
 const as=(ow,e,sN=0)=>cs[ow]&&cs[ow][e]>1-i[ow]/100+sN
-const et=(a.zone=new Uint8Array(h))
+const en=(a.zone=new Uint8Array(h))
 const cY=i.landscape===1?0x10:0x02
 for(let e=0;e<h;e++){if(!eq[e]||an[e]){oG(e,i.edge==='mountain'?cY:0x13,90)
 continue
@@ -1602,23 +1603,23 @@ const nG=eu[e]>9&&!el[e]
 if(t===n5){tt(e,el[e]===2?cY:ez(i.pal.peak,e))
 continue
 }
-if(t===ty){tt(e,ez(i.pal.high,e))
+if(t===tb){tt(e,ez(i.pal.high,e))
 continue
 }
 const C=(N[e]-tD)/(1-tD)/ns
 tt(e,C<0.25&&eu[e]>9?ez(i.pal.low,e):ez(i.pal.land,e))
 if(nt?.[e]===2){tt(e,0x0a)
-if(eu[e]>7)et[e]=1}else if(nt?.[e]===3&&nG){et[e]=3
+if(eu[e]>7)en[e]=1}else if(nt?.[e]===3&&nG){en[e]=3
 tt(e,eu[e]<20||G(22,e)<0.06?14:4)}else if(nt?.[e]===4)tt(e,18)
 else if(nt?.[e]===1)tt(e,ez(i.pal.land,e))
 if(lF[e]===1&&nG)tt(e,ez(i.pal.hill,e))
-if(nG&&lF[e]<0){if(as('desert',e)){et[e]=3
-tt(e,as('desert',e,0.02)&&G(22,e)>0.06?4:14)}else if(as('swamp',e)){et[e]=4
-tt(e,sU[e]>0.45&&G(23,e)>0.2?3:0)}else if(as('cold',e)){et[e]=5
+if(nG&&lF[e]<0){if(as('desert',e)){en[e]=3
+tt(e,as('desert',e,0.02)&&G(22,e)>0.06?4:14)}else if(as('swamp',e)){en[e]=4
+tt(e,sU[e]>0.45&&G(23,e)>0.2?3:0)}else if(as('cold',e)){en[e]=5
 const na=as('cold',e,0.03)
-tt(e,na&&sU[e]>0.7?[2,3,4][i.landscape]:18)}else if(as('flowers',e)){et[e]=2
+tt(e,na&&sU[e]>0.7?[2,3,4][i.landscape]:18)}else if(as('flowers',e)){en[e]=2
 tt(e,15)}}
-if(as('forest',e)&&!et[e]&&eu[e]>7)et[e]=1
+if(as('forest',e)&&!en[e]&&eu[e]>7)en[e]=1
 const oQ=hS[e]
 if(oQ>0&&oQ<=4&&eu[e]>6){const s=uq[e]
 if(s<0.3*oy){if(oQ<=1&&G(24,e)<0.5)tt(e,3)}else if(s<0.55*oy){}else if(s>1-0.22*oy&&el[e]!==3){if(oQ>=2&&!at[e]&&!rE[e])cQ.push(e)
@@ -1627,12 +1628,12 @@ if(oQ<=ov)tt(e,ez(i.pal.coast,e))
 else if(oQ<=ov+1)tt(e,i.pal.coast.find((v)=>n3[v]==='meadow')??tC[e])}}}
 for(const e of cQ)p[e]=Math.min(60,p[e]+3)
 if(i.access>0)
-for(let e=0;e<h;e++){if(S[e]!==ty||n3[tC[e]]!=='mine'||tx[e]||G(25,e)>=i.access/100)continue
+for(let e=0;e<h;e++){if(S[e]!==tb||n3[tC[e]]!=='mine'||tj[e]||G(25,e)>=i.access/100)continue
 oG(e,i.pal.hill.find((v)=>n3[v]==='alp')??18,50)
 for(let t=0;t<6;t++){const c=u.nb[e*6+t]
-if(S[c]===ty&&p[c]>p[e])p[c]=p[e]}}
+if(S[c]===tb&&p[c]>p[e])p[c]=p[e]}}
 for(let e=0;e<h;e++)if(at[e]&&S[e]!==$)p[e]=Math.min(p[e],ev+at[e])
-tE(p)
+tT(p)
 oD()
 const hE=()=>{for(let e=0;e<h;e++){const r=(c)=>oi[c]*64+tC[c]
 const m=r(e)
@@ -1642,7 +1643,7 @@ a.t2[e]=Math.max(m,td,r(u.nb[e*6+3]))&63}}
 hE()
 a.bq=S2.buildSites(a)
 const sM=new Map()
-for(const g of ig){let i4=-1
+for(const g of iy){let i4=-1
 let c3=99
 u.disk(g,9,(c,b)=>{if(b<c3&&A.images(c).length===A.images(g).length&&A.images(c).every((t)=>S2.isCastle(a.bq[t]))){c3=b
 i4=c}})
@@ -1653,7 +1654,7 @@ const e2=new Uint8Array(h)
 for(let e=0;e<h;e++)e2[e]=a.walkable(e)?1:0
 const eI=(a.paths=a.hq.map((g)=>u.bfs([g],(c)=>e2[c])))
 a.walk=e2
-if(i.harbors)hm({map:a,cfg:i,photo:X,sym:A,walk:e2,paths:eI,privateSea:oB,R:G,warn:eJ})
+if(i.harbors)hm({map:a,cfg:i,photo:K,sym:A,walk:e2,paths:eI,privateSea:oB,R:G,warn:eJ})
 let nD=null
 if(n$){const t9=Uint8Array.from(a.bq,(r)=>(S2.isBuild(r)?1:0))
 a.ways=S2.ways(a,eI)
@@ -1662,11 +1663,11 @@ if(n$.gate){let eP=1e9
 for(const m of a.hq)for(const l of a.hq)if(m!==l)eP=Math.min(eP,u.dist(m,l))
 return{gated:true,split:a.hq.some((g)=>eI[0][g]<0),far:Math.max(...nD),gap:eP}}}
 a.harborOwner=a.harbors.map((e)=>S2.nearestPlayer(eI,e))
-const tw=new Uint8Array(h)
-for(const g of nR.map((e)=>sM.get(e)))u.disk(g,7,(c,b)=>(tw[c]=Math.max(tw[c],b<=3?2:1)))
-for(const g of a.harbors)u.disk(g,3,(c,b)=>(tw[c]=Math.max(tw[c],b<=2?2:1)))
+const tk=new Uint8Array(h)
+for(const g of nR.map((e)=>sM.get(e)))u.disk(g,7,(c,b)=>(tk[c]=Math.max(tk[c],b<=3?2:1)))
+for(const g of a.harbors)u.disk(g,3,(c,b)=>(tk[c]=Math.max(tk[c],b<=2?2:1)))
 const ac=(a.rockNode=new Uint8Array(h))
-a.given=tx
+a.given=tj
 const aE=(a.arable=new Uint8Array(h))
 const a9=new Uint8Array(h)
 for(let e=0;e<h;e++){const aD=S2.flagsAround(u,a.t1,a.t2,e)>>8
@@ -1678,62 +1679,62 @@ const h7=nu(nP(40,8,2),(e)=>ac[e])
 const tZ=['coal','iron','granite','gold'].map((t)=>i[t])
 const eB=tZ.reduce((m,l)=>m+l,0)
 const tG=(e)=>ej(Math.round((i.richness/100)*7+(G(41,e)-0.5)*3),1,7)
-for(let e=0;e<h;e++){if(ac[e]){let ek=tx[e]
+for(let e=0;e<h;e++){if(ac[e]){let ek=tj[e]
 if(!ek&&eB){let v=h7[e]*eB
 let t=0
 while(t<3&&v>tZ[t])v-=tZ[t++]
 ek=[e9.coal,e9.iron,e9.granite,e9.gold][t]}
-a.res[e]=ek?ek+(tx[e]?Math.max(4,tG(e)):tG(e)):0}else if(a9[e]){if(hi[e]>=0)a.res[e]=0x87}else if(aE[e])a.res[e]=0x21}
+a.res[e]=ek?ek+(tj[e]?Math.max(4,tG(e)):tG(e)):0}else if(a9[e]){if(hi[e]>=0)a.res[e]=0x87}else if(aE[e])a.res[e]=0x21}
 const tM=[[0,1,2,6,7,8],[0,1,7],[0,1,2,6]][i.landscape]
 const c9=oW(42,12,3)
 const s6=i.trees/100
 const oI=i.groves/100
-const cK=(e)=>e2[e]&&tw[e]<2&&!e0[e]
+const cK=(e)=>e2[e]&&tk[e]<2&&!e0[e]
 for(let e=0;e<h;e++){if(!cK(e))continue
 let o=0
 if(aE[e]){o=c9[e]>1-s6*(0.45-0.1*oI)?0.5+0.18*oI:s6*0.02*(1-oI)
-if(nt)o*=1-X.trust
-if(et[e]===1)o=0.68
+if(nt)o*=1-K.trust
+if(en[e]===1)o=0.68
 if(o8[e])o=0.75
-if(et[e]===2)o*=0.15}else if(ac[e])o=i.mountTrees/100
-else if(et[e]===3&&i.landscape===0)o=0.03
-else if(n3[tC[e]]==='alp'&&S[e]!==ty)o=s6*0.05*(1-oI)
-if(tw[e]&&!o8[e])o*=0.15
-if(G(43,e)<o){const hu=et[e]===3
+if(en[e]===2)o*=0.15}else if(ac[e])o=i.mountTrees/100
+else if(en[e]===3&&i.landscape===0)o=0.03
+else if(n3[tC[e]]==='alp'&&S[e]!==tb)o=s6*0.05*(1-oI)
+if(tk[e]&&!o8[e])o*=0.15
+if(G(43,e)<o){const hu=en[e]===3
 a.setTree(e,hu?3+Math.floor(G(44,e)*2):tM[Math.floor(((c9[e]*7+G(44,e))%1)*tM.length)],Math.floor(G(45,e)*8))}}
 if(oI){const lR=[]
-for(let e=0;e<h;e++){if(!a.isTree(e)||G(57,e)>=oI||et[e]===3)continue
+for(let e=0;e<h;e++){if(!a.isTree(e)||G(57,e)>=oI||en[e]===3)continue
 let s=0
 for(let t=0;t<6;t++)if(a.isTree(u.nb[e*6+t]))s++
 if(!s)lR.push(e)}
 for(const e of lR)a.objT[e]=a.objI[e]=0}
 for(let e=0;e<h;e++)
-if(e===nh[e]&&e2[e]&&(aE[e]||n3[tC[e]]==='alp')&&!tw[e]&&G(46,e)<(i.rocks/100)*0.004)sW.push([e,2+Math.floor(G(47,e)*2),0])
+if(e===nh[e]&&e2[e]&&(aE[e]||n3[tC[e]]==='alp')&&!tk[e]&&G(46,e)<(i.rocks/100)*0.004)sW.push([e,2+Math.floor(G(47,e)*2),0])
 for(const[s,d,dw]of sW)
 u.disk(s,d,(c,b)=>{if(!dw&&G(48,c)>0.8-b*0.18)return
 if(dw&&G(48,c)>0.85-b*0.15)return
 for(const t of A.images(c))
 if(cK(t)&&!ac[t])a.setGranite(t,G(49,t)<0.5?0:1,6-b-Math.floor(G(50,t)*2))})
 for(let e=0;e<h;e++)
-if(ac[e]&&!a.objT[e]&&tw[e]<2&&G(51,e)<i.mountRocks/100)a.setGranite(e,0,1+Math.floor(G(52,e)*5))
-tE(a.objT)
-tE(a.objI)
-tE(a.res)
-const dv=(rp)=>n$&&S2.supply({map:a,cfg:i,plan:n$.plan,sym:A,keep:tw,river:e0,R:G,outer:rp})
+if(ac[e]&&!a.objT[e]&&tk[e]<2&&G(51,e)<i.mountRocks/100)a.setGranite(e,0,1+Math.floor(G(52,e)*5))
+tT(a.objT)
+tT(a.objI)
+tT(a.res)
+const dv=(rp)=>n$&&S2.supply({map:a,cfg:i,plan:n$.plan,sym:A,keep:tk,river:e0,R:G,outer:rp})
 dv(false)
-if(i.balance&&a.hq.length>1){ur({map:a,cfg:i,g:u,sym:A,walk:e2,keep:tw,R:G,warn:eJ,trees:tM,river:e0})
+if(i.balance&&a.hq.length>1){ur({map:a,cfg:i,g:u,sym:A,walk:e2,keep:tk,R:G,warn:eJ,trees:tM,river:e0})
 dv(true)}
 const hV=[0x00,0x01,0x02,0x03,0x04,0x09,0x0a,0x0e,0x0f,0x10,0x11,0x12,0x13,0x14,0x22,0x23,0x24,0x25,0x26,0x27,0x28,0x29,0x2a]
 const uu=[0x09,0x0a,0x28,0x29,0x2a]
 const l7=[0x02,0x03,0x04,0x07,0x08,0x23,0x24,0x25,0x26,0x27]
 if(i.landscape===0)l7.push(0x0c,0x0d)
-for(let e=0;e<h;e++){if(a.objT[e]||!e2[e]||tw[e]===2||e0[e])continue
-const j=aE[e]?(et[e]===2?uu:hV):l7
-if(G(53,e)<(i.deco/100)*(et[e]===2?0.35:aE[e]?0.1:0.05)){a.objT[e]=0xc8
+for(let e=0;e<h;e++){if(a.objT[e]||!e2[e]||tk[e]===2||e0[e])continue
+const j=aE[e]?(en[e]===2?uu:hV):l7
+if(G(53,e)<(i.deco/100)*(en[e]===2?0.35:aE[e]?0.1:0.05)){a.objT[e]=0xc8
 a.objI[e]=j[Math.floor(G(54,e)*j.length)]}}
 for(let e=0;e<h;e++){if(G(55,e)>=(i.animals/100)*0.012)continue
 const d=G(56,e)
-if(a9[e]){if(a.res[e]===0x87&&d<0.6)a.animal[e]=5}else if(aE[e]&&!a.isRock(e)&&tw[e]<2)a.animal[e]=et[e]===1||a.isTree(e)?[2,3,4,4][Math.floor(d*4)]:[1,1,6,4,3][Math.floor(d*5)]}
+if(a9[e]){if(a.res[e]===0x87&&d<0.6)a.animal[e]=5}else if(aE[e]&&!a.isRock(e)&&tk[e]<2)a.animal[e]=en[e]===1||a.isTree(e)?[2,3,4,4][Math.floor(d*4)]:[1,1,6,4,3][Math.floor(d*5)]}
 a.bq=S2.buildSites(a)
 a.hq.forEach((e,o)=>{if(!S2.isCastle(a.bq[e]))eJ('error',`Spieler ${o+1}: Der Startplatz ist nicht bebaubar.`)})
 a.updateRegions()
@@ -1748,7 +1749,7 @@ let aN=1e9
 eI.forEach((b,o)=>{if(b[e]>=0&&b[e]<aN){aN=b[e]
 P=o}})
 return P}
-function hm({map:a,cfg:i,photo:X,sym:A,walk:e2,paths:eI,privateSea:oB,R:G,warn:eJ}){const{g:u}=a
+function hm({map:a,cfg:i,photo:K,sym:A,walk:e2,paths:eI,privateSea:oB,R:G,warn:eJ}){const{g:u}=a
 const h=u.n
 const sQ=new Uint8Array(h)
 const o6=new Uint8Array(h)
@@ -1814,44 +1815,44 @@ tn.filter((s)=>s.seas.some((k)=>k.has(n))&&!t1.has(Q.id[s.i])).map((s)=>({c:s,v:
 let j=a6
 for(;;){const ee=new Map()
 for(const p of j)for(const n of p.seas)ee.set(n,(ee.get(n)||0)+1)
-const tj=j.filter((p)=>[...p.seas].some((n)=>ee.get(n)>1))
-if(tj.length===j.length)break
-j=tj}
+const tq=j.filter((p)=>[...p.seas].some((n)=>ee.get(n)>1))
+if(tq.length===j.length)break
+j=tq}
 a.harbors=j.map((p)=>p.i)
-if(!a.harbors.length&&(X||i.sea>8))eJ('info','Keine sinnvollen Hafenplätze gefunden, die Karte wird ohne Seefahrt gespielt.')}
-S2.homeZone=function(a,aK=30){const et=new Int8Array(a.g.n).fill(-1)
+if(!a.harbors.length&&(K||i.sea>8))eJ('info','Keine sinnvollen Hafenplätze gefunden, die Karte wird ohne Seefahrt gespielt.')}
+S2.homeZone=function(a,aK=30){const en=new Int8Array(a.g.n).fill(-1)
 for(let e=0;e<a.g.n;e++){const o=S2.nearestPlayer(a.paths,e)
-if(o>=0&&a.paths[o][e]<=aK)et[e]=o}
-return et}
-function ur({map:a,cfg:i,g:u,sym:A,keep:tw,R:G,warn:eJ,trees:tM,river:e0}){const aF=a.hq.map((g)=>a.hq.findIndex((d)=>A.rep[d]===A.rep[g]))
+if(o>=0&&a.paths[o][e]<=aK)en[e]=o}
+return en}
+function ur({map:a,cfg:i,g:u,sym:A,keep:tk,R:G,warn:eJ,trees:tM,river:e0}){const aF=a.hq.map((g)=>a.hq.findIndex((d)=>A.rep[d]===A.rep[g]))
 const rr=[...new Set(aF)]
 const it=rr.length
 if(it<2)return
 const ew=S2.homeZone(a)
-const et=ew.map((o)=>rr.indexOf(o))
+const en=ew.map((o)=>rr.indexOf(o))
 const ny=(e,f)=>A.images(e).forEach(f)
 const a7=(e)=>ny(e,(t)=>(a.objT[t]=a.objI[t]=0))
 const rO=(e,r)=>ny(e,(t)=>(a.res[t]=r))
 const t5=Array.from({length:it},()=>[])
-for(let e=0;e<u.n;e++)if(et[e]>=0)t5[et[e]].push(e)
+for(let e=0;e<u.n;e++)if(en[e]>=0)t5[en[e]].push(e)
 t5.forEach((C)=>C.sort((m,l)=>G(70,m)-G(70,l)))
 const nc=(f)=>Math.round(t5.reduce((n,C)=>n+f(C),0)/it)
 const ee=(C,f)=>C.reduce((n,e)=>n+f(e),0)
 const al=(e)=>(a.isTree(e)?1:0)
 const oX=(e)=>(a.isRock(e)?a.objI[e]:0)
-const dm=(e)=>!a.objT[e]&&a.arable[e]&&!tw[e]&&!e0[e]
+const dm=(e)=>!a.objT[e]&&a.arable[e]&&!tk[e]&&!e0[e]
 const hZ=nc((C)=>ee(C,al))
 const hQ=nc((C)=>ee(C,oX))
 t5.forEach((C)=>{let b=hZ-ee(C,al)
 const cC=(e)=>{let s=0
 for(let t=0;t<6;t++)s+=al(u.nb[e*6+t])
 return s}
-for(let tR=2;b&&tR>=0;tR--)
+for(let tS=2;b&&tS>=0;tS--)
 for(let tF=true;tF&&b;){tF=false
 for(const e of C){if(!b)break
-if(b<0&&al(e)&&cC(e)<=5-2*tR){a7(e)
+if(b<0&&al(e)&&cC(e)<=5-2*tS){a7(e)
 b++
-tF=true}else if(b>0&&dm(e)&&cC(e)>=tR){ny(e,(t)=>a.setTree(t,tM[Math.floor(G(44,e)*tM.length)],Math.floor(G(45,e)*8)))
+tF=true}else if(b>0&&dm(e)&&cC(e)>=tS){ny(e,(t)=>a.setTree(t,tM[Math.floor(G(44,e)*tM.length)],Math.floor(G(45,e)*8)))
 b--
 tF=true}}}
 let d=hQ-ee(C,oX)
@@ -1898,10 +1899,10 @@ rO(e,a.res[e]+g)
 eU[t]-=g}})
 const i8=r3(e9.granite)
 const to=Math.min(...ag.map((C)=>ee(C,i8)))
-ag.forEach((C)=>{let iv=ee(C,i8)-to
-for(const e of C){const g=Math.min(i8(e),iv)
+ag.forEach((C)=>{let iw=ee(C,i8)-to
+for(const e of C){const g=Math.min(i8(e),iw)
 if(g>0)rO(e,i8(e)===g?0:a.res[e]-g)
-iv-=g}})}})()})
+iw-=g}})}})()})
 S2_PARTS.at(-1)()
 </script> <script>
 S2_PARTS.push(function(){'use strict';(()=>{const n4=S2.MINERALS
@@ -1913,14 +1914,14 @@ return eh}
 function hY(a,eh){const{g:u,hq:Y}=a
 const h=u.n
 const it=Y.length
-const tm=new Int8Array(h).fill(-1)
+const tp=new Int8Array(h).fill(-1)
 const aT=Y.map(()=>0)
 const aP=Y.map(()=>({tree:0,rock:0,coal:0,iron:0,gold:0,granite:0}))
 const aU=Y.map(()=>({coal:null,iron:null,gold:null,contact:null}))
 const nX=Y.map((g)=>[g])
 const rU=Y.map(()=>3)
 const le=Y.map(()=>[])
-const h2=(o,e)=>{tm[e]=o
+const h2=(o,e)=>{tp[e]=o
 aT[o]++
 const n=aP[o]
 if(a.isTree(e))n.tree++
@@ -1932,16 +1933,16 @@ const tV=new Float32Array(h).fill(-1)
 const tJ=Y.map(()=>[])
 const nl=Y.map(()=>false)
 const oT=(o,E,d)=>{nX.forEach((j,U)=>{if(U!==o&&!(nl[o]&&nl[U])&&j.some((k)=>u.dist(k,E)<=19))nl[o]=nl[U]=true})
-u.disk(E,d,(c)=>{if(tm[c]>=0)return
+u.disk(E,d,(c)=>{if(tp[c]>=0)return
 h2(o,c)
 if(eh[c]>=2&&a.paths[o][c]>=0)tJ[o].push(c)})
 u.disk(E,d+9,(c)=>(tV[c]=-1))}
 const uY=(e)=>{if(tV[e]<0){let r=0
-u.disk(e,eh[e]>=3?9:8,(c)=>{if(tm[c]<0&&a.walk[c])r+=a.rockNode[c]?1.6:1})
+u.disk(e,eh[e]>=3?9:8,(c)=>{if(tp[c]<0&&a.walk[c])r+=a.rockNode[c]?1.6:1})
 tV[e]=r}
 return tV[e]}
 Y.forEach((g,o)=>oT(o,g,9))
-for(let v=1;v<=cj;v++){const ah=Y.map((tb,o)=>(o+v)%it)
+for(let v=1;v<=cj;v++){const ah=Y.map((tv,o)=>(o+v)%it)
 for(const o of ah){const n=aP[o]
 rU[o]+=0.35+Math.min(0.5,n.tree/220)+Math.min(0.5,n.rock/110)
 while(rU[o]>=1){let P=-1
@@ -1959,14 +1960,14 @@ rU[o]--}
 for(const q of['coal','iron','gold'])if(aU[o][q]===null&&n[q]>=25)aU[o][q]=v
 if(aU[o].contact===null&&nl[o])aU[o].contact=v}
 aT.forEach((m,o)=>le[o].push(m))}
-return{owner:tm,area:aT,first:aU,posts:nX,growth:le}}
+return{owner:tp,area:aT,first:aU,posts:nX,growth:le}}
 S2.analyze=function(B){const{map:a}=B
 const{g:u,hq:Y}=a
 const eh=di(a)
-const et=S2.homeZone(a)
+const en=S2.homeZone(a)
 const tH=Y.map((g,o)=>({player:o+1,castle:0,house:0,hut:0,mine:0,farm:0,tree:0,rock:0,coal:0,iron:0,gold:0,granite:0,fish:0,game:0,harbor:0,enemy:Infinity,}))
-for(let e=0;e<u.n;e++){let o=et[e]
-if(o<0&&a.res[e]===0x87)for(let t=0;t<6&&o<0;t++)o=et[u.nb[e*6+t]]
+for(let e=0;e<u.n;e++){let o=en[e]
+if(o<0&&a.res[e]===0x87)for(let t=0;t<6&&o<0;t++)o=en[u.nb[e*6+t]]
 if(o<0)continue
 const n=tH[o]
 if(eh[e]===4)n.castle++
@@ -1995,19 +1996,19 @@ n.parts=Object.fromEntries(nd.map(([t,,r])=>[t,Math.round(r[o]*100)]))
 n.first=rS.first[o]
 n.area=rS.area[o]})
 const sJ=tH.map((n)=>n.score)
-const tf=sJ.length?Math.max(...sJ)-Math.min(...sJ):0
-const sp=tf<=6?'sehr ausgewogen':tf<=14?'ausgewogen':tf<=28?'leicht unausgewogen':'unausgewogen'
-const eC=S2.mapReport(B)
-return{stats:tH,sim:rS,spread:tf,grade:sp,zone:et,rounds:cj,report:eC,plan:B.plan,checks:S2.checklist(B,eC,tf)}}
+const tg=sJ.length?Math.max(...sJ)-Math.min(...sJ):0
+const sp=tg<=6?'sehr ausgewogen':tg<=14?'ausgewogen':tg<=28?'leicht unausgewogen':'unausgewogen'
+const eR=S2.mapReport(B)
+return{stats:tH,sim:rS,spread:tg,grade:sp,zone:en,rounds:cj,report:eR,plan:B.plan,checks:S2.checklist(B,eR,tg)}}
 S2.MILITARY={barracks:{label:'Baracke',many:'Baracken',radius:8,site:2,boards:2,stones:0,men:2},guardhouse:{label:'Wachstube',many:'Wachstuben',radius:9,site:2,boards:2,stones:3,men:3},watchtower:{label:'Wachturm',many:'Wachtürme',radius:10,site:3,boards:3,stones:5,men:6},fortress:{label:'Wachburg',many:'Wachburgen',radius:11,site:4,boards:4,stones:7,men:9},}
-S2.expansion=function({map:a,plan:L},tT='mixed'){const{g:u,hq:Y,harbors:nY}=a
+S2.expansion=function({map:a,plan:L},tN='mixed'){const{g:u,hq:Y,harbors:nY}=a
 const{n:h}=u
 const rK=25
 const eh=di(a)
 const eF=Object.entries(S2.MILITARY).map(([F,t])=>({key:F,...t}))
 const a2=[...eF].reverse()
-const lw=(e)=>(tT==='mixed'?a2.find((t)=>eh[e]>=t.site):eh[e]>=S2.MILITARY[tT].site?eF.find((t)=>t.key===tT):null)
-const tm=new Int8Array(h).fill(-1)
+const lw=(e)=>(tN==='mixed'?a2.find((t)=>eh[e]>=t.site):eh[e]>=S2.MILITARY[tN].site?eF.find((t)=>t.key===tN):null)
+const tp=new Int8Array(h).fill(-1)
 const Q=u.components((e)=>a.walk[e])
 const oc=nY.length?u.components((e)=>a.isSea(e)):null
 const l9=nY.map((p)=>{const n=new Set()
@@ -2015,35 +2016,35 @@ u.disk(p,2,(c)=>oc.id[c]>=0&&oc.list[oc.id[c]].size>=128&&n.add(oc.id[c]))
 return n})
 const lZ=new Map(nY.map((p,t)=>[p,t]))
 const sv=(o,e)=>!L||!a.ways||a.ways[o][e]<=L.limit
-const tp=Y.map((g)=>({posts:[],ports:[],used:Object.fromEntries(eF.map((t)=>[t.key,0])),area:0,boards:0,stones:0,men:0,contact:null,lands:new Set([Q.id[g]]),seas:new Set(),queue:[],}))
+const tf=Y.map((g)=>({posts:[],ports:[],used:Object.fromEntries(eF.map((t)=>[t.key,0])),area:0,boards:0,stones:0,men:0,contact:null,lands:new Set([Q.id[g]]),seas:new Set(),queue:[],}))
 const lM=new Uint8Array(h)
 const tV=(e,d)=>{let r=0
-u.disk(e,d,(c)=>(r+=tm[c]<0&&a.walk[c]?1:0))
+u.disk(e,d,(c)=>(r+=tp[c]<0&&a.walk[c]?1:0))
 return r}
-const iT=(n,e,r)=>(n.queue[r]??=[]).push(e)
-const oT=(o,E,d)=>{const n=tp[o]
+const iN=(n,e,r)=>(n.queue[r]??=[]).push(e)
+const oT=(o,E,d)=>{const n=tf[o]
 let nl=false
 lM[E]=1
-u.disk(E,d,(c,b)=>{if(tm[c]>=0){nl||=tm[c]!==o
+u.disk(E,d,(c,b)=>{if(tp[c]>=0){nl||=tp[c]!==o
 return
 }
-tm[c]=o
+tp[c]=o
 if(a.walk[c])n.area++
 if(lZ.has(c))for(const k of l9[lZ.get(c)])n.seas.add(k)})
-u.disk(E,d-1,(c)=>{if(tm[c]!==o||!n.lands.has(Q.id[c])||!sv(o,c))return
+u.disk(E,d-1,(c)=>{if(tp[c]!==o||!n.lands.has(Q.id[c])||!sv(o,c))return
 const t=lw(c)
-if(t)iT(n,c,3*t.radius*(t.radius+1)+1)})
+if(t)iN(n,c,3*t.radius*(t.radius+1)+1)})
 if(nl)
-u.disk(E,d,(c)=>{const U=tm[c]
+u.disk(E,d,(c)=>{const U=tp[c]
 if(U<0||U===o)return
 n.contact??=n.posts.length
-tp[U].contact??=tp[U].posts.length})}
-const rM=(o)=>{const n=tp[o]
+tf[U].contact??=tf[U].posts.length})}
+const rM=(o)=>{const n=tf[o]
 for(let r=n.queue.length-1;r>=rK;r--){const I=n.queue[r]
 while(I?.length){const e=I.pop()
 const t=lw(e)
-const ik=tV(e,t.radius)
-if(ik<r){if(ik>=rK)iT(n,e,ik)
+const ix=tV(e,t.radius)
+if(ix<r){if(ix>=rK)iN(n,e,ix)
 continue
 }
 let eW=false
@@ -2059,7 +2060,7 @@ return true}
 n.queue.length=r}
 let P=-1
 let aA=rK-1
-nY.forEach((p,t)=>{if(tm[p]>=0||n.lands.has(Q.id[p])||!sv(o,p)||![...l9[t]].some((k)=>n.seas.has(k)))return
+nY.forEach((p,t)=>{if(tp[p]>=0||n.lands.has(Q.id[p])||!sv(o,p)||![...l9[t]].some((k)=>n.seas.has(k)))return
 const r=tV(p,8)
 if(r>aA){aA=r
 P=p}})
@@ -2073,10 +2074,10 @@ for(let tF=true;tF;){tF=false
 for(let o=0;o<Y.length;o++)if(rM(o))tF=true}
 let ew=0
 let lo=0
-for(let e=0;e<h;e++){if(!a.walk[e]||!tp.some((n,o)=>n.lands.has(Q.id[e])&&sv(o,e)))continue
+for(let e=0;e<h;e++){if(!a.walk[e]||!tf.some((n,o)=>n.lands.has(Q.id[e])&&sv(o,e)))continue
 ew++
-if(tm[e]>=0)lo++}
-return{type:tT,owner:tm,limited:!!L,cover:ew?lo/ew:0,posts:tp.map((n)=>n.posts),ports:tp.map((n)=>n.ports),players:tp.map(({posts:nX,ports:sP,used:ak,area:aT,boards:r8,stones:s4,men:ht,contact:nD})=>({count:nX.length,ports:sP.length,used:ak,area:aT,boards:r8,stones:s4,men:ht,contact:nD})),}}
+if(tp[e]>=0)lo++}
+return{type:tN,owner:tp,limited:!!L,cover:ew?lo/ew:0,posts:tf.map((n)=>n.posts),ports:tf.map((n)=>n.ports),players:tf.map(({posts:nX,ports:sP,used:ak,area:aT,boards:r8,stones:s4,men:ht,contact:nD})=>({count:nX.length,ports:sP.length,used:ak,area:aT,boards:r8,stones:s4,men:ht,contact:nD})),}}
 const eQ={NONE:0,FLAG:1,HUT:2,HOUSE:3,CASTLE:4,MINE:5}
 const cT=1
 const cE=2
@@ -2084,11 +2085,11 @@ const rZ=3
 const rB=4
 const ie=5
 const[tl,rJ,rX,dX,oj,d6]=[0,1,2,3,4,5]
-S2.rttrSites=function(a){const{g:u,h:p,objT:e6,objI:tq,t1:ep,t2:eT}=a
+S2.rttrSites=function(a){const{g:u,h:p,objT:e6,objI:tz,t1:em,t2:eT}=a
 const{nb:V,n:h}=u
 const te=new Uint8Array(h)
 for(let e=0;e<h;e++){const v=e6[e]
-const t=tq[e]
+const t=tz[e]
 if(v>=0xc4&&v<=0xc6)te[e]=cT
 else if(v===0xcc||v===0xcd)te[e]=cE
 else if(v===0xc8||v===0xc9){if(t===0x0b||(t>=0x15&&t<=0x21)||(t>=0x2c&&t<=0x35))te[e]=rZ
@@ -2100,7 +2101,7 @@ const aj=(e,b)=>te[V[e*6+b]]
 const c5=(e)=>{for(let b=0;b<6;b++)if(aj(e,b)===ie)return true
 return false}
 const ao=new Uint16Array(h)
-for(let e=0;e<h;e++)ao[e]=S2.flagsAround(u,ep,eT,e)
+for(let e=0;e<h;e++)ao[e]=S2.flagsAround(u,em,eT,e)
 const uk=(e)=>!te[e]&&!(ao[e]&2)&&!(ao[e]&0x100)&&!c5(e)
 const y=new Uint8Array(h)
 for(let e=0;e<h;e++){if(te[e]||ao[e]&2||ao[e]&0x100)continue
@@ -2162,16 +2163,16 @@ if(a.animal[e]&&a.animal[e]!==5)l.game++
 if(S[e]>=0)l.ore[S[e]]+=a.res[e]&7}
 const aO=u.components((e)=>e2[e])
 const t1=aO.list.filter((s)=>s.size>=30).sort((m,l)=>l.size-m.size).slice(0,25).map((s)=>({id:s.id,size:s.size,players:[],harbors:0,...te()}))
-const iQ=new Map(t1.map((C)=>[C.id,C]))
-for(let e=0;e<h;e++){const C=e2[e]&&iQ.get(aO.id[e])
+const iZ=new Map(t1.map((C)=>[C.id,C]))
+for(let e=0;e<h;e++){const C=e2[e]&&iZ.get(aO.id[e])
 if(C)H(C,e)}
-Y.forEach((g,o)=>iQ.get(aO.id[g])?.players.push(o+1))
-a.harbors.forEach((e)=>iQ.get(aO.id[e])&&iQ.get(aO.id[e]).harbors++)
+Y.forEach((g,o)=>iZ.get(aO.id[g])?.players.push(o+1))
+a.harbors.forEach((e)=>iZ.get(aO.id[e])&&iZ.get(aO.id[e]).harbors++)
 const lB=new Uint8Array(h)
-const tm=new Int8Array(h).fill(-1)
+const tp=new Int8Array(h).fill(-1)
 Y.forEach((g,o)=>u.disk(g,9,(c)=>{lB[c]++
-tm[c]=o}))
-const tJ=(e,o)=>lB[e]===1&&tm[e]===o
+tp[c]=o}))
+const tJ=(e,o)=>lB[e]===1&&tp[e]===o
 const eq=(e,o)=>{if(!tJ(e,o))return false
 for(let b=0;b<6;b++)if(!tJ(V[e*6+b],o))return false
 return true}
@@ -2192,11 +2193,11 @@ if(n.fish===null||r<n.fish)for(let t=0;t<6;t++)if(i1[V[e*6+t]])n.fish=r
 if(eI.every((U,t)=>t===o||U[e]<0||U[e]>r))H(n.closest,e)}
 return n})
 return{totals:eV,lands:t1,starts:tr,radii:rQ,size:[u.w,u.h],landscape:a.landscape}}
-S2.checklist=function({map:a,cfg:i,plan:L},eC,tf){const{g:u}=a
+S2.checklist=function({map:a,cfg:i,plan:L},eR,tg){const{g:u}=a
 const y=[]
-const H=(th,en,e1)=>y.push({ok:th,label:en,value:e1})
+const H=(th,ea,e1)=>y.push({ok:th,label:ea,value:e1})
 const ay=(r)=>(Math.min(...r)===Math.max(...r)?`${r[0]}`:`${Math.min(...r)} bis ${Math.max(...r)}`)
-const{starts:tr,totals:eV,lands:t1}=eC
+const{starts:tr,totals:eV,lands:t1}=eR
 const eW=(t)=>tr.map((n)=>n.radius[1][t])
 if(L){const nl=L.players.map((o)=>o.contact)
 if(nl.length>1)H(L.met,'Gegnerkontakt in der Spielzeit',nl.includes(null)?'nicht für alle Spieler':`nach etwa ${ay(nl)} von ${L.minutes} Minuten${L.sea?', teils per Schiff':''}`)
@@ -2205,7 +2206,7 @@ const dA=(j)=>(j.every((t)=>nr(t)>=L.minutes)?`für ${L.minutes} Minuten`:`nur f
 const t6=L.kinds.filter((t)=>t!=='stone')
 H(nr('stone')>=L.minutes,'Genug Steine',dA(['stone']))
 if(t6.length)H(t6.every((t)=>nr(t)>=L.minutes),'Genug Erz für Bergwerke',dA(t6))}
-if(tr.length>1){H(tf<=14,'Faire Startplätze',`${tf} Punkte Unterschied`)
+if(tr.length>1){H(tg<=14,'Faire Startplätze',`${tg} Punkte Unterschied`)
 const b=tr.map((n)=>n.enemies[0]?.steps).filter(Boolean)
 if(b.length===tr.length)H(Math.max(...b)<=Math.min(...b)*1.2,'Gegner gleich weit entfernt',`${ay(b)} Schritte`)
 else H(null,'Gegner gleich weit entfernt','teils nur per Schiff')
@@ -2230,11 +2231,11 @@ H(eV.deco>0,'Verzierungen',`${eV.deco}`)
 return y}
 S2.inspect=function(a){const y=[]
 const{g:u,hq:Y}=a
-const H=(tK,K)=>y.push({level:tK,text:K})
+const H=(tK,X)=>y.push({level:tK,text:X})
 if(!Y.length)H('warn','Die Karte hat keine Startplätze. Die Auswertung je Spieler entfällt.')
-const ij=new Set()
-for(let e=0;e<u.n;e++)for(const v of[a.t1[e],a.t2[e]])if(!S2.TEX[v]?.rttr)ij.add(v)
-if(ij.size)H('warn',`Texturen, die RTTR nicht kennt: ${[...ij].map((v)=>'0x'+v.toString(16).padStart(2,'0')).join(', ')}. Sie zählen hier als unpassierbar.`)
+const iq=new Set()
+for(let e=0;e<u.n;e++)for(const v of[a.t1[e],a.t2[e]])if(!S2.TEX[v]?.rttr)iq.add(v)
+if(iq.size)H('warn',`Texturen, die RTTR nicht kennt: ${[...iq].map((v)=>'0x'+v.toString(16).padStart(2,'0')).join(', ')}. Sie zählen hier als unpassierbar.`)
 if(Y.length>1&&Y.some((g)=>a.paths[0][g]<0))H('info','Nicht alle Spieler sind über Land verbunden. Angriffe brauchen dann Schiffe.')
 return y}
 S2.validate=function({map:a,cfg:i}){const y=[]
@@ -2305,8 +2306,8 @@ lj=i.file?open(i):S2.generate(i)
 F=t}
 return lj}
 return{map(i){const d=a4(i)
-const{g:u,paths:eI,ways:cn,zone:et,arable:aE,walk:e2,river:e0,rockNode:ma,given:mn,...a}=d.map
-return{cfg:{...d.cfg,photo:null},map:a,messages:d.opened?d.warnings:[...d.warnings,...S2.validate(d)]}},report:(i)=>S2.analyze(a4(i)),expansion:({task:o3,type:tT})=>S2.expansion(a4(o3),tT),spread(i){const d=a4(i)
+const{g:u,paths:eI,ways:cn,zone:en,arable:aE,walk:e2,river:e0,rockNode:ma,given:mn,...a}=d.map
+return{cfg:{...d.cfg,photo:null},map:a,messages:d.opened?d.warnings:[...d.warnings,...S2.validate(d)]}},report:(i)=>S2.analyze(a4(i)),expansion:({task:o3,type:tN})=>S2.expansion(a4(o3),tN),spread(i){const d=a4(i)
 return d.warnings.some((x)=>x.level==='error')||(d.plan&&!(d.plan.met&&d.plan.enough))?null:S2.analyze(d).spread},}}
 const mt=function(rc){const rT=rc()
 onmessage=({data:{op:nT,cfg:i}})=>{try{postMessage({value:rT[nT](i)})}catch(N){postMessage({error:N.message})}}}
@@ -2317,16 +2318,16 @@ let lO=null
 try{const ab=S2_PARTS.map((f)=>`;(${f})()`).join('\n')+`\n;(${mt})(${rc})`
 const op=URL.createObjectURL(new Blob([ab],{type:'text/javascript'}))
 for(let e=0;e<eo;e++){const eX={id:e,w:new Worker(op),job:null,used:0}
-eX.w.onmessage=({data:tO})=>{const{ok:th,fail:eZ}=eX.job
+eX.w.onmessage=({data:tI})=>{const{ok:th,fail:eZ}=eX.job
 eX.job=null
-'error'in tO?eZ(new Error(tO.error)):th({value:tO.value,slot:eX.id})
-tj()}
+'error'in tI?eZ(new Error(tI.error)):th({value:tI.value,slot:eX.id})
+tq()}
 eX.w.onerror=(N)=>{N.preventDefault()
 oo.splice(oo.indexOf(eX),1)
 if(eX.job)oV.unshift(eX.job)
-tj()}
+tq()}
 oo.push(eX)}}catch{oo.length=0}
-function tj(){while(oV.length){const nk=oV[0]
+function tq(){while(oV.length){const nk=oV[0]
 if(!oo.length){oV.shift()
 lO??=rc()
 setTimeout(()=>{try{nk.ok({value:lO[nk.op](nk.cfg),slot:0})}catch(N){nk.fail(N)}})
@@ -2340,8 +2341,8 @@ eX.job=nk
 eX.used=performance.now()
 eX.w.postMessage({op:nk.op,cfg:nk.cfg})}}
 S2.jobs={get threads(){return oo.length},run:(nT,i,hb=-1)=>new Promise((th,eZ)=>{oV.push({op:nT,cfg:structuredClone(i),prefer:hb,ok:th,fail:eZ})
-tj()}),}
-S2.reviveMap=(tO,x,p)=>Object.assign(Object.create(S2.GameMap.prototype),tO,{g:S2.grid(x,p)})})()
+tq()}),}
+S2.reviveMap=(tI,x,p)=>Object.assign(Object.create(S2.GameMap.prototype),tI,{g:S2.grid(x,p)})})()
 </script> <script>
 'use strict';(()=>{const rz=(sy)=>[1,3,5].map((t)=>parseInt(sy.slice(t,t+2),16))
 S2.SITE_COLORS={4:'#0f7a35',3:'#ffe23d',2:'#f0641e',5:'#2f6bff',1:'#c9ccd2'}
@@ -2353,20 +2354,20 @@ const dQ=[{0:'#649014',1:'#9c8058',2:'#ffffff',3:'#649014',4:'#c09c7c',5:'#1038a
 S2.STYLES={classic:{label:'Standard',players:['#2f6fd6','#e8c21c','#d63a2f','#8b45b8','#3a3f47','#35a04a','#ee8a1f','#f1f1f1'],res:{0x40:'#19191c',0x48:'#c85a28',0x50:'#facd1e',0x58:'#bebec8',0x80:'#78d2e6'},tree:'#1f4a14',rock:'#d9d7d0',harbor:'#0f3d5c',},analyzer:{label:'Mapanalyzer',players:['#dc2828','#285ae6','#f0dc1e','#a03cc8','#f08c14','#1ec8c8','#ffffff','#fa6eb4'],res:{0x40:'#141414',0x48:'#c87533',0x50:'#ffd700',0x58:'#ebebeb',0x80:'#78e6ff'},animals:{1:'#ff78c8',2:'#f06e14',3:'#96501e',4:'#d2a064',5:'#28c878',6:'#ffffff'},tree:'#0a320a',rock:'#bebebe',harbor:'#c800c8',},}
 S2.ANIMALS={1:'Hase',2:'Fuchs',3:'Hirsch',4:'Reh',5:'Ente',6:'Schaf'}
 const n0=6
-function h$(a,tz,sI,tA){const{g:u,h:p,t1:ep,t2:eT,landscape:ro}=a
+function h$(a,tE,sI,tO){const{g:u,h:p,t1:em,t2:eT,landscape:ro}=a
 const{nb:V,n:h}=u
 const y=new Uint8ClampedArray(h*n0*4)
 const eg=Array(64).fill([90,90,90])
-for(const t in S2.TEX){let s=rz(tA[t]||(tz==='analyzer'&&dQ[ro][t])||S2.TEX[t].colors[ro])
+for(const t in S2.TEX){let s=rz(tO[t]||(tE==='analyzer'&&dQ[ro][t])||S2.TEX[t].colors[ro])
 if(sI){const uW=(s[0]+s[1]+s[2])/3
 s=s.map((r)=>(r*(1-sI)+uW*sI)*0.85)}
 eg[t]=s}
-const ef=(E,s,C)=>{E*=4
+const ep=(E,s,C)=>{E*=4
 y[E]=s[0]*C
 y[E+1]=s[1]*C
 y[E+2]=s[2]*C
 y[E+3]=255}
-if(tz==='analyzer'){let ex=255
+if(tE==='analyzer'){let ex=255
 let er=0
 for(const r of p){if(r<ex)ex=r
 if(r>er)er=r}
@@ -2374,8 +2375,8 @@ const f=0.45/Math.max(1,er-ex)/3
 for(let e=0;e<h;e++){const to=p[e]+p[V[e*6+4]]-3*ex
 const m=0.7+f*(to+p[V[e*6+5]])
 const l=0.7+f*(to+p[V[e*6+3]])
-for(let t=0;t<3;t++){ef(e*n0+t,eg[ep[e]&63],m)
-ef(e*n0+3+t,eg[eT[e]&63],l)}}
+for(let t=0;t<3;t++){ep(e*n0+t,eg[em[e]&63],m)
+ep(e*n0+3+t,eg[eT[e]&63],l)}}
 return y}
 const t2=new Float32Array(h)
 for(let e=0;e<h;e++)t2[e]=0.62+(a.light(e)/128)*0.76
@@ -2384,14 +2385,14 @@ for(const t in S2.TEX)nv[t]=S2.KIND[t]==='water'||S2.KIND[t]==='river'||+t===0x1
 for(let e=0;e<h;e++){const E=e*n0
 const d=V[e*6+3]
 const td=V[e*6+4]
-const m=ep[e]&63
+const m=em[e]&63
 const l=eT[e]&63
-ef(E,eg[m],nv[m]?1:t2[e])
-ef(E+1,eg[m],nv[m]?1:t2[V[e*6+5]])
-ef(E+2,eg[m],nv[m]?1:t2[td])
-ef(E+3,eg[l],nv[l]?1:t2[e])
-ef(E+4,eg[l],nv[l]?1:t2[d])
-ef(E+5,eg[l],nv[l]?1:t2[td])}
+ep(E,eg[m],nv[m]?1:t2[e])
+ep(E+1,eg[m],nv[m]?1:t2[V[e*6+5]])
+ep(E+2,eg[m],nv[m]?1:t2[td])
+ep(E+3,eg[l],nv[l]?1:t2[e])
+ep(E+4,eg[l],nv[l]?1:t2[d])
+ep(E+5,eg[l],nv[l]?1:t2[td])}
 return y}
 function rg(tC,u,e5){const oP=new Float32Array(u.n*4)
 let E=0
@@ -2407,25 +2408,25 @@ const m=oP[U+3]
 if(!m)continue
 const o=(e*n0+t)*4
 for(let s=0;s<3;s++)tC[o+s]=tC[o+s]*(1-m)+oP[U+s]}}}
-function oG(M,u,uT,tl,n1,eR,eY){const{w:x}=u
+function oG(M,u,uT,tl,n1,eS,eY){const{w:x}=u
 const ab=new Uint32Array(uT.buffer)
 const tW=M.createImageData(tl,n1)
 const uS=new Uint32Array(tW.data.buffer)
-const oN=[0,1].map((ij)=>{const e5=new Int32Array(tl)
+const oN=[0,1].map((iq)=>{const e5=new Int32Array(tl)
 const i5=new Float32Array(tl)
-for(let k=0;k<tl;k++){const J=k/eR-ij/2
+for(let k=0;k<tl;k++){const J=k/eS-iq/2
 const t0=Math.floor(J)
 e5[k]=S2.mod(t0,x)
 i5[k]=J-t0}
 return{node:e5,frac:i5}})
 for(let O=0,E=0;O<n1;O++){const r=O/eY
-const tN=Math.floor(r)
-const f=r-tN
+const tA=Math.floor(r)
+const f=r-tA
 const to=f>0.5
 const lE=f/2
 const hT=1-lE
-const{node:e5,frac:i5}=oN[tN&1]
-const ek=(tN%u.h)*x
+const{node:e5,frac:i5}=oN[tA&1]
+const ek=(tA%u.h)*x
 for(let k=0;k<tl;k++,E++){const sh=i5[k]
 const rh=e5[k]
 let s
@@ -2434,19 +2435,19 @@ else if(sh>hT)s=(ek+(rh+1===x?0:rh+1))*n0+(to?1:0)
 else s=(ek+rh)*n0+(to?5:sh>0.5?4:3)
 uS[E]=ab[s]}}
 M.putImageData(tW,0,0)}
-S2.render=function(n7,B,{scale:eR=4,view:eN='map',style:tz='classic',colors:tA={},report:eC=null}={}){const{map:a}=B
+S2.render=function(n7,B,{scale:eS=4,view:eN='map',style:tE='classic',colors:tO={},report:eR=null}={}){const{map:a}=B
 const{g:u}=a
 const{w:x,h:p,n:h}=u
-const tk=S2.STYLES[tz]
-const r4=tz==='analyzer'
-const eY=eR*0.866
-const tl=Math.round(x*eR)
+const tx=S2.STYLES[tE]
+const r4=tE==='analyzer'
+const eY=eS*0.866
+const tl=Math.round(x*eS)
 const n1=Math.round(p*eY)
 if(n7.width!==tl)n7.width=tl
 if(n7.height!==n1)n7.height=n1
 const M=n7.getContext('2d')
-const tC=h$(a,tz,eN==='build'?0.85:r4&&eN!=='map'?0.35:0,tA)
-const hg=tk.players.map(rz)
+const tC=h$(a,tE,eN==='build'?0.85:r4&&eN!=='map'?0.35:0,tO)
+const hg=tx.players.map(rz)
 if(eN==='height'){let ex=255
 let er=0
 for(const r of a.h){if(r<ex)ex=r
@@ -2457,13 +2458,13 @@ const eg={}
 for(const t in S2.SITE_COLORS)eg[t]=rz(S2.SITE_COLORS[t])
 rg(tC,u,(e,set)=>{const s=eg[t9[e]]
 if(s)set(s[0],s[1],s[2],t9[e]===1?0.55:0.92)})}else if(eN==='res'&&!r4){const eg={}
-for(const t in tk.res)eg[t]=rz(tk.res[t])
+for(const t in tx.res)eg[t]=rz(tx.res[t])
 rg(tC,u,(e,set)=>{const s=eg[a.res[e]&0xf8]
-if(s)set(s[0],s[1],s[2],0.35+0.08*(a.res[e]&7))})}else if(eN==='land'&&eC)
-rg(tC,u,(e,set)=>{const s=hg[eC.sim.owner[e]]
+if(s)set(s[0],s[1],s[2],0.35+0.08*(a.res[e]&7))})}else if(eN==='land'&&eR)
+rg(tC,u,(e,set)=>{const s=hg[eR.sim.owner[e]]
 if(s)set(s[0],s[1],s[2],0.5)})
-oG(M,u,tC,tl,n1,eR,eY)
-const am=(e)=>((e%x)+(((e/x)|0)&1)/2)*eR
+oG(M,u,tC,tl,n1,eS,eY)
+const am=(e)=>((e%x)+(((e/x)|0)&1)/2)*eS
 const ap=(e)=>((e/x)|0)*eY
 const aS=(j,nF,aK,ta)=>{if(!j.length)return
 M.beginPath()
@@ -2475,11 +2476,11 @@ else{M.moveTo(k+d,O)
 M.arc(k,O,d,0,7)}}
 M.fillStyle=nF
 M.fill()
-if(ta&&eR>3){M.lineWidth=Math.max(0.5,eR/8)
+if(ta&&eS>3){M.lineWidth=Math.max(0.5,eS/8)
 M.strokeStyle=ta
 M.stroke()}}
-const rL=(j,nF,t0,tN,hJ,hU)=>{M.fillStyle=nF
-for(const e of j)M.fillRect(am(e)+t0,ap(e)+tN,hJ,hU)}
+const rL=(j,nF,t0,tA,hJ,hU)=>{M.fillStyle=nF
+for(const e of j)M.fillRect(am(e)+t0,ap(e)+tA,hJ,hU)}
 const tM=[]
 const ag=[]
 if(eN==='map'||eN==='res')
@@ -2487,14 +2488,14 @@ for(let e=0;e<h;e++){if(a.isTree(e))tM.push(e)
 else if(a.isRock(e))ag.push(e)}
 if(r4)uO()
 else uI()
-function uI(){const d=Math.max(0.8,eR*0.34)
+function uI(){const d=Math.max(0.8,eS*0.34)
 aS(tM,['#1f4a14','#3d2a22','#4a5f55'][a.landscape],d)
 rL(ag,'#d9d7d0',-d,-d,d*2,d*2)
 rL(ag,'#77746c',-d,d*0.3,d*2,d*0.7)
-if(eR>=4&&(eN==='map'||eN==='res'))
+if(eS>=4&&(eN==='map'||eN==='res'))
 for(let e=0;e<h;e++)if(a.animal[e]&&!a.isTree(e)&&!a.isRock(e))rL([e],a.animal[e]===5?'#fff':'#7a4a1e',-1,-1,2.5,2)
 c1()
-const cU=(e,nF,K,u_,l2)=>{const k=am(e)
+const cU=(e,nF,X,u_,l2)=>{const k=am(e)
 const O=ap(e)
 M.beginPath()
 M.arc(k,O,l2,0,7)
@@ -2507,23 +2508,23 @@ M.fillStyle=u_
 M.font=`600 ${Math.round(l2*1.25)}px system-ui, sans-serif`
 M.textAlign='center'
 M.textBaseline='middle'
-M.fillText(K,k,O+1)}
-a.harbors.forEach((e)=>cU(e,tk.harbor,'⚓','#fff',8))
-a.hq.forEach((e,o)=>cU(e,tk.players[o],o+1,o===1||o===7||o===6?'#1c1c1c':'#fff',11))}
-function c1(){if(eN!=='land'||!eC)return
-eC.sim.posts.forEach((j,o)=>aS(j,tk.players[o],3,'#fff'))
-eC.sim.ports.forEach((j,o)=>{aS(j,'#fff',5)
-aS(j,tk.players[o],3)})}
-function uO(){const J=eR/6
+M.fillText(X,k,O+1)}
+a.harbors.forEach((e)=>cU(e,tx.harbor,'⚓','#fff',8))
+a.hq.forEach((e,o)=>cU(e,tx.players[o],o+1,o===1||o===7||o===6?'#1c1c1c':'#fff',11))}
+function c1(){if(eN!=='land'||!eR)return
+eR.sim.posts.forEach((j,o)=>aS(j,tx.players[o],3,'#fff'))
+eR.sim.ports.forEach((j,o)=>{aS(j,'#fff',5)
+aS(j,tx.players[o],3)})}
+function uO(){const J=eS/6
 const tL=eN==='res'
-aS(tM,tk.tree,Math.max(0.7,(tL?1.5:2.1)*J))
-aS(ag,tL?'#969696':tk.rock,Math.max(0.7,(tL?1.5:2.1)*J))
+aS(tM,tx.tree,Math.max(0.7,(tL?1.5:2.1)*J))
+aS(ag,tL?'#969696':tx.rock,Math.max(0.7,(tL?1.5:2.1)*J))
 if(tL){const aV={0x40:[],0x48:[],0x50:[],0x58:[],[rV]:[]}
 const aH={}
 for(let e=0;e<h;e++){aV[a.res[e]&0xf8]?.push(e)
 if(a.animal[e])(aH[a.animal[e]]??=[]).push(e)}
-for(const t of[0x40,0x48,0x50,0x58])aS(aV[t],tk.res[t],(e)=>(0.8+(a.res[e]&7)*0.32)*J,t===0x40?'#c8c8c8':'#000')
-aS(aV[rV],tk.res[rV],Math.max(0.6,1.3*J))
+for(const t of[0x40,0x48,0x50,0x58])aS(aV[t],tx.res[t],(e)=>(0.8+(a.res[e]&7)*0.32)*J,t===0x40?'#c8c8c8':'#000')
+aS(aV[rV],tx.res[rV],Math.max(0.6,1.3*J))
 const n=Math.max(0.7,J)
 for(const m in aH){M.beginPath()
 for(const e of aH[m]){const k=am(e)
@@ -2532,16 +2533,16 @@ M.moveTo(k,O-5*n)
 M.lineTo(k+4.5*n,O+3*n)
 M.lineTo(k-4.5*n,O+3*n)
 M.closePath()}
-M.fillStyle=tk.animals[m]
+M.fillStyle=tx.animals[m]
 M.strokeStyle='#000'
 M.lineWidth=Math.max(0.6,n)
 M.fill()
 M.stroke()}}
 c1()
 const l=Math.max(1,1.5*J)
-a.hq.forEach((g,o)=>{const iO=[]
-u.disk(g,9,(c,b)=>b===9&&iO.push(c))
-rL(iO,tk.players[o],-l,-l,2*l,2*l)})
+a.hq.forEach((g,o)=>{const iI=[]
+u.disk(g,9,(c,b)=>b===9&&iI.push(c))
+rL(iI,tx.players[o],-l,-l,2*l,2*l)})
 M.textBaseline='middle'
 const I=(e,nF,d,ta,ca)=>{M.fillStyle=nF
 M.strokeStyle=ta
@@ -2550,7 +2551,7 @@ M.fillRect(am(e)-d,ap(e)-d,2*d,2*d)
 M.strokeRect(am(e)-d,ap(e)-d,2*d,2*d)}
 const ld=Math.max(5,6*J)
 M.textAlign='center'
-for(const e of a.harbors){I(e,tk.harbor,ld,'#fff',1)
+for(const e of a.harbors){I(e,tx.harbor,ld,'#fff',1)
 M.font=`700 ${Math.round(ld*1.8)}px system-ui, sans-serif`
 M.fillStyle='#fff'
 M.fillText('H',am(e),ap(e)+0.5)}
@@ -2558,17 +2559,17 @@ const oi=Math.max(5,7*J)
 const eo=Math.round(Math.max(13,18*J))
 M.font=`700 ${eo}px system-ui, sans-serif`
 M.lineJoin='round'
-a.hq.forEach((e,o)=>{I(e,tk.players[o],oi,'#000',2)
+a.hq.forEach((e,o)=>{I(e,tx.players[o],oi,'#000',2)
 const eH=am(e)+oi+4+eo*1.3>tl
 M.textAlign=eH?'right':'left'
 const k=am(e)+(eH?-oi-4:oi+4)
 M.lineWidth=4
 M.strokeStyle='#000'
 M.strokeText(`P${o+1}`,k,ap(e))
-M.fillStyle=tk.players[o]
+M.fillStyle=tx.players[o]
 M.fillText(`P${o+1}`,k,ap(e))})}}
-S2.nodeAt=function(u,k,O,eR){const dF=Math.round(O/(eR*0.866))
-return u.at(Math.round(k/eR-(S2.mod(dF,u.h)&1)/2),dF)}
+S2.nodeAt=function(u,k,O,eS){const dF=Math.round(O/(eS*0.866))
+return u.at(Math.round(k/eS-(S2.mod(dF,u.h)&1)/2),dF)}
 const ck={0:[18,111],1:[18,63],2:[18,15],3:[114,15],4:[66,15],5:[219,74],6:[219,74],8:[66,111],9:[114,111],10:[162,111],11:[66,63],12:[114,63],13:[162,63],14:[18,159],15:[162,15],16:[219,131],18:[66,159],19:[219,74],34:[66,63],}
 function hj(Z){const r=new DataView(Z)
 const R=(U)=>String.fromCharCode(r.getUint8(U),r.getUint8(U+1),r.getUint8(U+2),r.getUint8(U+3))
@@ -2618,64 +2619,64 @@ y[v]='#'+tc.map((n)=>Math.round(n/s).toString(16).padStart(2,'0')).join('')}
 return y}})()
 </script> <script>
 'use strict';(()=>{const d8=1
-const iF='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
-const ox=Array.from({length:95},(tb,t)=>String.fromCharCode(32+t)).join('')+'ÄÖÜäöüßéèàçñ'
+const iG='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
+const ox=Array.from({length:95},(tv,t)=>String.fromCharCode(32+t)).join('')+'ÄÖÜäöüßéèàçñ'
 const cp=['sea','coast','low','land','hill','high','peak']
 S2.SHORT_SEEDS=2**23
 const ei=(aY,ed,eE=1)=>({size:Math.round((ed-aY)/eE)+1,to:(r)=>Math.round((S2.clamp(r,aY,ed)-aY)/eE),from:(t)=>aY+t*eE,})
 const W=ei(0,100)
 const one=(...j)=>({size:j.length,to:(r)=>Math.max(0,j.indexOf(r)),from:(t)=>j[t]})
 const nb={flip:true}
-const K={write(ef,r){const n=[...r].slice(0,19)
-ef(20,n.length)
-for(const s of n)ef(ox.length,Math.max(0,ox.indexOf(s)<0?ox.indexOf('?'):ox.indexOf(s)))},read:(get)=>Array.from({length:get(20)},()=>ox[get(ox.length)]).join(''),}
-const rx={write(ef,r){ef(9,r.length)
-for(const o of r)for(const s of o)ef(512,S2.clamp(s,0,511))},read:(get)=>Array.from({length:get(9)},()=>[get(512),get(512)]),}
-const hd={write(ef,r){for(const eh of cp){const j=(r?.[eh]||[]).slice(0,39)
-ef(40,j.length)
-for(const v of j)ef(64,v)}},read(get){const y={}
+const X={write(ep,r){const n=[...r].slice(0,19)
+ep(20,n.length)
+for(const s of n)ep(ox.length,Math.max(0,ox.indexOf(s)<0?ox.indexOf('?'):ox.indexOf(s)))},read:(get)=>Array.from({length:get(20)},()=>ox[get(ox.length)]).join(''),}
+const rx={write(ep,r){ep(9,r.length)
+for(const o of r)for(const s of o)ep(512,S2.clamp(s,0,511))},read:(get)=>Array.from({length:get(9)},()=>[get(512),get(512)]),}
+const hd={write(ep,r){for(const eh of cp){const j=(r?.[eh]||[]).slice(0,39)
+ep(40,j.length)
+for(const v of j)ep(64,v)}},read(get){const y={}
 for(const eh of cp){const j=Array.from({length:get(40)},()=>get(64))
 if(j.length)y[eh]=j}
 return y},}
-const iG={target:one('rttr','both','s2'),name:K,author:K,landscape:ei(0,2),width:ei(48,512,8),height:ei(48,512,8),players:ei(1,8),mode:one('elevation','players'),symmetry:one('none','h2','v2','r2','d2a','d2b','r3','m4','r6','m6','m8','r8'),layout:one('auto','hex','circle','rect','triangle','line','custom'),enemy:ei(0,240,4),distance:W,custom:rx,oneLand:nb,edge:one('wrap','sea','mountain'),sea:W,mountain:W,peak:W,feature:W,rough:W,relief:ei(0,60),steep:ei(1,5),flat:W,coastVariety:W,forest:W,flowers:W,desert:W,swamp:W,cold:W,rivers:ei(0,24),riverType:one('shallow','deep'),riverLakes:nb,lakes:ei(0,24),access:ei(0,12,0.5),mountTrees:W,mountRocks:W,coal:W,iron:W,gold:W,granite:W,richness:W,trees:W,groves:W,rocks:W,animals:W,deco:W,border:one('open','passes','blocked','water'),contested:one('none','gold','mixed'),startKit:nb,balance:nb,harbors:nb,harborMax:ei(1,12),harborSpacing:ei(8,60),harborHq:ei(6,40),harborFirst:nb,privateSeas:nb,islands:ei(0,16),islandReward:one('gold','mixed','farm'),barrier:nb,barrierRadius:ei(4,20),palette:hd,duration:ei(0,360,5),level:one('pro','advanced','beginner'),}
-S2.CODE_FIELDS=iG
-const iM=Object.keys(iG)
-const cv=iM.slice(0,iM.indexOf('duration'))
+const iY={target:one('rttr','both','s2'),name:X,author:X,landscape:ei(0,2),width:ei(48,512,8),height:ei(48,512,8),players:ei(1,8),mode:one('elevation','players'),symmetry:one('none','h2','v2','r2','d2a','d2b','r3','m4','r6','m6','m8','r8'),layout:one('auto','hex','circle','rect','triangle','line','custom'),enemy:ei(0,240,4),distance:W,custom:rx,oneLand:nb,edge:one('wrap','sea','mountain'),sea:W,mountain:W,peak:W,feature:W,rough:W,relief:ei(0,60),steep:ei(1,5),flat:W,coastVariety:W,forest:W,flowers:W,desert:W,swamp:W,cold:W,rivers:ei(0,24),riverType:one('shallow','deep'),riverLakes:nb,lakes:ei(0,24),access:ei(0,12,0.5),mountTrees:W,mountRocks:W,coal:W,iron:W,gold:W,granite:W,richness:W,trees:W,groves:W,rocks:W,animals:W,deco:W,border:one('open','passes','blocked','water'),contested:one('none','gold','mixed'),startKit:nb,balance:nb,harbors:nb,harborMax:ei(1,12),harborSpacing:ei(8,60),harborHq:ei(6,40),harborFirst:nb,privateSeas:nb,islands:ei(0,16),islandReward:one('gold','mixed','farm'),barrier:nb,barrierRadius:ei(4,20),palette:hd,duration:ei(0,360,5),level:one('pro','advanced','beginner'),}
+S2.CODE_FIELDS=iY
+const iP=Object.keys(iY)
+const cv=iP.slice(0,iP.indexOf('duration'))
 const ek=(t,i)=>(t==='height'?i.width:S2.DEFAULTS[t])
 const a5=(h,t)=>{let d=1n
 for(let e=0;e<t;e++)d=(d*BigInt(h-e))/BigInt(e+1)
 return t>h?0n:d}
 const cX=(n)=>{let p=0x811c9dc5^d8
 for(const s of n)p=Math.imul(p^s.charCodeAt(0),0x01000193)>>>0
-return iF[(p^(p>>>13))&63]}
+return iG[(p^(p>>>13))&63]}
 S2.encode=function(i){const no=i.duration>0
-const n2=no?iM:cv
+const n2=no?iP:cv
 const np=n2.length
 const nd=[]
-const ef=(eo,r)=>nd.push([BigInt(eo),BigInt(r)])
+const ep=(eo,r)=>nd.push([BigInt(eo),BigInt(r)])
 const ne=i.seed<S2.SHORT_SEEDS
-ef(2,ne?0:1)
-ef(ne?S2.SHORT_SEEDS:2**32,i.seed)
+ep(2,ne?0:1)
+ep(ne?S2.SHORT_SEEDS:2**32,i.seed)
 const eU=[]
 n2.forEach((t,e)=>JSON.stringify(i[t])!==JSON.stringify(ek(t,i))&&eU.push(e))
-ef(np+1,eU.length)
-ef(a5(np,eU.length),eU.reduce((n,e,t)=>n+a5(e,t+1),0n))
-for(const e of eU){const f=iG[n2[e]]
-if(f.write)f.write(ef,i[n2[e]])
-else if(!f.flip)ef(f.size,f.to(i[n2[e]]))}
+ep(np+1,eU.length)
+ep(a5(np,eU.length),eU.reduce((n,e,t)=>n+a5(e,t+1),0n))
+for(const e of eU){const f=iY[n2[e]]
+if(f.write)f.write(ep,i[n2[e]])
+else if(!f.flip)ep(f.size,f.to(i[n2[e]]))}
 let k=0n
 for(const[eo,r]of nd.reverse())k=k*eo+r
 let n=''
-for(;k;k>>=6n)n+=iF[Number(k&63n)]
+for(;k;k>>=6n)n+=iG[Number(k&63n)]
 return(no?'~':'')+n+cX(n)}
 S2.decode=function(es){const no=es[0]==='~'
-const n2=no?iM:cv
+const n2=no?iP:cv
 const np=n2.length
 if(no)es=es.slice(1)
 const n=es.slice(0,-1)
-if(!es||es.length>2000||[...es].some((s)=>!iF.includes(s))||cX(n)!==es.at(-1))return null
+if(!es||es.length>2000||[...es].some((s)=>!iG.includes(s))||cX(n)!==es.at(-1))return null
 let k=0n
-for(const s of[...n].reverse())k=(k<<6n)|BigInt(iF.indexOf(s))
+for(const s of[...n].reverse())k=(k<<6n)|BigInt(iG.indexOf(s))
 const a2=(eo)=>{const r=k%eo
 k/=eo
 return r}
@@ -2690,17 +2691,17 @@ if(s<=nu){nu-=s
 eU.unshift(e)
 t--}}
 const aM=new Set(eU.map((e)=>n2[e]))
-for(const t of n2){const f=iG[t]
+for(const t of n2){const f=iY[t]
 if(!aM.has(t))i[t]=ek(t,i)
 else i[t]=f.read?f.read(get):f.flip?!S2.DEFAULTS[t]:f.from(get(f.size))}
 return i}})()
 </script> <script>
 'use strict';(()=>{const ec=''
-const iH=[['Militär',[['SEA_ATTACK','Seeangriffe',['Feindliche Häfen blockieren nicht','Feindliche Häfen blockieren','Keine Seeangriffe'],2],['MILITARY_CONTROL','Truppensteuerung in Militärgebäuden',['Keine','Minimal (Heimschicken)','Voll (je Rang)'],0],['DEMOLITION_PROHIBITION','Abrissverbot für Militärgebäude',['Aus','Wenn angegriffen','Nahe der Grenze'],0],['LIMIT_CATAPULTS','Katapulte begrenzen',['Unbegrenzt','Im Verhältnis zu Militärgebäuden','Keine Katapulte','3','5','10','20','30'],0],['MAX_RANK','Höchster Rang',['General','Offizier','Unteroffizier','Gefreiter','Soldat'],0],['ADJUST_MILITARY_STRENGTH','Stärke der Militärgebäude',['Maximal','Mittel','Minimal'],1],['DEFENDER_BEHAVIOR','Verteidiger-Einstellung',['Keine Änderung','Nicht änderbar','Weniger Nachbesetzung'],0],['MILITARY_AID','Militärhilfe',['Aus','Nur beim Bauen','Bauen und Angriff'],0],['BATTLEFIELD_PROMOTION','Beförderung im Kampf',null,0],['MILITARY_HITPOINTS','Trefferpunkte der Soldaten anzeigen',null,0],['NO_ALLIED_PUSH','Verbündete verdrängen sich nicht',null,0],['FRONTIER_DISTANCE_REACHABLE','Grenzabstand prüft Erreichbarkeit',null,0],['HALF_COST_MIL_EQUIP','Soldaten zum halben Preis',null,0],['NO_COINS_DEFAULT','Münzen anfangs gesperrt',null,0],['PEACEFULMODE','Friedlicher Modus (keine Angriffe)',null,0],]],['Wirtschaft',[['REFUND_MATERIALS','Baustoffe beim Abriss zurück',['Nichts','25 %','50 %','75 %','Alles'],0],['REFUND_ON_EMERGENCY','Baustoffe zurück im Notprogramm',null,0],['EXHAUSTIBLE_WATER','Wasser',['Unerschöpflich','Unerschöpflich und überall','Erschöpflich'],0],['GRANITEMINE_RESOURCE_BEHAVIOR','Granitbergwerke',['Standard','Unerschöpflich','Erschöpfung wie Siedler 4','Fördern überall'],0],['COALMINE_RESOURCE_BEHAVIOR','Kohlebergwerke',['Standard','Unerschöpflich','Erschöpfung wie Siedler 4','Fördern überall'],0],['IRONMINE_RESOURCE_BEHAVIOR','Eisenbergwerke',['Standard','Unerschöpflich','Erschöpfung wie Siedler 4','Fördern überall'],0],['GOLDMINE_RESOURCE_BEHAVIOR','Goldbergwerke',['Standard','Unerschöpflich','Erschöpfung wie Siedler 4','Fördern überall'],0],['MINE_NO_OUTPUT_FALLBACK','Erschöpfte Bergwerke',['Fördern nichts','25 % Granit','50 % Granit','100 % Granit','Geringeren Rohstoff'],0],['CHANGE_GOLD_DEPOSITS','Goldvorkommen',['Unverändert','Entfernen','In Eisenerz umwandeln','In Kohle umwandeln','In Granit umwandeln'],0],['INEXHAUSTIBLE_FISH','Unerschöpflicher Fisch',null,0],['CHARBURNER','Köhler',null,0],['WINE','Weinwirtschaft',null,0],['LEATHER','Lederwirtschaft',null,0],['TRADE','Handel zwischen Verbündeten',null,0],['METALWORKSBEHAVIORONZERO','Schlosserei ohne Vorgabe',['Zufälliges Werkzeug','Nichts'],0],['TOOL_ORDERING','Werkzeuge bestellen',null,0],['SHIP_SPEED','Schiffsgeschwindigkeit',['Sehr langsam','Langsam','Normal','Schnell','Sehr schnell'],2],['NUM_SCOUTS_EXPLORATION','Späher für Erkundungsexpeditionen',['Minimal','Weniger','Normal','Mehr','Maximal'],2],['MORE_ANIMALS','Tiere aus Wäldern',['Normal','+50 %','+100 %','+200 %','+500 %','+1000 %'],0],]],['Spielablauf',[['MAX_WATERWAY_LENGTH','Länge von Wasserstraßen',['Kurz (3)','Normal (5)','Lang (9)','Länger (13)','Sehr lang (21)','Unbegrenzt'],1],['MANUAL_ROAD_ENLARGEMENT','Straßen von Hand ausbauen',null,0],['AUTOFLAGS','Fahnen automatisch setzen',null,0],['CUSTOM_BUILD_SEQUENCE','Eigene Bauabfolge',null,0],['DEMOLISH_BLD_WO_RES','Gebäude ohne Rohstoffe abreißen',null,0],['FORESTER_HARBOR_AVOIDANCE','Förster meiden Hafenplätze',null,0],['FORESTER_FARM_FIELD_AVOIDANCE','Förster meiden Felder',null,0],['FORESTER_REACH_RADIUS','Reichweite Förster',['Normal','+33 %','+66 %','+100 %','+150 %','+200 %'],0],['WOODCUTTER_REACH_RADIUS','Reichweite Holzfäller',['Normal','+33 %','+66 %','+100 %','+150 %','+200 %'],0],['STONEMASON_REACH_RADIUS','Reichweite Steinmetz',['Normal','+25 %','+50 %','+75 %','+100 %','+150 %','+200 %'],0],['DURABLE_GEOLOGIST_SIGNS','Haltbarkeit der Geologenschilder',['Normal','2-fach','4-fach','10-fach'],0],['BURN_DURATION','Brenndauer',['Normal','−25 %','−50 %','−75 %','−90 %','+50 %','+100 %'],0],['STATISTICS_VISIBILITY','Statistik sichtbar für',['Alle','Verbündete','Nur mich'],0],['BUILDING_RADIUS','Gebäuderadius anzeigen',null,0],['CATAPULT_GRAPHICS','Katapulte je Volk',null,0],]],]
-S2.LUA_ADDONS=iH
+const iM=[['Militär',[['SEA_ATTACK','Seeangriffe',['Feindliche Häfen blockieren nicht','Feindliche Häfen blockieren','Keine Seeangriffe'],2],['MILITARY_CONTROL','Truppensteuerung in Militärgebäuden',['Keine','Minimal (Heimschicken)','Voll (je Rang)'],0],['DEMOLITION_PROHIBITION','Abrissverbot für Militärgebäude',['Aus','Wenn angegriffen','Nahe der Grenze'],0],['LIMIT_CATAPULTS','Katapulte begrenzen',['Unbegrenzt','Im Verhältnis zu Militärgebäuden','Keine Katapulte','3','5','10','20','30'],0],['MAX_RANK','Höchster Rang',['General','Offizier','Unteroffizier','Gefreiter','Soldat'],0],['ADJUST_MILITARY_STRENGTH','Stärke der Militärgebäude',['Maximal','Mittel','Minimal'],1],['DEFENDER_BEHAVIOR','Verteidiger-Einstellung',['Keine Änderung','Nicht änderbar','Weniger Nachbesetzung'],0],['MILITARY_AID','Militärhilfe',['Aus','Nur beim Bauen','Bauen und Angriff'],0],['BATTLEFIELD_PROMOTION','Beförderung im Kampf',null,0],['MILITARY_HITPOINTS','Trefferpunkte der Soldaten anzeigen',null,0],['NO_ALLIED_PUSH','Verbündete verdrängen sich nicht',null,0],['FRONTIER_DISTANCE_REACHABLE','Grenzabstand prüft Erreichbarkeit',null,0],['HALF_COST_MIL_EQUIP','Soldaten zum halben Preis',null,0],['NO_COINS_DEFAULT','Münzen anfangs gesperrt',null,0],['PEACEFULMODE','Friedlicher Modus (keine Angriffe)',null,0],]],['Wirtschaft',[['REFUND_MATERIALS','Baustoffe beim Abriss zurück',['Nichts','25 %','50 %','75 %','Alles'],0],['REFUND_ON_EMERGENCY','Baustoffe zurück im Notprogramm',null,0],['EXHAUSTIBLE_WATER','Wasser',['Unerschöpflich','Unerschöpflich und überall','Erschöpflich'],0],['GRANITEMINE_RESOURCE_BEHAVIOR','Granitbergwerke',['Standard','Unerschöpflich','Erschöpfung wie Siedler 4','Fördern überall'],0],['COALMINE_RESOURCE_BEHAVIOR','Kohlebergwerke',['Standard','Unerschöpflich','Erschöpfung wie Siedler 4','Fördern überall'],0],['IRONMINE_RESOURCE_BEHAVIOR','Eisenbergwerke',['Standard','Unerschöpflich','Erschöpfung wie Siedler 4','Fördern überall'],0],['GOLDMINE_RESOURCE_BEHAVIOR','Goldbergwerke',['Standard','Unerschöpflich','Erschöpfung wie Siedler 4','Fördern überall'],0],['MINE_NO_OUTPUT_FALLBACK','Erschöpfte Bergwerke',['Fördern nichts','25 % Granit','50 % Granit','100 % Granit','Geringeren Rohstoff'],0],['CHANGE_GOLD_DEPOSITS','Goldvorkommen',['Unverändert','Entfernen','In Eisenerz umwandeln','In Kohle umwandeln','In Granit umwandeln'],0],['INEXHAUSTIBLE_FISH','Unerschöpflicher Fisch',null,0],['CHARBURNER','Köhler',null,0],['WINE','Weinwirtschaft',null,0],['LEATHER','Lederwirtschaft',null,0],['TRADE','Handel zwischen Verbündeten',null,0],['METALWORKSBEHAVIORONZERO','Schlosserei ohne Vorgabe',['Zufälliges Werkzeug','Nichts'],0],['TOOL_ORDERING','Werkzeuge bestellen',null,0],['SHIP_SPEED','Schiffsgeschwindigkeit',['Sehr langsam','Langsam','Normal','Schnell','Sehr schnell'],2],['NUM_SCOUTS_EXPLORATION','Späher für Erkundungsexpeditionen',['Minimal','Weniger','Normal','Mehr','Maximal'],2],['MORE_ANIMALS','Tiere aus Wäldern',['Normal','+50 %','+100 %','+200 %','+500 %','+1000 %'],0],]],['Spielablauf',[['MAX_WATERWAY_LENGTH','Länge von Wasserstraßen',['Kurz (3)','Normal (5)','Lang (9)','Länger (13)','Sehr lang (21)','Unbegrenzt'],1],['MANUAL_ROAD_ENLARGEMENT','Straßen von Hand ausbauen',null,0],['AUTOFLAGS','Fahnen automatisch setzen',null,0],['CUSTOM_BUILD_SEQUENCE','Eigene Bauabfolge',null,0],['DEMOLISH_BLD_WO_RES','Gebäude ohne Rohstoffe abreißen',null,0],['FORESTER_HARBOR_AVOIDANCE','Förster meiden Hafenplätze',null,0],['FORESTER_FARM_FIELD_AVOIDANCE','Förster meiden Felder',null,0],['FORESTER_REACH_RADIUS','Reichweite Förster',['Normal','+33 %','+66 %','+100 %','+150 %','+200 %'],0],['WOODCUTTER_REACH_RADIUS','Reichweite Holzfäller',['Normal','+33 %','+66 %','+100 %','+150 %','+200 %'],0],['STONEMASON_REACH_RADIUS','Reichweite Steinmetz',['Normal','+25 %','+50 %','+75 %','+100 %','+150 %','+200 %'],0],['DURABLE_GEOLOGIST_SIGNS','Haltbarkeit der Geologenschilder',['Normal','2-fach','4-fach','10-fach'],0],['BURN_DURATION','Brenndauer',['Normal','−25 %','−50 %','−75 %','−90 %','+50 %','+100 %'],0],['STATISTICS_VISIBILITY','Statistik sichtbar für',['Alle','Verbündete','Nur mich'],0],['BUILDING_RADIUS','Gebäuderadius anzeigen',null,0],['CATAPULT_GRAPHICS','Katapulte je Volk',null,0],]],]
+S2.LUA_ADDONS=iM
 const cl=[['Militär',{BARRACKS:'Baracke',GUARDHOUSE:'Wachstube',WATCHTOWER:'Wachturm',FORTRESS:'Wachburg',CATAPULT:'Katapult',LOOKOUTTOWER:'Aussichtsturm'}],['Holz und Stein',{WOODCUTTER:'Holzfäller',FORESTER:'Forsthaus',SAWMILL:'Sägewerk',QUARRY:'Steinbruch'}],['Nahrung',{WELL:'Brunnen',FISHERY:'Fischerhütte',HUNTER:'Jagdhaus',FARM:'Bauernhof',MILL:'Mühle',BAKERY:'Bäckerei',PIGFARM:'Schweinezucht',SLAUGHTERHOUSE:'Fleischerei',BREWERY:'Brauerei',}],['Bergbau',{GRANITEMINE:'Granitbergwerk',COALMINE:'Kohlebergwerk',IRONMINE:'Eisenbergwerk',GOLDMINE:'Goldbergwerk'}],['Verarbeitung',{CHARBURNER:'Köhler',IRONSMELTER:'Eisenschmelze',METALWORKS:'Schlosserei',ARMORY:'Schmiede',MINT:'Münzprägerei'}],['Transport und Seefahrt',{STOREHOUSE:'Lagerhaus',DONKEYBREEDER:'Eselzüchter',HARBORBUILDING:'Hafen',SHIPYARD:'Werft'}],['Wein und Leder',{VINEYARD:'Weingut',WINERY:'Kellerei',TEMPLE:'Tempel',SKINNER:'Abdecker',TANNERY:'Gerberei',LEATHERWORKS:'Lederwerkstatt'}],]
-const iP=Object.assign({},...cl.map(([,j])=>j))
-const cV=(oe)=>(oe.length>9?`${oe.length} Gebäude`:oe.map((l)=>iP[l]).join(', '))
+const iF=Object.assign({},...cl.map(([,j])=>j))
+const cV=(oe)=>(oe.length>9?`${oe.length} Gebäude`:oe.map((l)=>iF[l]).join(', '))
 S2.LUA_DEFAULTS={speed:ec,objective:ec,startWares:ec,fow:ec,lockedTeams:ec,teamView:ec,randomStart:ec,teams:ec,nation:ec,ai:ec,allowGeneral:true,allowAddons:true,allowSwap:true,allowSlots:true,allowOwn:true,allowAi:true,resetAddons:false,addons:{},barrier:true,barrierRadius:10,hqTent:false,blocked:[],unlockAfter:0,bonusFor:'none',bonusPlayers:[],bonusEach:[],bonusBoards:0,bonusStones:0,bonusFood:0,bonusPrivates:0,bonusGenerals:0,bonusCoins:0,welcome:false,welcomeText:'',endNotice:false,endMinutes:120,}
 S2.LUA_PRESETS={harbor:{label:'Nur Hafenschutz für die KI',hint:'Wie bisher: alles im Spielmenü frei, die KI baut keine Militärgebäude auf Hafenplätzen.',set:{}},classic:{label:'Klassisch wie Siedler II',hint:'Alle Addons auf die Werte des Originals, klassische Erkundung.',set:{resetAddons:true,fow:'CLASSIC'},},ai:{label:'Gegen die KI',hint:'Freie Plätze mit starker KI besetzen, die KI erhält etwas Vorsprung.',set:{ai:'3',objective:'TOTALDOMINATION',bonusFor:'ai',bonusBoards:20,bonusStones:15,bonusPrivates:10,welcome:true},},tournament:{label:'Turnier',hint:'Feste, faire Einstellungen für Wettkämpfe zwischen Menschen. Im Spielmenü lässt sich nichts mehr ändern.',set:{objective:'TOTALDOMINATION',fow:'FOGOFWAR',startWares:'NORMAL',lockedTeams:'1',teamView:'1',randomStart:'0',allowGeneral:false,allowAddons:false,allowSlots:false,allowAi:false,resetAddons:true,addons:{MILITARY_CONTROL:2,DEMOLITION_PROHIBITION:2,FRONTIER_DISTANCE_REACHABLE:1,STATISTICS_VISIBILITY:2,NO_ALLIED_PUSH:1},barrier:false,welcome:true,endNotice:true,},},islands:{label:'Inselkarte mit Seeangriffen',hint:'Seeangriffe erlaubt, schnellere Schiffe, Förster lassen Hafenplätze frei.',set:{addons:{SEA_ATTACK:1,SHIP_SPEED:3,FORESTER_HARBOR_AVOIDANCE:1,INEXHAUSTIBLE_FISH:1},barrierRadius:10},},quick:{label:'Schnelle Partie',hint:'Viele Startwaren, schnelles Spiel, Baustoffe kommen beim Abriss zur Hälfte zurück.',set:{speed:'FAST',startWares:'ALOT',objective:'CONQUER3_4',addons:{REFUND_MATERIALS:2,REFUND_ON_EMERGENCY:1,EXHAUSTIBLE_WATER:0,MILITARY_AID:1,MAX_WATERWAY_LENGTH:2},},},buildup:{label:'Aufbauphase ohne Katapulte',hint:'Katapulte erst nach 45 Minuten, Hinweis bei Ende der geplanten Spielzeit.',set:{blocked:['CATAPULT'],unlockAfter:45,welcome:true,endNotice:true},},economy:{label:'Friedliche Wirtschaft',hint:'Keine Angriffe, dafür Wein, Leder, Köhler und Handel.',set:{objective:'NONE',blocked:['CATAPULT'],addons:{PEACEFULMODE:1,WINE:1,LEATHER:1,CHARBURNER:1,TRADE:1,TOOL_ORDERING:1},},},}
 S2.luaPreset=(F,i)=>{const o=S2.LUA_PRESETS[F]?.set||{}
@@ -2709,30 +2710,30 @@ if(i?.duration)y.endMinutes=i.duration
 return y}
 const ia=[1,2,3,4,5,6,7,8]
 const ok=['bonusBoards','bonusStones','bonusFood','bonusCoins','bonusPrivates','bonusGenerals']
-S2.luaBonusRows=(em)=>{if(!Array.isArray(em))return[]
-const tQ=ia.map((h)=>ok.map((tb,t)=>(Number.isInteger(em[h-1]?.[t])&&em[h-1][t]>0?Math.min(em[h-1][t],9999):0)))
+S2.luaBonusRows=(ef)=>{if(!Array.isArray(ef))return[]
+const tQ=ia.map((h)=>ok.map((tv,t)=>(Number.isInteger(ef[h-1]?.[t])&&ef[h-1][t]>0?Math.min(ef[h-1][t],9999):0)))
 while(tQ.length&&!tQ.at(-1).some(Boolean))tQ.pop()
 return tQ}
 const la=(z)=>{if(z.bonusFor==='each')return z.bonusEach.length>0
 return z.bonusFor!=='none'&&(z.bonusFor!=='players'||z.bonusPlayers.length>0)&&ok.some((t)=>z[t]>0)}
-S2.luaClean=(em)=>{const y={...S2.LUA_DEFAULTS}
-if(!em||typeof em!=='object')return y
-for(const t in S2.LUA_DEFAULTS)if(typeof em[t]===typeof S2.LUA_DEFAULTS[t])y[t]=em[t]
-y.blocked=Array.isArray(em.blocked)?Object.keys(iP).filter((l)=>em.blocked.includes(l)):[]
-y.bonusPlayers=Array.isArray(em.bonusPlayers)?ia.filter((h)=>em.bonusPlayers.includes(h)):[]
-y.bonusEach=S2.luaBonusRows(em.bonusEach)
-const nx=new Map(iH.flatMap(([,j])=>j.map((m)=>[m[0],m])))
+S2.luaClean=(ef)=>{const y={...S2.LUA_DEFAULTS}
+if(!ef||typeof ef!=='object')return y
+for(const t in S2.LUA_DEFAULTS)if(typeof ef[t]===typeof S2.LUA_DEFAULTS[t])y[t]=ef[t]
+y.blocked=Array.isArray(ef.blocked)?Object.keys(iF).filter((l)=>ef.blocked.includes(l)):[]
+y.bonusPlayers=Array.isArray(ef.bonusPlayers)?ia.filter((h)=>ef.bonusPlayers.includes(h)):[]
+y.bonusEach=S2.luaBonusRows(ef.bonusEach)
+const nx=new Map(iM.flatMap(([,j])=>j.map((m)=>[m[0],m])))
 y.addons={}
-for(const[t,r]of Object.entries(em.addons||{})){const m=nx.get(t)
+for(const[t,r]of Object.entries(ef.addons||{})){const m=nx.get(t)
 if(m&&Number.isInteger(r)&&r>=0&&r<(m[2]?m[2].length:2))y.addons[t]=r}
 for(const f of S2.LUA_FORM.flatMap((nA)=>nA.fields)){if(f.type==='select'&&!f.options.some(([r])=>r===y[f.key]))y[f.key]=S2.LUA_DEFAULTS[f.key]
 if(f.type==='num'&&!(y[f.key]>=0&&y[f.key]<1e5))y[f.key]=S2.LUA_DEFAULTS[f.key]}
-if(typeof em.preset==='string')y.preset=em.preset
+if(typeof ef.preset==='string')y.preset=ef.preset
 return y}
-const ez=(F,en,eK,eA)=>({key:F,label:en,type:'select',options:eK,hint:eA})
-const ce=(F,en,eA)=>ez(F,en,[[ec,'nicht festlegen'],['1','ja'],['0','nein']],eA)
-const eD=(F,en,eA,a$)=>({key:F,label:en,type:'check',hint:eA,when:a$})
-const ei=(F,en,aY,ed,eE,eA,a$,od)=>({key:F,label:en,type:'num',min:aY,max:ed,step:eE,hint:eA,when:a$,show:od})
+const ez=(F,ea,eK,eA)=>({key:F,label:ea,type:'select',options:eK,hint:eA})
+const ce=(F,ea,eA)=>ez(F,ea,[[ec,'nicht festlegen'],['1','ja'],['0','nein']],eA)
+const eD=(F,ea,eA,a$)=>({key:F,label:ea,type:'check',hint:eA,when:a$})
+const ei=(F,ea,aY,ed,eE,eA,a$,od)=>({key:F,label:ea,type:'num',min:aY,max:ed,step:eE,hint:eA,when:a$,show:od})
 const o$=(s)=>s.bonusFor!=='each'
 S2.LUA_FORM=[{title:'Spielmenü: Vorgaben',open:true,hint:'Diese Werte setzt das Skript, sobald der Gastgeber das Spielmenü öffnet.',fields:[ez('objective','Siegbedingung',[[ec,'nicht festlegen'],['NONE','Keine'],['CONQUER3_4','3/4 des Landes erobern'],['TOTALDOMINATION','Alle Gegner besiegen']]),ez('speed','Spielgeschwindigkeit',[[ec,'nicht festlegen'],['VERYSLOW','Sehr langsam'],['SLOW','Langsam'],['NORMAL','Normal'],['FAST','Schnell'],['VERYFAST','Sehr schnell']]),ez('startWares','Startwaren',[[ec,'nicht festlegen'],['VLOW','Sehr wenig'],['LOW','Wenig'],['NORMAL','Normal'],['ALOT','Viel']]),ez('fow','Erkundung',[[ec,'nicht festlegen'],['DISABLED','Alles sichtbar'],['CLASSIC','Klassisch'],['FOGOFWAR','Nebel des Krieges'],['FOGOFWAREXPLORED','Nebel, Erkundetes bleibt']]),ez('teams','Teams',[[ec,'nicht festlegen'],['ffa','Jeder gegen jeden'],['two','Zwei Teams, Nachbarn zusammen'],['cross','Zwei Teams, Nachbarn gegeneinander'],['pairs','Zweierteams aus Nachbarn'],['oneVsAll','Spieler 1 gegen alle']],'Nachbarn ermittelt der Generator aus der Lage der Startplätze.'),ce('lockedTeams','Teams fest'),ce('teamView','Gemeinsame Sicht im Team'),ce('randomStart','Startplätze zufällig'),ez('nation','Volk für alle',[[ec,'nicht festlegen'],['ROMANS','Römer'],['VIKINGS','Wikinger'],['AFRICANS','Nubier'],['JAPANESE','Japaner'],['BABYLONIANS','Babylonier']]),ez('ai','Freie Plätze mit KI besetzen',[[ec,'nein'],['1','Leichte KI'],['2','Mittlere KI'],['3','Schwere KI'],['0','Untätige KI (Dummy)']]),],},{title:'Spielmenü: Was sich ändern lässt',hint:'Aus heißt: Im Spielmenü gesperrt. Das hilft gegen versehentliches Verstellen.',fields:[eD('allowGeneral','Allgemeine Einstellungen'),eD('allowAddons','Addons'),eD('allowSwap','Plätze tauschen'),eD('allowSlots','Plätze öffnen, schließen und KI hinzufügen'),eD('allowOwn','Eigenes Volk, Farbe und Team'),eD('allowAi','Volk, Farbe und Team der KI'),],},{title:'Addons',type:'addons',hint:'Nicht festgelegte Addons bleiben, wie der Gastgeber sie eingestellt hat. Addons, die eine ältere Spielversion nicht kennt, überspringt das Skript.',fields:[eD('resetAddons','Vorher alle Addons auf Standard setzen')],},{title:'Im Spiel: Gebäude',fields:[{key:'blocked',label:'Gesperrte Gebäude',type:'multi',groups:cl.map(([t_,j])=>[t_,Object.entries(j)]),hint:'Ein Klick auf „alle“ sperrt die ganze Gruppe oder gibt sie frei. Wein und Leder gibt es nur mit dem passenden Addon.'},ei('unlockAfter','Freischalten nach Minuten',0,240,5,'0 = bleiben gesperrt',(s)=>s.blocked.length>0),eD('hqTent','Hauptquartier als Zelt darstellen'),eD('barrier','KI baut keine Militärgebäude auf Hafenplätzen','Hält Hafenplätze für Häfen frei.'),ei('barrierRadius','Sperrradius',4,20,1,'Mindestens 10 empfohlen',(s)=>s.barrier),],},{title:'Im Spiel: Zusätzliche Startausstattung',fields:[{...ez('bonusFor','Für',[['none','niemanden'],['all','alle Spieler'],['ai','nur KI'],['human','nur Menschen'],['players','bestimmte Spieler'],['each','jeden Spieler einzeln']]),change:(s,r6,ee)=>{if(s.bonusFor!=='each'||s.bonusEach.length)return
 s.bonusEach=S2.luaBonusRows(ia.map((h)=>(h<=ee&&(r6!=='players'||s.bonusPlayers.includes(h))?ok.map((t)=>s[t]):[])))},},{key:'bonusPlayers',label:'Spieler',type:'multi',groups:[['',ia.map((h)=>[h,String(h)])]],hint:'Nummer des Platzes im Spielmenü. Plätze, die es auf der Karte nicht gibt, überspringt das Skript.',show:(s)=>s.bonusFor==='players'},{key:'bonusEach',label:'Ausstattung je Spieler',type:'rows',columns:['Bretter','Steine','Essen','Münzen','Soldaten','Generäle'],count:ia.length,hint:'Zeile = Nummer des Platzes im Spielmenü. Essen heißt: je so viel Fisch, Fleisch und Brot. Plätze, die es auf der Karte nicht gibt, überspringt das Skript.',show:(s)=>s.bonusFor==='each'},ei('bonusBoards','Bretter',0,200,5,'',(s)=>s.bonusFor!=='none',o$),ei('bonusStones','Steine',0,200,5,'',(s)=>s.bonusFor!=='none',o$),ei('bonusFood','Fisch, Fleisch und Brot je',0,100,5,'',(s)=>s.bonusFor!=='none',o$),ei('bonusCoins','Münzen',0,100,5,'',(s)=>s.bonusFor!=='none',o$),ei('bonusPrivates','Soldaten',0,100,1,'',(s)=>s.bonusFor!=='none',o$),ei('bonusGenerals','Generäle',0,50,1,'',(s)=>s.bonusFor!=='none',o$),],},{title:'Im Spiel: Nachrichten',fields:[eD('welcome','Begrüßung mit Karteninfo beim Start'),{key:'welcomeText',label:'Eigener Text',type:'text',when:(s)=>s.welcome},eD('endNotice','Hinweis vor und bei Ende der geplanten Spielzeit'),ei('endMinutes','Geplante Spielzeit in Minuten',15,480,5,'Vorbelegt mit der geplanten Spieldauer der Karte.',(s)=>s.endNotice),],},]
@@ -2740,33 +2741,33 @@ const nC=(n)=>String(n).replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'u
 const _=(n)=>(S2.t?S2.t(n):n)
 const eO=(uZ,n)=>`${uZ}-- ${nC(_(n))}`
 const cg='-- S2-Einstellungen: '
-const iD=(n)=>'"'+nC(n).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"'
+const iU=(n)=>'"'+nC(n).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"'
 function dx(a,t4){const h=a.hq.length
 const{w:x,h:p}=a.g
-const iW=a.hq.map((e,o)=>[Math.atan2(((e/x)|0)-p/2,(e%x)-x/2),o])
-const nJ=iW.sort((m,l)=>m[0]-l[0]).map(([,o])=>o)
+const iK=a.hq.map((e,o)=>[Math.atan2(((e/x)|0)-p/2,(e%x)-x/2),o])
+const nJ=iK.sort((m,l)=>m[0]-l[0]).map(([,o])=>o)
 const av=new Array(h).fill(0)
 nJ.forEach((o,t)=>{if(t4==='two')av[o]=t<Math.ceil(h/2)?1:2
 else if(t4==='cross')av[o]=(t%2)+1
 else if(t4==='pairs')av[o]=Math.min(4,((t/2)|0)+1)
 else if(t4==='oneVsAll')av[o]=o===0?1:2})
 return av.map((v)=>(v?`TM_TEAM${v}`:'TM_NONE'))}
-function o2(a,z,{bonus:tY,unlock:aZ,notice:oa}){const im=new Map(S2.LUA_FORM.flatMap((nA)=>nA.fields).map((f)=>[f.key,f]))
-const ew=(oe)=>oe.map((t)=>_(im.get(t).label)).join('; ')
+function o2(a,z,{bonus:tY,unlock:aZ,notice:oa}){const ip=new Map(S2.LUA_FORM.flatMap((nA)=>nA.fields).map((f)=>[f.key,f]))
+const ew=(oe)=>oe.map((t)=>_(ip.get(t).label)).join('; ')
 const ad=[]
-const lH=['objective','speed','startWares','fow','teams','lockedTeams','teamView','randomStart','nation','ai'].filter((t)=>z[t]!==ec).map((t)=>`${_(im.get(t).label)}: ${_(im.get(t).options.find(([r])=>r===z[t])[1])}`)
+const lH=['objective','speed','startWares','fow','teams','lockedTeams','teamView','randomStart','nation','ai'].filter((t)=>z[t]!==ec).map((t)=>`${_(ip.get(t).label)}: ${_(ip.get(t).options.find(([r])=>r===z[t])[1])}`)
 if(lH.length)ad.push(['Spielmenü',lH.join('; ')])
 const lI=['allowGeneral','allowAddons','allowSwap','allowSlots','allowOwn','allowAi'].filter((t)=>!z[t])
 if(lI.length)ad.push(['Im Spielmenü gesperrt',ew(lI)])
-const iB=iH.flatMap(([,j])=>j).filter(([R])=>z.addons[R]!==undefined).map(([R,en,eK])=>`${_(en)}: ${_(eK?eK[z.addons[R]]:z.addons[R]?'an':'aus')}`)
-if(z.resetAddons)iB.unshift(_(iB.length?'sonst alle auf Standard':'alle auf Standard'))
-if(iB.length)ad.push(['Addons',iB.join('; ')])
-if(z.blocked.length)ad.push([aZ?`Gesperrt bis Minute ${z.unlockAfter}`:'Gesperrte Gebäude',z.blocked.map((l)=>_(iP[l])).join(', ')])
-const c8=(e1)=>ok.map((t,s)=>[t,e1(t,s)]).filter(([,r])=>r>0).map(([t,r])=>`${_(im.get(t).label)} ${r}`).join(', ')
+const iV=iM.flatMap(([,j])=>j).filter(([R])=>z.addons[R]!==undefined).map(([R,ea,eK])=>`${_(ea)}: ${_(eK?eK[z.addons[R]]:z.addons[R]?'an':'aus')}`)
+if(z.resetAddons)iV.unshift(_(iV.length?'sonst alle auf Standard':'alle auf Standard'))
+if(iV.length)ad.push(['Addons',iV.join('; ')])
+if(z.blocked.length)ad.push([aZ?`Gesperrt bis Minute ${z.unlockAfter}`:'Gesperrte Gebäude',z.blocked.map((l)=>_(iF[l])).join(', ')])
+const c8=(e1)=>ok.map((t,s)=>[t,e1(t,s)]).filter(([,r])=>r>0).map(([t,r])=>`${_(ip.get(t).label)} ${r}`).join(', ')
 if(tY&&z.bonusFor==='each'){const aJ=new Map()
-z.bonusEach.forEach((eY,o)=>{const K=c8((tb,s)=>eY[s])
-if(K)aJ.set(K,[...(aJ.get(K)||[]),o+1])})
-for(const[K,j]of aJ)ad.push([`${_('Startausstattung')} (${_('Spieler Nr.')} ${j.join(', ')})`,K])}else if(tY){const e7=z.bonusFor==='players'?`${_('Spieler Nr.')} ${z.bonusPlayers.join(', ')}`:_(im.get('bonusFor').options.find(([r])=>r===z.bonusFor)[1])
+z.bonusEach.forEach((eY,o)=>{const X=c8((tv,s)=>eY[s])
+if(X)aJ.set(X,[...(aJ.get(X)||[]),o+1])})
+for(const[X,j]of aJ)ad.push([`${_('Startausstattung')} (${_('Spieler Nr.')} ${j.join(', ')})`,X])}else if(tY){const e7=z.bonusFor==='players'?`${_('Spieler Nr.')} ${z.bonusPlayers.join(', ')}`:_(ip.get('bonusFor').options.find(([r])=>r===z.bonusFor)[1])
 ad.push([`${_('Startausstattung')} (${e7})`,c8((t)=>z[t])])}
 const no=[]
 if(z.barrier&&a.harbors.length)no.push(`${_('KI baut keine Militärgebäude auf Hafenplätzen')} (${_('Sperrradius')} ${z.barrierRadius})`)
@@ -2776,8 +2777,8 @@ if(oa)no.push(_(`Hinweis zum geplanten Ende nach ${z.endMinutes} Minuten`))
 if(no.length)ad.push(['Im Spiel',no.join('; ')])
 if(!ad.length)return[eO('','Kurzfassung: keine Vorgaben, alles bleibt im Spielmenü frei.')]
 const y=[eO('','Kurzfassung')]
-for(const[t_,K]of ad){let ta=`--   ${nC(_(t_))}:`
-for(const dH of nC(K).split(' ')){if(ta.length+dH.length>108){y.push(ta)
+for(const[t_,X]of ad){let ta=`--   ${nC(_(t_))}:`
+for(const dH of nC(X).split(' ')){if(ta.length+dH.length>108){y.push(ta)
 ta='--     '}
 ta+=(ta.endsWith(' ')?'':' ')+dH}
 y.push(ta)}
@@ -2786,7 +2787,7 @@ S2.luaScript=function({map:a,cfg:i},z=S2.luaPreset('harbor',i)){const x=a.g.w
 const h=a.hq.length
 const nm=[]
 const H=(...nj)=>nm.push(...nj)
-const r2=iH.flatMap(([,j])=>j).filter((m)=>z.addons[m[0]]!==undefined)
+const r2=iM.flatMap(([,j])=>j).filter((m)=>z.addons[m[0]]!==undefined)
 const ol=[['speed','GS_'],['objective','GO_'],['startWares','SWR_'],['fow','EXP_'],].filter(([t])=>z[t]).map(([t,o])=>`${t} = ${o}${z[t]}`)
 for(const[t,name]of[['lockedTeams','lockedTeams'],['teamView','teamView'],['randomStart','randomStartPosition']])
 if(z[t])ol.push(`${name} = ${z[t]==='1'}`)
@@ -2799,8 +2800,8 @@ H(`-- ${nC(_(i.name||a.name||'Karte'))}${i.seed!==undefined?` (Seed ${i.seed})`:
 H(eO('','Was im Spielmenü geändert werden darf'),'function getAllowedChanges()','    return {',`        general = ${z.allowGeneral}, addonsAll = ${z.allowAddons}, swapping = ${z.allowSwap}, playerState = ${z.allowSlots},`,`        ownNation = ${z.allowOwn}, ownColor = ${z.allowOwn}, ownTeam = ${z.allowOwn},`,`        aiNation = ${z.allowAi}, aiColor = ${z.allowAi}, aiTeam = ${z.allowAi}`,'    }','end','')
 if(u6){H(eO('','Addons, die diese Spielversion nicht kennt, sind nil und werden übersprungen'),'local function setAddon(id, value)','    if id ~= nil then rttr:SetAddon(id, value) end','end','','function onSettingsReady()')
 if(z.resetAddons)H('    rttr:ResetAddons()')
-for(const[R,en,eK]of r2){const r=z.addons[R]
-H(`    setAddon(ADDON_${R}, ${eK?r:r===1}) -- ${nC(_(en))}: ${nC(_(eK?eK[r]:r?'an':'aus'))}`)}
+for(const[R,ea,eK]of r2){const r=z.addons[R]
+H(`    setAddon(ADDON_${R}, ${eK?r:r===1}) -- ${nC(_(ea))}: ${nC(_(eK?eK[r]:r?'an':'aus'))}`)}
 if(ol.length)H(`    rttr:SetGameSettings({ ${ol.join(', ')} })`)
 if(z.teams||z.nation||z.ai!==ec){if(z.teams)H(`    local teams = { ${dx(a,z.teams).join(', ')} }`)
 H('    for i = 0, rttr:GetNumPlayers() - 1 do','        local player = rttr:GetPlayer(i)')
@@ -2834,7 +2835,7 @@ if(a.harbors.length)nj.push(_(`${a.harbors.length} Hafenplätze.`))
 if(z.blocked.length)nj.push(_(`Gesperrt${aZ?` bis Minute ${z.unlockAfter}`:''}: ${cV(z.blocked)}.`))
 if(oa)nj.push(_(`Geplantes Ende nach ${z.endMinutes} Minuten.`))
 if(z.welcomeText.trim())nj.push('',z.welcomeText.trim())
-H(`local welcome = ${iD(nj.join('\n'))}`,'')}
+H(`local welcome = ${iU(nj.join('\n'))}`,'')}
 H('function onStart(isFirstStart)')
 if(s7)H('    measure()')
 if(z.blocked.length||z.hqTent){H(eO('    ','Sperren und Aussehen werden nicht im Spielstand gespeichert und daher bei jedem Start gesetzt'),'    for i = 0, rttr:GetNumPlayers() - 1 do','        local player = rttr:GetPlayer(i)')
@@ -2850,17 +2851,17 @@ H(eO('    ','Nummern der Plätze im Spielmenü, beginnend mit 1'),`    for _, nu
 else if(tY&&z.bonusFor==='each')
 H('    for i = 0, rttr:GetNumPlayers() - 1 do','        local bonus = startBonus[i + 1]','        if bonus and bonus.wares then rttr:GetPlayer(i):AddWares(bonus.wares) end','        if bonus and bonus.people then rttr:GetPlayer(i):AddPeople(bonus.people) end','    end')
 else if(tY)H('    for i = 0, rttr:GetNumPlayers() - 1 do giveBonus(rttr:GetPlayer(i)) end')
-if(z.welcome)H(`    rttr:MissionStatement(-1, ${iD(_(i.name||a.name||'Karte'))}, welcome, IM_READER, false)`)}
+if(z.welcome)H(`    rttr:MissionStatement(-1, ${iU(_(i.name||a.name||'Karte'))}, welcome, IM_READER, false)`)}
 H('end','')
 if(s7){H('function onGameFrame(gf)','    if gf % 100 ~= 0 then return end','    local now = minutes()')
 if(aZ)
-H(`    if not done.unlocked and now >= ${z.unlockAfter} then`,'        done.unlocked = true','        for i = 0, rttr:GetNumPlayers() - 1 do','            local player = rttr:GetPlayer(i)','            for _, b in ipairs(blocked) do player:EnableBuilding(b, '+(z.blocked.length<=9)+') end','        end',`        rttr:Chat(-1, ${iD(_(`Freigeschaltet: ${cV(z.blocked)}`))})`,'    end')
+H(`    if not done.unlocked and now >= ${z.unlockAfter} then`,'        done.unlocked = true','        for i = 0, rttr:GetNumPlayers() - 1 do','            local player = rttr:GetPlayer(i)','            for _, b in ipairs(blocked) do player:EnableBuilding(b, '+(z.blocked.length<=9)+') end','        end',`        rttr:Chat(-1, ${iU(_(`Freigeschaltet: ${cV(z.blocked)}`))})`,'    end')
 if(oa)
-H(`    if not done.warned and now >= ${Math.max(0,z.endMinutes-15)} then`,'        done.warned = true',`        rttr:Chat(-1, ${iD(_(`Noch etwa 15 Minuten bis zum geplanten Ende nach ${z.endMinutes} Minuten.`))})`,'    end',`    if not done.ended and now >= ${z.endMinutes} then`,'        done.ended = true',`        rttr:Chat(-1, ${iD(_(`Die geplante Spielzeit von ${z.endMinutes} Minuten ist erreicht.`))})`,'    end')
+H(`    if not done.warned and now >= ${Math.max(0,z.endMinutes-15)} then`,'        done.warned = true',`        rttr:Chat(-1, ${iU(_(`Noch etwa 15 Minuten bis zum geplanten Ende nach ${z.endMinutes} Minuten.`))})`,'    end',`    if not done.ended and now >= ${z.endMinutes} then`,'        done.ended = true',`        rttr:Chat(-1, ${iU(_(`Die geplante Spielzeit von ${z.endMinutes} Minuten ist erreicht.`))})`,'    end')
 H('end','')}
 return nm.join('\n')}
 const dN=(n)=>n.replace(/"(?:\\[\s\S]|[^"\\\n])*"|'(?:\\[\s\S]|[^'\\\n])*'|--\[(=*)\[[\s\S]*?\]\1\]|--[^\n]*|\[(=*)\[[\s\S]*?\]\2\]/g,(q)=>q.startsWith('--')?q.replace(/[^\n]/g,''):q)
-const h5=(n)=>n.slice(1,-1).replace(/\\([\s\S])/g,(tb,s)=>(s==='n'?'\n':s))
+const h5=(n)=>n.slice(1,-1).replace(/\\([\s\S])/g,(tv,s)=>(s==='n'?'\n':s))
 const d$=[/ - \d+ (Spieler|players?), \d+ x \d+ /,/^(Geplante Spieldauer|Planned game length): /,/^\d+ (Hafenplaetze|harbou?r sites?)\.$/,/^(Gesperrt|Disabled)\b.*: /,/^(Geplantes Ende|Planned end) /]
 function hx(es,a){const one=(sB)=>sB.exec(es)?.[1]
 const y={}
@@ -2910,14 +2911,14 @@ const E=ew.indexOf('\n\n')
 y.welcomeText=E<0?'':ew.slice(E+2)
 ry=(E<0?ew:ew.slice(0,E)).split('\n').every((C)=>d$.some((sB)=>sB.test(C)))}
 return{out:y,ownHello:ry}}
-S2.luaRead=function(K,{map:a,cfg:i}){const s2=String(K).replace(/^\ufeff/,'').replace(/\r\n?/g,'\n')
+S2.luaRead=function(X,{map:a,cfg:i}){const s2=String(X).replace(/^\ufeff/,'').replace(/\r\n?/g,'\n')
 const es=dN(s2)
 if(!/\bfunction\s+(getRequiredLuaVersion|getAllowedChanges|on[A-Z]\w+)\s*\(|\brttr\s*:/.test(es))throw new Error('Das ist kein Lua-Skript für Return to the Roots.')
 let t8=null
 let ln=false
-try{const tO=JSON.parse(new RegExp(`^${cg}(\\{.*\\})\\s*$`,'m').exec(s2)[1])
-t8=S2.luaClean(tO)
-ln=tO.harborless===true}catch{}
+try{const tI=JSON.parse(new RegExp(`^${cg}(\\{.*\\})\\s*$`,'m').exec(s2)[1])
+t8=S2.luaClean(tI)
+ln=tI.harborless===true}catch{}
 const{out:y,ownHello:ry}=hx(es,a)
 const ek=t8||{...S2.LUA_DEFAULTS,endMinutes:i?.duration||S2.LUA_DEFAULTS.endMinutes}
 if(t8){if(y.teams!==ec&&t8.teams!==ec)y.teams=t8.teams
@@ -2932,21 +2933,21 @@ delete n8.preset
 const F=(s)=>JSON.stringify(Object.keys(S2.LUA_DEFAULTS).filter((t)=>t!=='endMinutes'||s.endNotice).map((t)=>(t==='addons'?Object.entries(s[t]).sort():s[t])))
 const l_=[t8?.preset,...Object.keys(S2.LUA_PRESETS)].find((t)=>S2.LUA_PRESETS[t]&&F(S2.luaPreset(t,{duration:n8.endMinutes}))===F(n8))
 if(l_)n8.preset=l_
-const iE=(C)=>C.trim().replace(/\s+/g,' ').replace(/^(local welcome = |rttr:MissionStatement\(-1, )"(?:\\.|[^"\\])*"/,'$1""').replace(/^(local teams = \{).*\}$/,lL?'$&':'$1}')
+const iT=(C)=>C.trim().replace(/\s+/g,' ').replace(/^(local welcome = |rttr:MissionStatement\(-1, )"(?:\\.|[^"\\])*"/,'$1""').replace(/^(local teams = \{).*\}$/,lL?'$&':'$1}')
 const nx=new Set(['local harbors = {','}','world:SetComputerBarrier(radius, pos[1], pos[2])',`local radius = ${n8.barrierRadius}`])
 const ri=S2.lang
 for(const C of['de','en']){S2.lang=C
-const tF=S2.luaScript({map:{g:a.g,hq:a.hq,harbors:[0],name:a.name},cfg:i||{}},{...n8,blocked:y.blocked.filter((l)=>Object.hasOwn(iP,l))})
-for(const ta of dN(tF).split('\n'))nx.add(iE(ta))}
+const tF=S2.luaScript({map:{g:a.g,hq:a.hq,harbors:[0],name:a.name},cfg:i||{}},{...n8,blocked:y.blocked.filter((l)=>Object.hasOwn(iF,l))})
+for(const ta of dN(tF).split('\n'))nx.add(iT(ta))}
 S2.lang=ri
-const em=s2.split('\n')
-const ip=[]
-es.split('\n').forEach((ta,e)=>{const o=iE(ta)
+const ef=s2.split('\n')
+const ig=[]
+es.split('\n').forEach((ta,e)=>{const o=iT(ta)
 if(!o||/^\{ ?\d+, ?\d+ ?\},?$/.test(o))return
-if(!nx.has(o)||(!ry&&o.startsWith('local welcome =')))ip.push({line:e+1,text:em[e].trim()})})
+if(!nx.has(o)||(!ry&&o.startsWith('local welcome =')))ig.push({line:e+1,text:ef[e].trim()})})
 const ou=/\blocal\s+harbors\s*=\s*\{([\s\S]*?\})\s*\}/.exec(es)?.[1]
 const rx=ou===undefined?null:[...ou.matchAll(/\{\s*(\d+)\s*,\s*(\d+)\s*\}/g)].map((q)=>q[2]*a.g.w+ +q[1])
-return{config:n8,foreign:ip,otherMap:!!rx&&String(rx.sort((m,l)=>m-l))!==String([...a.harbors].sort((m,l)=>m-l))}}})()
+return{config:n8,foreign:ig,otherMap:!!rx&&String(rx.sort((m,l)=>m-l))!==String([...a.harbors].sort((m,l)=>m-l))}}})()
 </script> <script>
 'use strict';(()=>{const T=(R)=>document.getElementById(R)
 const w=(h_,hv={},...u1)=>{const N=Object.assign(document.createElement(h_),hv)
@@ -2955,28 +2956,28 @@ return N}
 const io='s2-textursets'
 let i={...S2.DEFAULTS}
 let B=null
-let X=null
-let tS=null
-let eC=null
+let K=null
+let tm=null
+let eR=null
 let eN='map'
-let eR=0
+let eS=0
 let dq=0
 let nI=[]
 try{nI=JSON.parse(localStorage.getItem(io))||[]}catch{}
 const a1=()=>nI.find((n)=>n.name===i.textureSet)
 const A=()=>S2.SYMMETRIES[i.symmetry]
 const lf=()=>i.mode==='players'
-const eG=(F,en,aY,ed,eE=1,eA='',e$)=>({type:'range',key:F,label:en,min:aY,max:ed,step:eE,hint:eA,on:e$})
-const W=(F,en,ed,eA,e$,eE=1)=>({...eG(F,en,0,ed,eE,eA,e$),unit:' %'})
-const nO=(F,en,eK,eA='',e$)=>({type:'select',key:F,label:en,options:eK,hint:eA,on:e$})
-const eD=(F,en,eA='',e$)=>({type:'check',key:F,label:en,hint:eA,on:e$})
-const K=(F,en,ed)=>({type:'text',key:F,label:en,max:ed})
-const ar=(...q)=>!!X&&q.includes(X.pMode)
-const nK=(eY,...lP)=>({...eY,photo:true,hide:()=>!X||(lP.length>0&&!ar(...lP))})
-const o3=()=>tS||(X?{...i,photo:X}:i)
+const eG=(F,ea,aY,ed,eE=1,eA='',e$)=>({type:'range',key:F,label:ea,min:aY,max:ed,step:eE,hint:eA,on:e$})
+const W=(F,ea,ed,eA,e$,eE=1)=>({...eG(F,ea,0,ed,eE,eA,e$),unit:' %'})
+const nO=(F,ea,eK,eA='',e$)=>({type:'select',key:F,label:ea,options:eK,hint:eA,on:e$})
+const eD=(F,ea,eA='',e$)=>({type:'check',key:F,label:ea,hint:eA,on:e$})
+const X=(F,ea,ed)=>({type:'text',key:F,label:ea,max:ed})
+const ar=(...q)=>!!K&&q.includes(K.pMode)
+const nK=(eY,...lP)=>({...eY,photo:true,hide:()=>!K||(lP.length>0&&!ar(...lP))})
+const o3=()=>tm||(K?{...i,photo:K}:i)
 const d1={'':'Vorlage wählen …',duel:'Duell (2 Spieler, gedreht)',fair4:'Faire Karte (4 Spieler, gespiegelt)',three:'Drei Reiche (3 Spieler, 120°)',forts:'Festungen mit Pässen (6 Spieler)',battle8:'Große Schlacht (8 Spieler)',sea:'Inselwelt mit Häfen (4 Spieler)',isles:'Eigene Insel je Spieler (4 Spieler)',inland:'Eigene Binnenmeere (4 Spieler)',wild:'Wildnis (5 Spieler, zufällig)',}
 const d2={duel:{players:2,symmetry:'r2',width:128,height:128},fair4:{players:4,symmetry:'m4',width:192,height:192},three:{players:3,symmetry:'r3',width:176,height:176,edge:'sea'},forts:{players:6,symmetry:'r6',width:224,height:224,mode:'players',border:'passes',contested:'gold',edge:'mountain',sea:14},battle8:{players:8,symmetry:'m8',width:256,height:256,sea:22},sea:{players:4,symmetry:'none',width:224,height:224,sea:55,oneLand:false,islands:6,harborMax:5,feature:46},isles:{players:4,symmetry:'none',width:256,height:256,sea:30,oneLand:false,islands:4,harborMax:5,mode:'players',border:'water',contested:'none'},inland:{players:4,symmetry:'m4',width:224,height:224,sea:18,privateSeas:true},wild:{players:5,symmetry:'none',width:208,height:208,rivers:7,lakes:5,desert:8,flowers:12,cold:6,swamp:6},}
-const cu=[['Karte',true,[{type:'preset'},K('name','Name',19),K('author','Autor',19),nO('target','Zielspiel',{rttr:'Return to the Roots',both:'RTTR und Original',s2:'Nur Original'},'RTTR: bis 8 Spieler und 512×512. Original: bis 7 Spieler und 256×256.'),nO('landscape','Landschaft',S2.LANDSCAPES),{...eG('width','Breite',64,512,16),max:()=>(i.target==='rttr'?512:256)},{...eG('height','Höhe',64,512,16),max:()=>(i.target==='rttr'?512:256)},nO('edge','Kartenrand',{wrap:'Offen (Karte ist rundum verbunden)',sea:'Meer',mountain:'Unpassierbares Gebirge'},'Offene Ränder gibt es nur in RTTR und nicht bei Drehung um 60° oder 120°. Die 8-fache Symmetrie braucht sie.'),]],['Bild als Vorlage',false,[{type:'photo'},nK(nO('pMode','So wird das Bild gelesen',{shape:'Umriss: Motiv wird Land',colors:'Farben: wie eine Landkarte',light:'Helligkeit: dunkel tief, hell hoch'})),nK(W('pTrust','Bildtreue',100,'Niedrig: Der Generator darf für bessere Startgebiete und natürlichere Küsten stärker vom Bild abweichen.')),nK(W('pDetail','Detailgrad',100)),nK({...W('pZoom','Bildgröße',400),min:30}),nK(eG('pX','Nach rechts verschieben',-100,100)),nK(eG('pY','Nach unten verschieben',-100,100)),nK(eD('pBack','Hintergrund ist Meer','Alles in der Farbe des Bildrands, das mit ihm zusammenhängt.'),'colors','light'),nK(W('pLevel','Empfindlichkeit',100,'Hoch: Auch Farben, die dem Hintergrund ähneln, zählen zum Motiv.'),'shape'),nK(eD('pFill','Innenflächen füllen','Für Umrisslinien: Alles innerhalb der Linie wird Land.'),'shape'),nK(eD('pInvert','Umkehren','Tauscht Motiv und Hintergrund oder hell und dunkel.'),'shape','light'),]],['Spieler und Fairness',true,[{...eG('players','Spielerzahl',1,8),max:()=>(i.target==='rttr'?8:7)},{...eG('duration','Geplante Spieldauer',0,360,30,'Abstände und Rohstoffe richten sich nach der Dauer: Bis zum Ende trifft jeder auf mindestens einen Gegner, Steine und Erze reichen so lange.'),show:(r)=>(r?`${r>=60?Math.floor(r/60)+' h':''}${r%60?` ${r%60} min`:''}`.trim():'ohne Vorgabe'),then:sd},{...nO('level','Spielstärke',Object.fromEntries(Object.entries(S2.LEVELS_OF_PLAY).map(([t,r])=>[t,r.label])),'Profi: gemessen an einem Replay. Fortgeschritten: 70 %, Anfänger: 45 % dieses Tempos (geschätzt).',()=>i.duration>0),then:sd},{type:'plan'},{type:'symmetry'},nO('layout','Startplätze',{auto:'Möglichst weit verteilt',hex:'Sechseck',circle:'Kreis',rect:'Rechteck',triangle:'Dreieck',line:'Linie',custom:'Selbst auf der Karte setzen'},''),{type:'custom'},{...eG('enemy','Abstand zum nächsten Gegner',0,240,4,'In Feldern Luftlinie, für alle Spieler möglichst gleich. Ganz links: so weit wie möglich.',()=>i.layout==='auto'&&i.players>1&&!i.duration),max:()=>Math.floor((Math.max(i.width,i.height)*0.75)/4)*4,show:(r)=>(r?`${r} Felder`:'maximal'),},{...W('distance','Abstand zur Mitte',95,'',()=>!['auto','custom'].includes(i.layout)&&i.symmetry==='none'),min:25},eD('oneLand','Alle Spieler über Land verbinden','Aus: Startplätze dürfen auf eigenen Inseln liegen.'),eD('startKit','Garantierte Startrohstoffe','Jeder Spieler erhält einen Berg mit Kohle, Eisen und Gold, dazu Wald, Steine und einen Fischteich.'),eD('balance','Rohstoffe ausgleichen','Gleicht Holz, Granit und Erze im Umkreis jedes Startplatzes an.'),]],['Gelände',false,[nO('mode','Aufbau',{elevation:'Nach Höhenlage',players:'Nach Startplätzen'},'Nach Startplätzen: Grenzen und umkämpfte Rohstoffe entstehen zwischen den Spielern.'),nO('border','Grenzen zwischen Spielern',{open:'Offen',passes:'Gebirge mit Pässen',blocked:'Geschlossenes Gebirge',water:'Wasser'},'',lf),nO('contested','Umkämpfte Rohstoffe',{none:'Keine',gold:'Gold',mixed:'Gold, Eisen und Kohle'},'',lf),W('sea','Meer',85,'',()=>!X||(ar('light')&&!X.pBack)),W('mountain','Gebirge (Anteil am Land)',50,'',()=>!ar('colors')),W('peak','Unpassierbare Gipfel',40,'Anteil am Gebirge',()=>!ar('colors')),eG('feature','Größe der Strukturen',16,90),eG('rough','Zerklüftung',0,100),eG('relief','Höhenunterschiede',8,48),W('flat','Ebenes Bauland',100,'Glättet Hügel außerhalb der Berge, das schafft Platz für Bauernhöfe.'),eG('steep','Größte Steigung im Gebirge',1,5),W('coastVariety','Vielfalt der Küsten',100,'Strände, Schilf, Wiesen und Steilküsten'),]],['Teilgebiete',false,[W('forest','Wälder',50,'',()=>!ar('colors','light')),W('flowers','Blumenwiesen',40,'',()=>!ar('colors')),W('desert','Wüste',40,'nur Straßen, keine Gebäude',()=>!ar('colors')),W('swamp','Sumpf',40,'',()=>!ar('colors')),W('cold','Kalte Gebiete',40,'',()=>!ar('colors')),]],['Flüsse und Seen',false,[eG('rivers','Flüsse',0,24),nO('riverType','Art der Flüsse',{shallow:'Flach (überquerbar und bebaubar)',deep:'Tief (Hindernis mit Furten)'},'',()=>i.rivers>0),eD('riverLakes','Seen entlang der Flüsse','',()=>i.rivers>0),eG('lakes','Einzelne Seen',0,24),]],['Bergbau',false,[eG('coal','Kohle',0,100),eG('iron','Eisenerz',0,100),eG('gold','Gold',0,100),eG('granite','Granit im Berg',0,100,1,'Die vier Werte zählen im Verhältnis zueinander.'),W('richness','Ergiebigkeit',100),{...W('access','Bauplätze im Gebirge',12,'0 % schaltet sie ab.',null,0.5)},W('mountTrees','Bäume im Gebirge',30,'Bäume auf Bergwerksflächen verhindern dort Bergwerke.'),W('mountRocks','Granitblöcke im Gebirge',30),]],['Bewuchs und Tiere',false,[W('trees','Bäume',100),W('groves','Zusammenhängende Wälder',100,'Hoch: geschlossene Wälder. Niedrig: viele Einzelbäume.'),W('rocks','Granitblöcke',100),W('animals','Tiere',100),W('deco','Dekoration',100)]],['Seefahrt',false,[eD('harbors','Hafenplätze setzen'),eG('harborMax','Höchstens je Landmasse',1,12,1,'Leben mehr Spieler auf einer Landmasse, zählt deren Anzahl.',()=>i.harbors),eG('harborSpacing','Mindestabstand der Häfen',8,60,1,'',()=>i.harbors),eG('harborHq','Mindestabstand zum Startplatz',6,40,1,'',()=>i.harbors),eD('harborFirst','Umstrittene Häfen vermeiden','Jeden Hafen erreicht ein Spieler klar vor allen anderen. Den nächstgelegenen bekommt so immer sein Besitzer.',()=>i.harbors),eD('privateSeas','Eigenes Binnenmeer je Spieler','Die Insel darin erreicht nur, wer das Startgebiet besitzt.',()=>i.harbors),eG('islands','Belohnungsinseln im Meer',0,16),nO('islandReward','Belohnung',{gold:'Gold',mixed:'Gold und Eisen',farm:'Freies Bauland'},'',()=>i.islands>0||i.privateSeas),]],['Texturen',false,[{type:'textures'}]],]
+const cu=[['Karte',true,[{type:'preset'},X('name','Name',19),X('author','Autor',19),nO('target','Zielspiel',{rttr:'Return to the Roots',both:'RTTR und Original',s2:'Nur Original'},'RTTR: bis 8 Spieler und 512×512. Original: bis 7 Spieler und 256×256.'),nO('landscape','Landschaft',S2.LANDSCAPES),{...eG('width','Breite',64,512,16),max:()=>(i.target==='rttr'?512:256)},{...eG('height','Höhe',64,512,16),max:()=>(i.target==='rttr'?512:256)},nO('edge','Kartenrand',{wrap:'Offen (Karte ist rundum verbunden)',sea:'Meer',mountain:'Unpassierbares Gebirge'},'Offene Ränder gibt es nur in RTTR und nicht bei Drehung um 60° oder 120°. Die 8-fache Symmetrie braucht sie.'),]],['Bild als Vorlage',false,[{type:'photo'},nK(nO('pMode','So wird das Bild gelesen',{shape:'Umriss: Motiv wird Land',colors:'Farben: wie eine Landkarte',light:'Helligkeit: dunkel tief, hell hoch'})),nK(W('pTrust','Bildtreue',100,'Niedrig: Der Generator darf für bessere Startgebiete und natürlichere Küsten stärker vom Bild abweichen.')),nK(W('pDetail','Detailgrad',100)),nK({...W('pZoom','Bildgröße',400),min:30}),nK(eG('pX','Nach rechts verschieben',-100,100)),nK(eG('pY','Nach unten verschieben',-100,100)),nK(eD('pBack','Hintergrund ist Meer','Alles in der Farbe des Bildrands, das mit ihm zusammenhängt.'),'colors','light'),nK(W('pLevel','Empfindlichkeit',100,'Hoch: Auch Farben, die dem Hintergrund ähneln, zählen zum Motiv.'),'shape'),nK(eD('pFill','Innenflächen füllen','Für Umrisslinien: Alles innerhalb der Linie wird Land.'),'shape'),nK(eD('pInvert','Umkehren','Tauscht Motiv und Hintergrund oder hell und dunkel.'),'shape','light'),]],['Spieler und Fairness',true,[{...eG('players','Spielerzahl',1,8),max:()=>(i.target==='rttr'?8:7)},{...eG('duration','Geplante Spieldauer',0,360,30,'Abstände und Rohstoffe richten sich nach der Dauer: Bis zum Ende trifft jeder auf mindestens einen Gegner, Steine und Erze reichen so lange.'),show:(r)=>(r?`${r>=60?Math.floor(r/60)+' h':''}${r%60?` ${r%60} min`:''}`.trim():'ohne Vorgabe'),then:sd},{...nO('level','Spielstärke',Object.fromEntries(Object.entries(S2.LEVELS_OF_PLAY).map(([t,r])=>[t,r.label])),'Profi: gemessen an einem Replay. Fortgeschritten: 70 %, Anfänger: 45 % dieses Tempos (geschätzt).',()=>i.duration>0),then:sd},{type:'plan'},{type:'symmetry'},nO('layout','Startplätze',{auto:'Möglichst weit verteilt',hex:'Sechseck',circle:'Kreis',rect:'Rechteck',triangle:'Dreieck',line:'Linie',custom:'Selbst auf der Karte setzen'},''),{type:'custom'},{...eG('enemy','Abstand zum nächsten Gegner',0,240,4,'In Feldern Luftlinie, für alle Spieler möglichst gleich. Ganz links: so weit wie möglich.',()=>i.layout==='auto'&&i.players>1&&!i.duration),max:()=>Math.floor((Math.max(i.width,i.height)*0.75)/4)*4,show:(r)=>(r?`${r} Felder`:'maximal'),},{...W('distance','Abstand zur Mitte',95,'',()=>!['auto','custom'].includes(i.layout)&&i.symmetry==='none'),min:25},eD('oneLand','Alle Spieler über Land verbinden','Aus: Startplätze dürfen auf eigenen Inseln liegen.'),eD('startKit','Garantierte Startrohstoffe','Jeder Spieler erhält einen Berg mit Kohle, Eisen und Gold, dazu Wald, Steine und einen Fischteich.'),eD('balance','Rohstoffe ausgleichen','Gleicht Holz, Granit und Erze im Umkreis jedes Startplatzes an.'),]],['Gelände',false,[nO('mode','Aufbau',{elevation:'Nach Höhenlage',players:'Nach Startplätzen'},'Nach Startplätzen: Grenzen und umkämpfte Rohstoffe entstehen zwischen den Spielern.'),nO('border','Grenzen zwischen Spielern',{open:'Offen',passes:'Gebirge mit Pässen',blocked:'Geschlossenes Gebirge',water:'Wasser'},'',lf),nO('contested','Umkämpfte Rohstoffe',{none:'Keine',gold:'Gold',mixed:'Gold, Eisen und Kohle'},'',lf),W('sea','Meer',85,'',()=>!K||(ar('light')&&!K.pBack)),W('mountain','Gebirge (Anteil am Land)',50,'',()=>!ar('colors')),W('peak','Unpassierbare Gipfel',40,'Anteil am Gebirge',()=>!ar('colors')),eG('feature','Größe der Strukturen',16,90),eG('rough','Zerklüftung',0,100),eG('relief','Höhenunterschiede',8,48),W('flat','Ebenes Bauland',100,'Glättet Hügel außerhalb der Berge, das schafft Platz für Bauernhöfe.'),eG('steep','Größte Steigung im Gebirge',1,5),W('coastVariety','Vielfalt der Küsten',100,'Strände, Schilf, Wiesen und Steilküsten'),]],['Teilgebiete',false,[W('forest','Wälder',50,'',()=>!ar('colors','light')),W('flowers','Blumenwiesen',40,'',()=>!ar('colors')),W('desert','Wüste',40,'nur Straßen, keine Gebäude',()=>!ar('colors')),W('swamp','Sumpf',40,'',()=>!ar('colors')),W('cold','Kalte Gebiete',40,'',()=>!ar('colors')),]],['Flüsse und Seen',false,[eG('rivers','Flüsse',0,24),nO('riverType','Art der Flüsse',{shallow:'Flach (überquerbar und bebaubar)',deep:'Tief (Hindernis mit Furten)'},'',()=>i.rivers>0),eD('riverLakes','Seen entlang der Flüsse','',()=>i.rivers>0),eG('lakes','Einzelne Seen',0,24),]],['Bergbau',false,[eG('coal','Kohle',0,100),eG('iron','Eisenerz',0,100),eG('gold','Gold',0,100),eG('granite','Granit im Berg',0,100,1,'Die vier Werte zählen im Verhältnis zueinander.'),W('richness','Ergiebigkeit',100),{...W('access','Bauplätze im Gebirge',12,'0 % schaltet sie ab.',null,0.5)},W('mountTrees','Bäume im Gebirge',30,'Bäume auf Bergwerksflächen verhindern dort Bergwerke.'),W('mountRocks','Granitblöcke im Gebirge',30),]],['Bewuchs und Tiere',false,[W('trees','Bäume',100),W('groves','Zusammenhängende Wälder',100,'Hoch: geschlossene Wälder. Niedrig: viele Einzelbäume.'),W('rocks','Granitblöcke',100),W('animals','Tiere',100),W('deco','Dekoration',100)]],['Seefahrt',false,[eD('harbors','Hafenplätze setzen'),eG('harborMax','Höchstens je Landmasse',1,12,1,'Leben mehr Spieler auf einer Landmasse, zählt deren Anzahl.',()=>i.harbors),eG('harborSpacing','Mindestabstand der Häfen',8,60,1,'',()=>i.harbors),eG('harborHq','Mindestabstand zum Startplatz',6,40,1,'',()=>i.harbors),eD('harborFirst','Umstrittene Häfen vermeiden','Jeden Hafen erreicht ein Spieler klar vor allen anderen. Den nächstgelegenen bekommt so immer sein Besitzer.',()=>i.harbors),eD('privateSeas','Eigenes Binnenmeer je Spieler','Die Insel darin erreicht nur, wer das Startgebiet besitzt.',()=>i.harbors),eG('islands','Belohnungsinseln im Meer',0,16),nO('islandReward','Belohnung',{gold:'Gold',mixed:'Gold und Eisen',farm:'Freies Bauland'},'',()=>i.islands>0||(i.harbors&&i.privateSeas)),]],['Texturen',false,[{type:'textures'}]],]
 const t$=[]
 function um(){const oS=T('form')
 oS.replaceChildren()
@@ -2988,7 +2989,7 @@ oS.onsubmit=(N)=>N.preventDefault()}
 function ug(d){const I=w('div',{className:'row'})
 const R='f-'+(d.key||d.type)
 const ne=d.hint?w('small',{textContent:d.hint}):''
-const of=()=>(d.photo?X||S2.PHOTO_DEFAULTS:i)
+const of=()=>(d.photo?K||S2.PHOTO_DEFAULTS:i)
 if(d.hide)t$.push(()=>(I.hidden=d.hide()))
 if(d.on)t$.push(()=>I.classList.toggle('off',!d.on()))
 const sf=(D)=>d.on&&t$.push(()=>(D.disabled=!d.on()))
@@ -3052,8 +3053,8 @@ I.append(eO,w('div',{className:'btns'},nL))
 nL.onclick=()=>{i.custom=[]
 eb()}
 t$.push(()=>{I.hidden=i.layout!=='custom'
-const tR=Math.ceil(i.players/A().order)
-eO.textContent=`In die Karte klicken setzt den nächsten Startplatz (${Math.min(i.custom.length,tR)} von ${tR}). ${A().order>1?'Die übrigen ergeben sich aus der Symmetrie.':'Fehlende Plätze werden automatisch verteilt.'}`})}else if(d.type==='textures')uy(I)
+const tS=Math.ceil(i.players/A().order)
+eO.textContent=`In die Karte klicken setzt den nächsten Startplatz (${Math.min(i.custom.length,tS)} von ${tS}). ${A().order>1?'Die übrigen ergeben sich aus der Symmetrie.':'Fehlende Plätze werden automatisch verteilt.'}`})}else if(d.type==='textures')uy(I)
 else if(d.type==='photo')uf(I)
 else if(d.type==='plan'){const eO=w('small')
 const nL=w('button',{type:'button',textContent:'Kartengröße passend zur Dauer'})
@@ -3073,38 +3074,38 @@ function uf(I){const eM=w('input',{type:'file',accept:'image/*',hidden:true,id:'
 const oU=w('button',{type:'button'})
 const sl=w('button',{type:'button',textContent:'Motiv einpassen'})
 const so=w('button',{type:'button',textContent:'Bild entfernen'})
-const iU=w('canvas',{className:'photo'})
+const iH=w('canvas',{className:'photo'})
 const eA=w('small')
-I.append(eA,iU,w('div',{className:'btns'},oU,sl,so),eM)
+I.append(eA,iH,w('div',{className:'btns'},oU,sl,so),eM)
 oU.onclick=()=>eM.click()
 eM.onchange=()=>{lA(eM.files[0])
 eM.value=''}
 sl.onclick=()=>{c4()
 eb()}
-so.onclick=()=>{X=null
+so.onclick=()=>{K=null
 eb()}
-let ih=0
-t$.push(()=>{oU.textContent=X?'Anderes Bild':'Bild wählen …'
-sl.hidden=so.hidden=iU.hidden=!X
-eA.textContent=X?X.name:'Landkarte, Umriss oder Foto, auch per Ziehen ins Fenster. Das Bild bleibt auf deinem Rechner.'
-if(!X||ih===X.id)return
-ih=X.id
-iU.width=X.w
-iU.height=X.h
-iU.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(X.data),X.w,X.h),0,0)})}
-function c4(){const{w:x,h:p,box:I,framed:oC}=X
+let im=0
+t$.push(()=>{oU.textContent=K?'Anderes Bild':'Bild wählen …'
+sl.hidden=so.hidden=iH.hidden=!K
+eA.textContent=K?K.name:'Landkarte, Umriss oder Foto, auch per Ziehen ins Fenster. Das Bild bleibt auf deinem Rechner.'
+if(!K||im===K.id)return
+im=K.id
+iH.width=K.w
+iH.height=K.h
+iH.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(K.data),K.w,K.h),0,0)})}
+function c4(){const{w:x,h:p,box:I,framed:oC}=K
 const cW=I[2]-I[0]+1
 const cP=I[3]-I[1]+1
-const iN=S2.clamp(cW/cP,0.25,4)
+const iA=S2.clamp(cW/cP,0.25,4)
 const aT=i.width*i.height*0.866
 const ed=i.target==='rttr'?512:256
 const eE=(r)=>S2.clamp(Math.round(r/16)*16,64,ed)
-i.width=eE(Math.sqrt(aT*iN))
-i.height=eE(Math.sqrt(aT/iN)/0.866)
+i.width=eE(Math.sqrt(aT*iA))
+i.height=eE(Math.sqrt(aT/iA)/0.866)
 const nF=(k,O)=>Math.min(i.width/k,(i.height*0.866)/O)
-X.pZoom=S2.clamp(Math.round((100*(oC?0.92:1)*nF(cW,cP))/nF(x,p)),30,400)
-X.pX=Math.round((1-(I[0]+I[2]+1)/x)*100)
-X.pY=Math.round((1-(I[1]+I[3]+1)/p)*100)}
+K.pZoom=S2.clamp(Math.round((100*(oC?0.92:1)*nF(cW,cP))/nF(x,p)),30,400)
+K.pX=Math.round((1-(I[0]+I[2]+1)/x)*100)
+K.pY=Math.round((1-(I[1]+I[3]+1)/p)*100)}
 async function lA(f){if(!f)return
 const op=URL.createObjectURL(f)
 try{const tW=new Image()
@@ -3118,17 +3119,17 @@ const p=Math.max(1,Math.round(lh*n))
 const M=w('canvas',{width:x,height:p}).getContext('2d',{willReadFrequently:true})
 M.imageSmoothingQuality='high'
 M.drawImage(tW,0,0,x,p)
-const tj={...S2.PHOTO_DEFAULTS,id:++hh,name:f.name,w:x,h:p,data:new Uint8Array(M.getImageData(0,0,x,p).data.buffer)}
-const{snow:hB,...ut}=S2.photoAdvice(tj)
-X=Object.assign(tj,ut)
+const tq={...S2.PHOTO_DEFAULTS,id:++hh,name:f.name,w:x,h:p,data:new Uint8Array(M.getImageData(0,0,x,p).data.buffer)}
+const{snow:hB,...ut}=S2.photoAdvice(tq)
+K=Object.assign(tq,ut)
 i.symmetry='none'
 if(hB)i.landscape=2
-if(tj.framed)i.edge='sea'
+if(tq.framed)i.edge='sea'
 c4()
 T('f-photo').closest('details').open=true
 eb()}catch(N){T('info').textContent=`${f.name}: ${N.message}`}finally{URL.revokeObjectURL(op)}}
 const uE=(v)=>a1()?.colors?.[v]||S2.TEX[v].colors[i.landscape]
-function uy(I){const iS=w('select',{id:'f-set'})
+function uy(I){const iC=w('select',{id:'f-set'})
 const eM=w('input',{type:'file',accept:'.lbm,.bbm,.png,.bmp,.json',hidden:true})
 const l8=w('button',{type:'button',textContent:'Set speichern'})
 const oU=w('button',{type:'button',textContent:'Textur oder Set laden'})
@@ -3136,10 +3137,10 @@ const sr=w('button',{type:'button',textContent:'Set exportieren'})
 const se=w('button',{type:'button',textContent:'Set löschen'})
 const sV=w('button',{type:'button',textContent:'Standardtexturen'})
 const rs=w('div')
-let ih=''
-I.append(w('label',{htmlFor:'f-set'},'Textur-Set'),iS,w('small',{textContent:'Für eigene Grafiken eine TEX5, TEX6 oder TEX7.LBM (auch PNG/BMP) laden. Die Vorschau übernimmt deren Farben, die Datei bleibt auf deinem Rechner.'}),w('div',{className:'btns'},oU,l8,sr,se,sV),eM,rs)
+let im=''
+I.append(w('label',{htmlFor:'f-set'},'Textur-Set'),iC,w('small',{textContent:'Für eigene Grafiken eine TEX5, TEX6 oder TEX7.LBM (auch PNG/BMP) laden. Die Vorschau übernimmt deren Farben, die Datei bleibt auf deinem Rechner.'}),w('div',{className:'btns'},oU,l8,sr,se,sV),eM,rs)
 const ts=()=>localStorage.setItem(io,JSON.stringify(nI))
-const ef=(n)=>{nI=nI.filter((k)=>k.name!==n.name)
+const ep=(n)=>{nI=nI.filter((k)=>k.name!==n.name)
 nI.push(n)
 ts()
 i.textureSet=n.name
@@ -3147,14 +3148,14 @@ i.landscape=n.landscape
 i.palette=n.palette||null
 eb()}
 const uo=(b)=>(prompt(S2.t('Name des Textur-Sets:'),S2.t(b))||'').trim().slice(0,40)
-iS.onchange=()=>{const n=nI.find((k)=>k.name===iS.value)
+iC.onchange=()=>{const n=nI.find((k)=>k.name===iC.value)
 i.textureSet=n?.name
 i.palette=n?.palette||null
 if(n)i.landscape=n.landscape
 eb()}
 l8.onclick=()=>{const name=uo(i.textureSet||'Mein Set')
-if(name)ef({name,landscape:i.landscape,palette:i.palette,colors:a1()?.colors||{}})}
-sr.onclick=()=>a1()&&i0(rC(i.textureSet)+'.json',JSON.stringify(a1(),null,2),'application/json')
+if(name)ep({name,landscape:i.landscape,palette:i.palette,colors:a1()?.colors||{}})}
+sr.onclick=()=>a1()&&ih(rC(i.textureSet)+'.json',JSON.stringify(a1(),null,2),'application/json')
 se.onclick=()=>{nI=nI.filter((k)=>k.name!==i.textureSet)
 ts()
 i.textureSet=undefined
@@ -3165,123 +3166,123 @@ oU.onclick=()=>eM.click()
 eM.onchange=async()=>{const f=eM.files[0]
 eM.value=''
 if(!f)return
-try{if(/\.json$/i.test(f.name))ef(uj(JSON.parse(await f.text())))
-else{const tA=await S2.colorsFromTexture(f)
+try{if(/\.json$/i.test(f.name))ep(uj(JSON.parse(await f.text())))
+else{const tO=await S2.colorsFromTexture(f)
 const q=/tex([567])/i.exec(f.name)
-ef({name:f.name.replace(/\.\w+$/,''),landscape:q?+q[1]-5:i.landscape,palette:i.palette,colors:tA})}}catch(N){T('info').textContent=`„${f.name}“ konnte nicht geladen werden: ${N.message}`}}
+ep({name:f.name.replace(/\.\w+$/,''),landscape:q?+q[1]-5:i.landscape,palette:i.palette,colors:tO})}}catch(N){T('info').textContent=`„${f.name}“ konnte nicht geladen werden: ${N.message}`}}
 t$.push(()=>{const df=JSON.stringify([i.palette,i.landscape,i.target,i.textureSet,nI])
-if(df===ih)return
-ih=df
-iS.replaceChildren(w('option',{value:'',textContent:'Standard'}),...nI.map((n)=>w('option',{value:n.name,textContent:n.name})))
-iS.value=a1()?i.textureSet:''
+if(df===im)return
+im=df
+iC.replaceChildren(w('option',{value:'',textContent:'Standard'}),...nI.map((n)=>w('option',{value:n.name,textContent:n.name})))
+iC.value=a1()?i.textureSet:''
 se.disabled=sr.disabled=!a1()
 sV.disabled=!i.palette
 rs.replaceChildren()
 const tu=S2.normalize(i).pal
-for(const[eh,en]of Object.entries(S2.LEVELS)){const il=w('div',{className:'chips'})
+for(const[eh,ea]of Object.entries(S2.LEVELS)){const il=w('div',{className:'chips'})
 for(const v of Object.values(S2.TEX)){if(v.old||!S2.LEVEL_KINDS[eh].includes(v.kind)||(!v.rttr&&i.target!=='s2'))continue
 const e$=tu[eh].includes(v.id)
 const dk=w('i')
 dk.style.background=uE(v.id)
 const l=w('button',{type:'button',className:'chip',title:S2.KIND_INFO[v.kind]},dk,v.names[i.landscape])
 l.setAttribute('aria-pressed',e$)
-l.onclick=()=>{const tj=e$?tu[eh].filter((k)=>k!==v.id):[...tu[eh],v.id]
-if(!tj.length)return
-i.palette={...tu,[eh]:tj}
+l.onclick=()=>{const tq=e$?tu[eh].filter((k)=>k!==v.id):[...tu[eh],v.id]
+if(!tq.length)return
+i.palette={...tu,[eh]:tq}
 eb()}
 il.append(l)}
-rs.append(w('div',{className:'row'},w('div',{className:'cap'},en),il))}
+rs.append(w('div',{className:'row'},w('div',{className:'cap'},ea),il))}
 rs.append(w('small',{textContent:'Mehrere Texturen je Stufe wechseln sich in Flecken ab. Was sie erlauben, steht im Hinweis beim Überfahren.'+(i.target==='s2'?' Sondertexturen funktionieren nur im Original.':'')}))})}
 const cJ=(o)=>{if(!o||typeof o!=='object')return null
 const y={}
 for(const eh in S2.LEVELS)if(Array.isArray(o[eh]))y[eh]=o[eh].filter((v)=>Number.isInteger(v)&&S2.TEX[v])
 return y}
 const uj=(n)=>{if(!n||typeof n.name!=='string')throw new Error('Das ist kein Textur-Set.')
-const tA={}
-for(const v in S2.TEX)if(/^#[0-9a-f]{6}$/i.test(n.colors?.[v]))tA[v]=n.colors[v]
-return{name:n.name.slice(0,40),landscape:S2.clamp(n.landscape|0,0,2),palette:cJ(n.palette),colors:tA}}
-const ux=(em)=>{const y={...S2.DEFAULTS}
+const tO={}
+for(const v in S2.TEX)if(/^#[0-9a-f]{6}$/i.test(n.colors?.[v]))tO[v]=n.colors[v]
+return{name:n.name.slice(0,40),landscape:S2.clamp(n.landscape|0,0,2),palette:cJ(n.palette),colors:tO}}
+const ux=(ef)=>{const y={...S2.DEFAULTS}
 const sq={}
 const eK={}
 for(const[,,tQ]of cu)
 for(const d of tQ){if(d.type==='range')sq[d.key]=[d.min,typeof d.max==='function'?512:d.max]
 if(d.type==='select')eK[d.key]=Object.keys(d.options)}
-for(const t in S2.DEFAULTS){const r=em[t]
+for(const t in S2.DEFAULTS){const r=ef[t]
 if(t==='palette')y[t]=cJ(r)
 else if(t==='custom'){if(Array.isArray(r))y[t]=r.filter((o)=>Array.isArray(o)&&o.length===2&&o.every(Number.isInteger)).slice(0,8)}else if(typeof r!==typeof S2.DEFAULTS[t])continue
 else if(typeof r==='number'){if(Number.isFinite(r))y[t]=sq[t]?S2.clamp(r,...sq[t]):r}else if(typeof r==='string'){if(!eK[t]||eK[t].includes(r))y[t]=r.slice(0,19)}else y[t]=r}
 if(!Object.hasOwn(S2.SYMMETRIES,y.symmetry))y.symmetry='none'
 return y}
-function eb(){tS=null
+function eb(){tm=null
 if(A().torus){if(i.target==='rttr')i.edge='wrap'
 else i.symmetry='m4'}
 if(i.target!=='rttr'||A().hex)if(i.edge==='wrap')i.edge='sea'
 i.players=Math.min(i.players,i.target==='rttr'?8:7)
 t$.forEach((J)=>J())
 T('seed').value=i.seed
-tg++
+ty++
 rq()}
 function dP(){const es=S2.encode(i)
 history.replaceState(null,'','#'+es)
 if(document.activeElement!==T('code'))T('code').value=es}
-let tg=0
+let ty=0
 let dt=0
-let iL=0
+let iD=0
 let i3=0
 let lq=0
 let oF=0
 let s9=300
 const dC=[]
-const rI=()=>(iL===tg?Promise.resolve():new Promise((d)=>dC.push(d)))
+const rI=()=>(iD===ty?Promise.resolve():new Promise((d)=>dC.push(d)))
 function rq(){clearTimeout(oF)
-if(dt===tg)return
+if(dt===ty)return
 const lx=Math.max(1,S2.jobs.threads-1)
 if(i3>=lx)return
 const dS=i3?lq+s9/lx-performance.now():0
 if(dS>1){oF=setTimeout(rq,dS)
 return
 }
-o0(tg)}
+o0(ty)}
 async function o0(R){dt=R
 i3++
 const v=(lq=performance.now())
 document.body.classList.add('busy')
 let eX=-1
-let tj=null
+let tq=null
 let sA
 try{const nk=await S2.jobs.run('map',o3())
 eX=lz=nk.slot
 const{value:e1}=nk
-tj={cfg:e1.cfg,map:S2.reviveMap(e1.map,e1.cfg.width,e1.cfg.height)}
+tq={cfg:e1.cfg,map:S2.reviveMap(e1.map,e1.cfg.width,e1.cfg.height)}
 sA=e1.messages}catch(N){sA=[{level:'error',text:N.message}]
 console.error(N)}
 const rd=performance.now()-v
 s9=s9*0.6+rd*0.4
 i3--
 rq()
-if(R<iL)return
-iL=R
-B=tj
+if(R<iD)return
+iD=R
+B=tq
 hF(sA,rd)
-if(R!==tg)return
+if(R!==ty)return
 document.body.classList.remove('busy')
 dC.splice(0).forEach((d)=>d())
 clearTimeout(dq)
 dq=setTimeout(uM,150,R,eX)}
-async function uM(R,eX){if(R!==tg)return
-if(!tS)dP()
+async function uM(R,eX){if(R!==ty)return
+if(!tm)dP()
 if(!B)return s$()
 try{const{value:e1}=await S2.jobs.run('report',o3(),eX)
-if(R!==tg)return
-eC=e1
+if(R!==ty)return
+eR=e1
 s$()
 if(eN==='land'||eN==='report')nU()}catch(N){console.error(N)}}
-function hF(j,rd){eC=null
+function hF(j,rd){eR=null
 document.body.classList.add('stale')
-document.body.classList.toggle('opened',!!tS)
-T('form').inert=!!tS
-T('opened').hidden=!tS
-T('openedName').textContent=tS&&B?[`Geöffnet: ${tS.name}`,B.map.name&&`„${B.map.name}“`,B.map.author&&`von ${B.map.author}`].filter(Boolean).join(' '):''
+document.body.classList.toggle('opened',!!tm)
+T('form').inert=!!tm
+T('opened').hidden=!tm
+T('openedName').textContent=tm&&B?[`Geöffnet: ${tm.name}`,B.map.name&&`„${B.map.name}“`,B.map.author&&`von ${B.map.author}`].filter(Boolean).join(' '):''
 const ah=['error','warn','ok','info']
 j.sort((m,l)=>ah.indexOf(m.level)-ah.indexOf(l.level))
 T('messages').replaceChildren(...j.map((q)=>w('li',{className:q.level,textContent:q.text})))
@@ -3291,7 +3292,7 @@ T('saveScript').hidden=!nQ
 T('saveScript').textContent=i.target==='s2'?'Missionsskript (.rtx)':'Begleitskript (.lua)'
 const ek=rC(i.name)
 T('exportHint').textContent=!B?'':i.target==='s2'?'Für eine Kampagne die Karte als MISS200.WLD und das Skript als MIS_0000.RTX ablegen.':`Karte und, falls gewünscht, Skript nach „Return To The Roots\\MAPS“ in deinem Benutzerordner kopieren. Beide müssen gleich heißen (${ek}). Das Skript stellst du im Bereich „Lua-Skript“ ein.`
-T('info').textContent=B?`${B.cfg.width} × ${B.cfg.height} Felder, ${B.map.harbors.length} Häfen, ${tS?'gelesen':'berechnet'} in ${Math.round(rd)} ms`:''
+T('info').textContent=B?`${B.cfg.width} × ${B.cfg.height} Felder, ${B.map.harbors.length} Häfen, ${tm?'gelesen':'berechnet'} in ${Math.round(rd)} ms`:''
 nU()}
 const cz={1:'nur Fahne',2:'Hütte',3:'Haus',4:'Schloss',5:'Bergwerk'}
 const cN={map:['Karte',(n)=>[[n.tree,'Baum'],[n.rock,'Granit'],[n.harbor,'Hafen']]],height:['Höhen',()=>[['#283c5a','tief'],['#fae6c8','hoch']]],build:['Bauplätze',()=>[4,3,2,5,1].map((t)=>[S2.SITE_COLORS[t],cz[t]])],res:['Rohstoffe',hz],land:['Ausbreitung',()=>[]],report:['Analyse',()=>[]],lua:['Lua-Skript',()=>[]],}
@@ -3307,58 +3308,57 @@ tc[t]=(tc[t]||0)+(a.res[e]&7)
 if(a.animal[e])aH[a.animal[e]]=(aH[a.animal[e]]||0)+1}
 return[...Object.entries(d_).map(([t,v])=>[n.res[t],`${v}: ${ei(tc[t]||0)}`]),[n.res[0x80],`Fisch: ${ei(ee[0x80]||0)} Punkte`],...(n.animals?Object.keys(aH).map((m)=>[n.animals[m],`${S2.ANIMALS[m]}: ${aH[m]}`]):[]),]}
 const r$='s2-stil'
-let tz='classic'
-try{if(Object.hasOwn(S2.STYLES,localStorage.getItem(r$)))tz=localStorage.getItem(r$)}catch{}
-for(const[t,{label:en}]of Object.entries(S2.STYLES)){const l=w('button',{type:'button',textContent:en})
+let tE='classic'
+try{if(Object.hasOwn(S2.STYLES,localStorage.getItem(r$)))tE=localStorage.getItem(r$)}catch{}
+for(const[t,{label:ea}]of Object.entries(S2.STYLES)){const l=w('button',{type:'button',textContent:ea})
 l.dataset.v=t
-l.onclick=()=>{tz=t
+l.onclick=()=>{tE=t
 try{localStorage.setItem(r$,t)}catch{}
 nU()
 s$()}
 T('styles').append(l)}
-for(const[t,[en]]of Object.entries(cN)){const l=w('button',{type:'button',textContent:en})
+for(const[t,[ea]]of Object.entries(cN)){const l=w('button',{type:'button',textContent:ea})
 l.onclick=()=>{eN=t
 nU()}
 l.dataset.v=t
 T('views').append(l)}
 const d0={...Object.fromEntries(Object.entries(S2.MILITARY).map(([t,r])=>[t,r.label])),mixed:'Gemischt'}
 let rj='mixed'
-let tf=null
-let iK=''
+let tg=null
+let iX=''
 let lz=-1
-for(const[t,en]of Object.entries(d0)){const l=w('button',{type:'button',textContent:en})
+for(const[t,ea]of Object.entries(d0)){const l=w('button',{type:'button',textContent:ea})
 l.dataset.v=t
 l.onclick=()=>{rj=t
 nU()}
 T('posts').append(l)}
-const s3=()=>iL+' '+rj
+const s3=()=>iD+' '+rj
 async function u5(){const F=s3()
-if(!eC||iL!==tg||iK===F)return
-iK=F
+if(!eR||iD!==ty||iX===F)return
+iX=F
 try{const{value:e1}=await S2.jobs.run('expansion',{task:o3(),type:rj},lz)
 if(F!==s3())return
-tf={key:F,data:e1}
-if(eN==='land')nU()}catch(N){console.error(N)}
-if(iK===F)iK=''}
+tg={key:F,data:e1}
+if(eN==='land')nU()}catch(N){console.error(N)}finally{if(iX===F)iX=''}}
 function hG(n){const I=T('spread')
 I.replaceChildren()
 T('spreadNote').textContent=!n?'Ausbreitung wird berechnet …':`${n.players.reduce((m,o)=>m+o.count,0)} Militärgebäude besetzen ${Math.round(n.cover*100)} % des ${n.limited?'in der geplanten Zeit ':''}erreichbaren Landes.${n.type==='mixed'?' Gemischt heißt: jeweils das größte Gebäude, das auf den Bauplatz passt.':''}`
 if(!n||!n.players.length)return
 const sP=n.players.some((o)=>o.ports)
 const oN=[['Militärgebäude',(o)=>o.count],...(n.type==='mixed'?Object.entries(S2.MILITARY).filter(([t])=>n.players.some((o)=>o.used[t])).map(([t,q])=>[q.many,(o)=>o.used[t]]):[]),...(sP?[['Häfen auf Inseln',(o)=>o.ports]]:[]),['bis Gegnerkontakt',(o)=>o.contact??'–'],['Land',(o)=>o.area],['Bretter',(o)=>o.boards],['Steine',(o)=>o.stones],['Soldaten voll',(o)=>o.men],]
-for(let tI=0;tI<n.players.length;tI+=4){const rb=n.players.slice(tI,tI+4)
-I.append(w('table',{},w('thead',{},w('tr',{},w('th',{textContent:'Spieler'}),...rb.map((tb,t)=>{const aR=w('span',{className:'dot'})
-aR.style.background=S2.STYLES[tz].players[tI+t]
-return w('th',{},aR,String(tI+t+1))}))),w('tbody',{},...oN.map(([name,e1])=>w('tr',{},w('td',{textContent:name}),...rb.map((o)=>w('td',{textContent:e1(o).toLocaleString('de-DE')})))))))}}
+for(let tR=0;tR<n.players.length;tR+=4){const rb=n.players.slice(tR,tR+4)
+I.append(w('table',{},w('thead',{},w('tr',{},w('th',{textContent:'Spieler'}),...rb.map((tv,t)=>{const aR=w('span',{className:'dot'})
+aR.style.background=S2.STYLES[tE].players[tR+t]
+return w('th',{},aR,String(tR+t+1))}))),w('tbody',{},...oN.map(([name,e1])=>w('tr',{},w('td',{textContent:name}),...rb.map((o)=>w('td',{textContent:e1(o).toLocaleString('de-DE')})))))))}}
 const cf='s2-lua'
-let ea=null
-try{const em=JSON.parse(localStorage.getItem(cf))
-if(em)ea=S2.luaClean(em)}catch{}
-ea??=S2.luaPreset('harbor',i)
+let et=null
+try{const ef=JSON.parse(localStorage.getItem(cf))
+if(ef)et=S2.luaClean(ef)}catch{}
+et??=S2.luaPreset('harbor',i)
 const t3=[]
-const sE=()=>(B?S2.luaScript(B,ea):'')
-function nq(uA=true){if(uA)delete ea.preset
-try{localStorage.setItem(cf,JSON.stringify(ea))}catch{}
+const sE=()=>(B?S2.luaScript(B,et):'')
+function nq(uA=true){if(uA)delete et.preset
+try{localStorage.setItem(cf,JSON.stringify(et))}catch{}
 for(const f of t3)f()
 if(eN==='lua')T('luaCode').textContent=sE()}
 function u8(f){const R='lua-'+f.key
@@ -3367,30 +3367,30 @@ const ne=f.hint?w('small',{textContent:f.hint}):''
 let D
 if(f.type==='select'){D=w('select',{id:R},...f.options.map(([r,v])=>w('option',{value:r,textContent:v})))
 I.append(w('label',{htmlFor:R},f.label),D,ne)
-D.onchange=()=>{const r6=ea[f.key]
-ea[f.key]=D.value
-f.change?.(ea,r6,B?.map.hq.length??8)
+D.onchange=()=>{const r6=et[f.key]
+et[f.key]=D.value
+f.change?.(et,r6,B?.map.hq.length??8)
 nq()}
-t3.push(()=>(D.value=ea[f.key]))}else if(f.type==='check'){I.className='row check'
+t3.push(()=>(D.value=et[f.key]))}else if(f.type==='check'){I.className='row check'
 D=w('input',{type:'checkbox',id:R})
 I.append(w('label',{htmlFor:R},D,f.label),ne)
-D.onchange=()=>{ea[f.key]=D.checked
+D.onchange=()=>{et[f.key]=D.checked
 nq()}
-t3.push(()=>(D.checked=ea[f.key]))}else if(f.type==='num'){const y=w('output')
+t3.push(()=>(D.checked=et[f.key]))}else if(f.type==='num'){const y=w('output')
 D=w('input',{type:'range',id:R,min:f.min,max:f.max,step:f.step})
 I.append(w('label',{htmlFor:R},f.label,y),D,ne)
-D.oninput=()=>{ea[f.key]=+D.value
+D.oninput=()=>{et[f.key]=+D.value
 y.textContent=D.value
 nq()}
-t3.push(()=>{D.value=ea[f.key]
-y.textContent=ea[f.key]})}else if(f.type==='text'){D=w('textarea',{id:R,rows:3,maxLength:600})
+t3.push(()=>{D.value=et[f.key]
+y.textContent=et[f.key]})}else if(f.type==='text'){D=w('textarea',{id:R,rows:3,maxLength:600})
 I.append(w('label',{htmlFor:R},f.label),D,ne)
-D.oninput=()=>{ea[f.key]=D.value
+D.oninput=()=>{et[f.key]=D.value
 nq()}
-t3.push(()=>document.activeElement!==D&&(D.value=ea[f.key]))}else if(f.type==='multi'){const ah=f.groups.flatMap(([,eK])=>eK.map(([r])=>r))
-const a5=(h0)=>{ea[f.key]=ah.filter(h0)
+t3.push(()=>document.activeElement!==D&&(D.value=et[f.key]))}else if(f.type==='multi'){const ah=f.groups.flatMap(([,eK])=>eK.map(([r])=>r))
+const a5=(h0)=>{et[f.key]=ah.filter(h0)
 nq()}
-const aM=(r)=>ea[f.key].includes(r)
+const aM=(r)=>et[f.key].includes(r)
 I.append(w('span',{className:'cap',textContent:f.label}),ne)
 for(const[t_,eK]of f.groups){const il=w('div',{className:'chips'})
 if(t_){const nz=eK.map(([r])=>r)
@@ -3403,38 +3403,38 @@ for(const[r,v]of eK){const l=w('button',{type:'button',className:'chip',textCont
 l.onclick=()=>a5((k)=>(k===r?!aM(r):aM(k)))
 t3.push(()=>l.setAttribute('aria-pressed',aM(r)))
 il.append(l)}
-I.append(il)}}else if(f.type==='rows'){const iJ=w('tbody')
+I.append(il)}}else if(f.type==='rows'){const iQ=w('tbody')
 for(let o=0;o<f.count;o++){const _=w('tr',{},w('th',{scope:'row',textContent:o+1}))
 f.columns.forEach((name,s)=>{const nP=w('input',{type:'number',min:0,max:999,step:1,ariaLabel:`Spieler ${o+1}: ${name}`})
-nP.oninput=()=>{const tQ=Array.from({length:f.count},(tb,t)=>[...(ea[f.key][t]||[])])
+nP.oninput=()=>{const tQ=Array.from({length:f.count},(tv,t)=>[...(et[f.key][t]||[])])
 tQ[o][s]=S2.clamp(Math.floor(+nP.value)||0,0,999)
-ea[f.key]=S2.luaBonusRows(tQ)
+et[f.key]=S2.luaBonusRows(tQ)
 nq()}
-const od=()=>(nP.value=ea[f.key][o]?.[s]||0)
+const od=()=>(nP.value=et[f.key][o]?.[s]||0)
 nP.onblur=od
 nP.onfocus=()=>nP.select()
 t3.push(()=>document.activeElement!==nP&&od())
 _.append(w('td',{},nP))})
-iJ.append(_)}
-I.append(w('span',{className:'cap',textContent:f.label}),w('div',{className:'tablewrap'},w('table',{className:'rows'},w('thead',{},w('tr',{},w('th',{textContent:'Nr.'}),...f.columns.map((v)=>w('th',{textContent:v})))),iJ)),ne)}
-if(f.show)t3.push(()=>(I.hidden=!f.show(ea)))
+iQ.append(_)}
+I.append(w('span',{className:'cap',textContent:f.label}),w('div',{className:'tablewrap'},w('table',{className:'rows'},w('thead',{},w('tr',{},w('th',{textContent:'Nr.'}),...f.columns.map((v)=>w('th',{textContent:v})))),iQ)),ne)}
+if(f.show)t3.push(()=>(I.hidden=!f.show(et)))
 if(f.when)
-t3.push(()=>{I.classList.toggle('off',!f.when(ea))
-if(D)D.disabled=!f.when(ea)
-for(const l of I.querySelectorAll('button'))l.disabled=!f.when(ea)})
+t3.push(()=>{I.classList.toggle('off',!f.when(et))
+if(D)D.disabled=!f.when(et)
+for(const l of I.querySelectorAll('button'))l.disabled=!f.when(et)})
 return I}
 function u7(I,o2,t_){let ee=0
 for(const[ai,j]of S2.LUA_ADDONS){I.append(w('h4',{textContent:ai}))
-for(const[F,en,eK,oO]of j){const R='lua-addon-'+F
+for(const[F,ea,eK,oO]of j){const R='lua-addon-'+F
 const nE=eK||['aus','an']
 const D=w('select',{id:R},w('option',{value:'',textContent:`nicht festlegen (Standard: ${nE[oO]})`}),...nE.map((v,t)=>w('option',{value:t,textContent:v})))
-D.onchange=()=>{if(D.value==='')delete ea.addons[F]
-else ea.addons[F]=+D.value
+D.onchange=()=>{if(D.value==='')delete et.addons[F]
+else et.addons[F]=+D.value
 nq()}
-t3.push(()=>{D.value=ea.addons[F]??''
-D.closest('.row').classList.toggle('set',ea.addons[F]!==undefined)})
-I.append(w('div',{className:'row'},w('label',{htmlFor:R},en),D))}}
-t3.push(()=>{ee=Object.keys(ea.addons).length
+t3.push(()=>{D.value=et.addons[F]??''
+D.closest('.row').classList.toggle('set',et.addons[F]!==undefined)})
+I.append(w('div',{className:'row'},w('label',{htmlFor:R},ea),D))}}
+t3.push(()=>{ee=Object.keys(et.addons).length
 o2.textContent=ee?`${t_} (${ee} festgelegt)`:t_})}
 async function lG(f){if(!f)return
 await rI()
@@ -3444,28 +3444,28 @@ const I=T('luaNote')
 const os=(nf,...id)=>{I.className=nf?'bad':''
 I.replaceChildren(...id)
 I.hidden=false}
-const o=(K)=>w('p',{textContent:K})
+const o=(X)=>w('p',{textContent:X})
 try{if(!B)throw new Error('Noch keine Karte berechnet.')
 if(f.size>1e6)throw new Error('Die Datei ist zu groß für ein Lua-Skript.')
-const{config:n8,foreign:ip,otherMap:hl}=S2.luaRead(await f.text(),B)
-ea=n8
+const{config:n8,foreign:ig,otherMap:hl}=S2.luaRead(await f.text(),B)
+et=n8
 nq(false)
 const id=[o(`Geladen: ${f.name}`)]
 if(hl)id.push(o('Das Skript gehört zu einer anderen Karte. Hafenplätze und Teams gelten jetzt für die angezeigte Karte.'))
-if(ip.length)
-id.push(o('Diese Zeilen kennt der Generator nicht. Sie fehlen im neuen Skript und müssen bei Bedarf von Hand wieder hinein:'),w('pre',{translate:false,textContent:ip.map((k)=>`${k.line}: ${k.text}`).join('\n')}))
+if(ig.length)
+id.push(o('Diese Zeilen kennt der Generator nicht. Sie fehlen im neuen Skript und müssen bei Bedarf von Hand wieder hinein:'),w('pre',{translate:false,textContent:ig.map((k)=>`${k.line}: ${k.text}`).join('\n')}))
 os(false,...id)}catch(N){os(true,o(`${f.name}: ${N.message}`))}}
 function up(){const oS=T('luaForm')
-const iR=w('select',{id:'lua-preset'},w('option',{value:'',textContent:'Eigene Einstellungen'}),...Object.entries(S2.LUA_PRESETS).map(([t,o])=>w('option',{value:t,textContent:o.label})))
+const iS=w('select',{id:'lua-preset'},w('option',{value:'',textContent:'Eigene Einstellungen'}),...Object.entries(S2.LUA_PRESETS).map(([t,o])=>w('option',{value:t,textContent:o.label})))
 const eA=w('small')
-iR.onchange=()=>{if(!iR.value)return
-ea=S2.luaPreset(iR.value,i)
+iS.onchange=()=>{if(!iS.value)return
+et=S2.luaPreset(iS.value,i)
 T('luaNote').hidden=true
 nq(false)}
-t3.push(()=>{const o=S2.LUA_PRESETS[ea.preset]
-iR.value=o?ea.preset:''
+t3.push(()=>{const o=S2.LUA_PRESETS[et.preset]
+iS.value=o?et.preset:''
 eA.textContent=o?o.hint:'Angepasst. Ein Set wählen setzt alle Werte darauf zurück.'})
-oS.append(w('div',{className:'row'},w('label',{htmlFor:'lua-preset'},'Set'),iR,eA))
+oS.append(w('div',{className:'row'},w('label',{htmlFor:'lua-preset'},'Set'),iS,eA))
 for(const nA of S2.LUA_FORM){const o2=w('summary',{textContent:nA.title})
 const b=w('details',{open:!!nA.open},o2)
 if(nA.hint)b.append(w('p',{className:'note',textContent:nA.hint}))
@@ -3485,39 +3485,39 @@ S2.onLanguage?.(()=>nq(false))
 const uP=()=>{const n=T('scroller')
 const{width:ca,height:uJ}=B.cfg
 return S2.clamp(Math.min((n.clientWidth-4)/ca,(n.clientHeight-4)/(uJ*0.866)),1,12)}
-const i_=()=>eR||uP()
+const i$=()=>eS||uP()
 function nU(){for(const l of T('views').children)l.setAttribute('aria-pressed',l.dataset.v===eN)
-for(const l of T('styles').children)l.setAttribute('aria-pressed',l.dataset.v===tz)
-T('scroller').classList.toggle('dark',tz==='analyzer')
+for(const l of T('styles').children)l.setAttribute('aria-pressed',l.dataset.v===tE)
+T('scroller').classList.toggle('dark',tE==='analyzer')
 const n7=T('map')
 const nQ=eN==='lua'
-const iV=eN==='report'
+const iW=eN==='report'
 const Q=eN==='land'&&!!B
 T('land').hidden=!Q
 for(const l of T('posts').children)l.setAttribute('aria-pressed',l.dataset.v===rj)
-const nX=Q&&tf?.key===s3()?tf.data:null
+const nX=Q&&tg?.key===s3()?tg.data:null
 if(Q){hG(nX)
 if(!nX)u5()}
-T('scroller').hidden=iV||nQ
-T('analysis').hidden=!iV
+T('scroller').hidden=iW||nQ
+T('analysis').hidden=!iW
 T('luaPane').hidden=!nQ
-T('styles').hidden=document.querySelector('.zoom').hidden=iV||nQ
+T('styles').hidden=document.querySelector('.zoom').hidden=iW||nQ
 if(nQ){T('legend').textContent=''
-T('luaTarget').hidden=i.target!=='s2'||!!tS
+T('luaTarget').hidden=i.target!=='s2'||!!tm
 T('luaCode').textContent=sE()||'Noch keine Karte berechnet.'
 return
 }
-if(iV){T('legend').textContent=''
-if(eC||!B)hP()
+if(iW){T('legend').textContent=''
+if(eR||!B)hP()
 return
 }
 n7.hidden=!B
-n7.classList.toggle('place',i.layout==='custom'&&!tS)
+n7.classList.toggle('place',i.layout==='custom'&&!tm)
 if(!B)return
-T('legend').replaceChildren(...cN[eN][1](S2.STYLES[tz]).map(([s,v])=>{const e=w('i')
+T('legend').replaceChildren(...cN[eN][1](S2.STYLES[tE]).map(([s,v])=>{const e=w('i')
 e.style.background=s
 return w('b',{},e,v)}))
-S2.render(n7,B,{scale:i_(),view:eN,style:tz,colors:tS?undefined:a1()?.colors,report:nX&&{sim:nX}})
+S2.render(n7,B,{scale:i$(),view:eN,style:tE,colors:tm?undefined:a1()?.colors,report:nX&&{sim:nX}})
 lD()}
 const lD=()=>{const n=T('scroller')
 T('map').classList.toggle('pan',n.scrollWidth>n.clientWidth||n.scrollHeight>n.clientHeight)}
@@ -3535,37 +3535,37 @@ T('map').classList.add('grabbing')}
 T('scroller').scrollTo(nw.left-aC,nw.top-nH)}
 T('map').onpointerup=T('map').onpointercancel=()=>T('map').classList.remove('grabbing')
 const dY=(f)=>{if(!B)return
-eR=S2.clamp(i_()*f,1,Math.min(14,7000/Math.max(B.cfg.width,B.cfg.height)))
+eS=S2.clamp(i$()*f,1,Math.min(14,7000/Math.max(B.cfg.width,B.cfg.height)))
 nU()}
 T('zoomIn').onclick=()=>dY(1.4)
 T('zoomOut').onclick=()=>dY(1/1.4)
-T('zoomFit').onclick=()=>{eR=0
+T('zoomFit').onclick=()=>{eS=0
 if(B)nU()}
-addEventListener('resize',()=>B&&(eR?lD():nU()))
+addEventListener('resize',()=>B&&(eS?lD():nU()))
 T('map').onclick=(N)=>{if(nw?.moved)return
-if(i.layout!=='custom'||!B||tS)return
+if(i.layout!=='custom'||!B||tm)return
 const{g:u}=B.map
-const e=S2.nodeAt(u,N.offsetX,N.offsetY,i_())
-const tR=Math.ceil(i.players/A().order)
-const j=i.custom.length>=tR?[]:[...i.custom]
+const e=S2.nodeAt(u,N.offsetX,N.offsetY,i$())
+const tS=Math.ceil(i.players/A().order)
+const j=i.custom.length>=tS?[]:[...i.custom]
 i.custom=[...j,[e%u.w,(e/u.w)|0]]
 eb()}
 T('map').onmousemove=(N)=>{if(!B||(nw?.moved&&N.buttons&1))return
 const{map:a}=B
-const e=S2.nodeAt(a.g,N.offsetX,N.offsetY,i_())
+const e=S2.nodeAt(a.g,N.offsetX,N.offsetY,i$())
 const v=S2.TEX[a.t2[e]&63]
 const t9=a.hq.includes(e)?`Hauptquartier ${a.hq.indexOf(e)+1}`:cz[S2.sitesOf(a)[e]]||'nicht bebaubar'
 const tL={0x40:'Kohle',0x48:'Eisen',0x50:'Gold',0x58:'Granit',0x80:'Fisch'}[a.res[e]&0xf8]
 T('info').textContent=[`${e%a.g.w}, ${(e/a.g.w)|0}`,`Höhe ${a.h[e]}`,v?.names[a.landscape],t9,tL&&`${tL} ${a.res[e]&7}`].filter(Boolean).join(' · ')}
 let sZ=false
 function uU(){const l=w('button',{type:'button',textContent:'Fairste aus 20 Karten suchen'})
-l.onclick=async()=>{if(sZ)return
+l.onclick=async()=>{if(sZ||!eR)return
 sZ=true
 const ek=i
 const o0=JSON.stringify(i)
-let P={spread:eC.spread,seed:i.seed}
-const ik=tg
-const aJ=()=>tg===ik&&i===ek&&JSON.stringify(i)===o0
+let P={spread:eR.spread,seed:i.seed}
+const ix=ty
+const aJ=()=>ty===ix&&i===ek&&JSON.stringify(i)===o0
 let t=0
 let hq=0
 const u2=async()=>{while(t<20&&aJ()){const tU=Math.floor(S2.hash(ek.seed,99,++t)*S2.SHORT_SEEDS)
@@ -3581,31 +3581,31 @@ if(P.seed===i.seed)T('info').textContent='Keine der 20 Karten war ausgewogener a
 else{i.seed=P.seed
 eb()}}
 return l}
-function s$(){if(B&&!eC)return
+function s$(){if(B&&!eR)return
 const I=T('report')
 document.body.classList.remove('stale')
 I.replaceChildren()
-if(!eC)return
-const{stats:tH,spread:tf,grade:sp,rounds:hA}=eC
+if(!eR)return
+const{stats:tH,spread:tg,grade:sp,rounds:hA}=eR
 const eg=(oN)=>{const ni=w('tr',{},w('th',{textContent:'Spieler'}),...oN.map((s)=>w('th',{textContent:s[0]})))
-const iJ=tH.map((n,o)=>{const aR=w('span',{className:'dot'})
-aR.style.background=S2.STYLES[tz].players[o]
+const iQ=tH.map((n,o)=>{const aR=w('span',{className:'dot'})
+aR.style.background=S2.STYLES[tE].players[o]
 return w('tr',{},w('td',{},aR,String(o+1)),...oN.map(([,f,he])=>{const r=f(n)
 return w('td',{textContent:r??'–',className:he&&tH.length>1?(r<88?'lowv':r>112?'highv':''):''})}))})
-return w('div',{className:'tablewrap'},w('table',{},w('thead',{},ni),w('tbody',{},...iJ)))}
-I.append(w('h2',{textContent:'Prüfliste'}),w('ul',{className:'checks'},...eC.checks.map((s)=>w('li',{className:s.ok?'ok':s.ok===null?'info':'warn'},w('span',{textContent:s.label}),w('small',{textContent:s.value})))))
+return w('div',{className:'tablewrap'},w('table',{},w('thead',{},ni),w('tbody',{},...iQ)))}
+I.append(w('h2',{textContent:'Prüfliste'}),w('ul',{className:'checks'},...eR.checks.map((s)=>w('li',{className:s.ok?'ok':s.ok===null?'info':'warn'},w('span',{textContent:s.label}),w('small',{textContent:s.value})))))
 if(!tH.length)return
-const{plan:L}=eC
+const{plan:L}=eR
 if(L){const nE={stone:'Steine',coal:'Kohle',iron:'Eisen',gold:'Gold'}
 const E=(n)=>L.players[n.player-1]
 I.append(w('h2',{textContent:`Spieldauer: ${L.minutes} Minuten, ${L.label}`}),w('p',{className:'note',textContent:`Erster Gegnerkontakt in Minuten und Vorräte im Gebiet, das ein Spieler bis zum Ende erreichen kann. Bedarf: ${L.kinds.map((t)=>`${L.need[t]} ${nE[t]}`).join(', ')}.`}),eg([...(tH.length>1?[['Kontakt',(n)=>E(n).contact]]:[]),...L.kinds.map((t)=>[nE[t],(n)=>E(n).have[t]])]))}
 if(tH.length>1){const oe=Object.keys(tH[0].parts)
-I.append(w('h2',{textContent:`Balance: ${sp}`}),tS?'':w('div',{className:'btns'},uU()),w('p',{className:'note',textContent:`100 ist der Durchschnitt aller Spieler. Größter Unterschied in der Gesamtwertung: ${tf} Punkte.`}),eg([['Gesamt',(n)=>n.score,true],...oe.map((t)=>[t,(n)=>n.parts[t],true])]))}
+I.append(w('h2',{textContent:`Balance: ${sp}`}),tm?'':w('div',{className:'btns'},uU()),w('p',{className:'note',textContent:`100 ist der Durchschnitt aller Spieler. Größter Unterschied in der Gesamtwertung: ${tg} Punkte.`}),eg([['Gesamt',(n)=>n.score,true],...oe.map((t)=>[t,(n)=>n.parts[t],true])]))}
 I.append(w('h2',{textContent:'Startgebiet'}),w('p',{className:'note',textContent:'Vorkommen in höchstens 30 Feldern Fußweg.'}),eg([['Schloss',(n)=>n.castle],['Hütte',(n)=>n.hut],['Mine',(n)=>n.mine],['Bäume',(n)=>n.tree],['Granit',(n)=>n.rock],['Kohle',(n)=>n.coal],['Eisen',(n)=>n.iron],['Gold',(n)=>n.gold],['Fische',(n)=>n.fish],['Wild',(n)=>n.game],['Häfen',(n)=>n.harbor],]),w('h2',{textContent:'Geschätzter Spielverlauf'}),w('p',{className:'note',textContent:`Vereinfachte Simulation über ${hA} Bauphasen. Angegeben ist die Phase, in der ein Spieler Erz im Gebiet hat oder auf Gegner trifft.`}),eg([['Gebiet',(n)=>n.area],['Kohle',(n)=>n.first.coal],['Eisen',(n)=>n.first.iron],['Gold',(n)=>n.first.gold],['Gegner',(n)=>n.first.contact],['Fußweg',(n)=>(Number.isFinite(n.enemy)?n.enemy:null)],]))}
 function hP(){const I=T('analysis')
 I.replaceChildren()
-if(!eC||!B)return
-const{totals:v,lands:t1,starts:tr,radii:hk,size:eo}=eC.report
+if(!eR||!B)return
+const{totals:v,lands:t1,starts:tr,radii:hk,size:eo}=eR.report
 const ei=(r)=>(r===null||r===undefined?'–':typeof r==='number'?r.toLocaleString('de-DE'):r)
 const t6=['Kohle','Eisen','Gold','Granit']
 const eg=(ni,tQ,P={})=>{const top={}
@@ -3613,37 +3613,41 @@ for(const s in P){const r=tQ.map((d)=>d[s]).filter((k)=>typeof k==='number')
 if(new Set(r).size>1)top[s]=P[s]>0?Math.max(...r):Math.min(...r)}
 return w('div',{className:'tablewrap'},w('table',{},w('thead',{},w('tr',{},...ni.map((p)=>w('th',{textContent:p})))),w('tbody',{},...tQ.map((d)=>w('tr',{},...d.map((r,s)=>(r instanceof Node?w('td',{},r):w('td',{textContent:ei(r),className:s in top&&r===top[s]?'best':''}))))))))}
 const e7=(o)=>{const aR=w('span',{className:'dot'})
-aR.style.background=S2.STYLES[tz].players[o]
+aR.style.background=S2.STYLES[tE].players[o]
 return w('span',{},aR,`P${o+1}`)}
 const lt=(n)=>w('h2',{textContent:n})
 const sg=(n)=>w('h3',{textContent:n})
 const eO=(n)=>w('p',{className:'note',textContent:n})
-const ew=(tI,o4,r=1)=>Object.fromEntries(Array.from({length:o4-tI+1},(tb,t)=>[tI+t,r]))
+const ew=(tR,o4,r=1)=>Object.fromEntries(Array.from({length:o4-tR+1},(tv,t)=>[tR+t,r]))
 const uD=[['Größe',`${eo[0]} × ${eo[1]}`],['Landschaft',S2.LANDSCAPES[B.map.landscape]],['Startplätze',tr.length],['Begehbar',`${Math.round((100*v.walkable)/(eo[0]*eo[1]))} %`],['Höhen',`${v.low} bis ${v.high}`],['Bäume',v.trees],['Granitblöcke',v.stones],['Fischpunkte',v.fish],['Hafenplätze',v.harbors],['Verzierungen',v.deco],]
-const et=(l)=>[l.land,l.sites,l.farms,l.trees,l.stone,l.game,...l.ore]
+const en=(l)=>[l.land,l.sites,l.farms,l.trees,l.stone,l.game,...l.ore]
 const dG=['Land','Bauplätze','davon groß','Bäume','Granit','Wild',...t6]
 I.append(w('dl',{className:'facts'},...uD.map(([t,r])=>w('div',{},w('dt',{textContent:t}),w('dd',{textContent:ei(r)})))),eO('Tiere: '+(Object.entries(v.animals).map(([m,s])=>`${S2.ANIMALS[m]} ${s}`).join(', ')||'keine')),eg(['Rohstoff','Punkte','Menge'],t6.map((U,t)=>[U,v.orePoints[t],v.ore[t]])),)
-if(tr.length)I.append(lt('Startplätze'),eO('Alle Entfernungen sind Schritte über begehbares Gelände ab dem Hauptquartier, ohne Bäume, Granit und Steigungen. Bei Erzen zählt der nächste Bergwerksplatz, sonst der nächste Erzpunkt. Der beste Wert jeder Spalte ist hervorgehoben.'),sg('Erreichbarkeit'),eg(['Spieler','Position','Nächste Gegner',...t6,'Fischufer','Bauplätze am Start','davon eben'],tr.map((n,o)=>[e7(o),`${n.x}, ${n.y}`,n.enemies.map((N)=>`P${N.player}: ${N.steps}`).join(', ')||'–',...t6.map((tb,t)=>n.mine[t]??n.ore[t]),n.fish,n.sites,n.level]),{...ew(3,7,-1),8:1,9:1}),eO('Bauplätze am Start: mittlere und große Plätze im Anfangsgebiet (Radius 9). Eben heißt: ohne Planierer bebaubar.'),...hk.flatMap((d,t)=>[sg(`Bis ${d} Schritte vom Hauptquartier`),eg(['Spieler',...dG],tr.map((n,o)=>[e7(o),...et(n.radius[t])]),ew(1,10))]),sg('Gebiet, das diesem Spieler am nächsten liegt'),eg(['Spieler',...dG],tr.map((n,o)=>[e7(o),...et(n.closest)]),ew(1,10)))
+if(tr.length)I.append(lt('Startplätze'),eO('Alle Entfernungen sind Schritte über begehbares Gelände ab dem Hauptquartier, ohne Bäume, Granit und Steigungen. Bei Erzen zählt der nächste Bergwerksplatz, sonst der nächste Erzpunkt. Der beste Wert jeder Spalte ist hervorgehoben.'),sg('Erreichbarkeit'),eg(['Spieler','Position','Nächste Gegner',...t6,'Fischufer','Bauplätze am Start','davon eben'],tr.map((n,o)=>[e7(o),`${n.x}, ${n.y}`,n.enemies.map((N)=>`P${N.player}: ${N.steps}`).join(', ')||'–',...t6.map((tv,t)=>n.mine[t]??n.ore[t]),n.fish,n.sites,n.level]),{...ew(3,7,-1),8:1,9:1}),eO('Bauplätze am Start: mittlere und große Plätze im Anfangsgebiet (Radius 9). Eben heißt: ohne Planierer bebaubar.'),...hk.flatMap((d,t)=>[sg(`Bis ${d} Schritte vom Hauptquartier`),eg(['Spieler',...dG],tr.map((n,o)=>[e7(o),...en(n.radius[t])]),ew(1,10))]),sg('Gebiet, das diesem Spieler am nächsten liegt'),eg(['Spieler',...dG],tr.map((n,o)=>[e7(o),...en(n.closest)]),ew(1,10)))
 I.append(lt('Landmassen'),eO('Zusammenhängendes begehbares Land ab 30 Punkten. Getrennte Landmassen erreicht man nur mit Schiffen.'),eg(['Nr.','Punkte','Spieler','Bauplätze','Hafenplätze',...t6],t1.map((C,t)=>[t+1,C.size,C.players.map((o)=>`P${o}`).join(', ')||'–',C.sites,C.harbors,...C.ore])))}
 const rC=(n)=>n.replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^A-Za-z0-9_-]+/g,'_').replace(/^_+|_+$/g,'')||'Karte'
-function i0(name,tO,tT='application/octet-stream'){const op=URL.createObjectURL(new Blob([tO],{type:tT}))
+function ih(name,tI,tN='application/octet-stream'){const op=URL.createObjectURL(new Blob([tI],{type:tN}))
 w('a',{href:op,download:name}).click()
 setTimeout(()=>URL.revokeObjectURL(op),5000)}
 T('save').onclick=async()=>{await rI()
-if(B)i0(rC(i.name)+'.swd',B.map.toFile())}
+if(B)ih(rC(i.name)+'.swd',B.map.toFile())}
 T('saveScript').onclick=async()=>{await rI()
 if(!B)return
-i.target==='s2'?i0('MIS_0000.RTX',S2.missionScript(B),'text/plain'):i0(rC(i.name||B.map.name||'Karte')+'.lua',S2.luaScript(B,ea),'text/plain')}
+if(tm)ih(tm.name.replace(/\.[^.]*$/,'')+'.lua',S2.luaScript(B,et),'text/plain')
+else if(i.target==='s2')ih('MIS_0000.RTX',S2.missionScript(B),'text/plain')
+else ih(rC(i.name||B.map.name||'Karte')+'.lua',S2.luaScript(B,et),'text/plain')}
 function dO(D){const n=D.trim().replace(/^.*#/s,'')
-let em=null
-try{em=/^(%7B|\{)/i.test(n)?JSON.parse(decodeURIComponent(n)):S2.decode(n)}catch{}
-if(em)i=ux(em)
-return!!em}
+let ef=null
+try{ef=/^(%7B|\{)/i.test(n)?JSON.parse(decodeURIComponent(n)):S2.decode(n)}catch{}
+if(!ef)return false
+i=ux(ef)
+K=null
+return true}
 T('copy').onclick=async()=>{await rI()
 dP()
 const es=(T('code').value=S2.encode(i))
 try{await navigator.clipboard.writeText(es)
-T('info').textContent=X?'Kartencode kopiert. Das Bild ist nicht enthalten, zum Weitergeben die .swd speichern.':'Kartencode kopiert. Er enthält Seed und alle Einstellungen.'}catch{T('code').select()
+T('info').textContent=K?'Kartencode kopiert. Das Bild ist nicht enthalten, zum Weitergeben die .swd speichern.':'Kartencode kopiert. Er enthält Seed und alle Einstellungen.'}catch{T('code').select()
 T('info').textContent='Kopieren war nicht erlaubt. Der Code ist markiert, Strg+C kopiert ihn.'}}
 T('code').onfocus=()=>T('code').select()
 T('code').onchange=()=>{const n=T('code').value
@@ -3657,9 +3661,9 @@ if(/^image\//.test(f.type))return lA(f)
 try{if(f.size>2e7)throw new Error('Die Datei ist zu groß für eine Siedler-II-Karte.')
 const eM=new Uint8Array(await f.arrayBuffer())
 S2.readMap(eM)
-tS={id:++uH,name:f.name,file:eM}
-eR=0
-tg++
+tm={id:++uH,name:f.name,file:eM}
+eS=0
+ty++
 rq()}catch(N){T('info').textContent=`${f.name}: ${N.message}`}}
 T('open').onclick=()=>T('file').click()
 T('file').onchange=()=>{sD(T('file').files[0])

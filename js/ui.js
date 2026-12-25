@@ -150,7 +150,7 @@
 			check('harborFirst', 'Umstrittene Häfen vermeiden', 'Jeden Hafen erreicht ein Spieler klar vor allen anderen. Den nächstgelegenen bekommt so immer sein Besitzer.', () => cfg.harbors),
 			check('privateSeas', 'Eigenes Binnenmeer je Spieler', 'Die Insel darin erreicht nur, wer das Startgebiet besitzt.', () => cfg.harbors),
 			range('islands', 'Belohnungsinseln im Meer', 0, 16),
-			select('islandReward', 'Belohnung', { gold: 'Gold', mixed: 'Gold und Eisen', farm: 'Freies Bauland' }, '', () => cfg.islands > 0 || cfg.privateSeas),
+			select('islandReward', 'Belohnung', { gold: 'Gold', mixed: 'Gold und Eisen', farm: 'Freies Bauland' }, '', () => cfg.islands > 0 || (cfg.harbors && cfg.privateSeas)),
 		]],
 		['Texturen', false, [{ type: 'textures' }]],
 	]
@@ -737,8 +737,9 @@
 			if (view === 'land') draw()
 		} catch (e) {
 			console.error(e)
+		} finally {
+			if (asked === key) asked = '' // auch wenn inzwischen ein anderer Gebäudetyp gewählt ist
 		}
-		if (asked === key) asked = ''
 	}
 	function showSpread(s) {
 		const box = $('spread')
@@ -1112,7 +1113,7 @@
 	function fairButton() {
 		const b = el('button', { type: 'button', textContent: 'Fairste aus 20 Karten suchen' })
 		b.onclick = async () => {
-			if (searching) return
+			if (searching || !report) return // ohne Bericht wird gerade neu gerechnet
 			searching = true
 			const base = cfg
 			const start = JSON.stringify(cfg)
@@ -1281,7 +1282,10 @@
 	$('saveScript').onclick = async () => {
 		await settled()
 		if (!result) return
-		cfg.target === 's2' ? download('MIS_0000.RTX', S2.missionScript(result), 'text/plain') : download(slug(cfg.name || result.map.name || 'Karte') + '.lua', S2.luaScript(result, lua), 'text/plain')
+		// Zu einer geöffneten Karte gehört immer das Lua-Skript, und es muss genauso heißen wie deren Datei
+		if (opened) download(opened.name.replace(/\.[^.]*$/, '') + '.lua', S2.luaScript(result, lua), 'text/plain')
+		else if (cfg.target === 's2') download('MIS_0000.RTX', S2.missionScript(result), 'text/plain')
+		else download(slug(cfg.name || result.map.name || 'Karte') + '.lua', S2.luaScript(result, lua), 'text/plain')
 	}
 	/** Nimmt einen Kartencode, einen ganzen Link oder einen alten, langen Link. */
 	function useCode(input) {
@@ -1290,8 +1294,10 @@
 		try {
 			raw = /^(%7B|\{)/i.test(s) ? JSON.parse(decodeURIComponent(s)) : S2.decode(s)
 		} catch {}
-		if (raw) cfg = cleanConfig(raw)
-		return !!raw
+		if (!raw) return false
+		cfg = cleanConfig(raw)
+		photo = null // sonst würde das geladene Bild die fremde Karte verändern
+		return true
 	}
 	$('copy').onclick = async () => {
 		await settled()
